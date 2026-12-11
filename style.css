@@ -7421,3 +7421,54 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   }
 }
 
+
+
+/* v97 — modern mobile floating action button */
+@media (max-width:820px){
+  .mobile-nav>.mobile-add{
+    position:relative!important;
+    isolation:isolate!important;
+    width:56px!important;height:56px!important;
+    min-width:56px!important;min-height:56px!important;
+    border:1px solid color-mix(in srgb,var(--accent) 72%,white)!important;
+    border-radius:19px!important;
+    background:linear-gradient(145deg,
+      color-mix(in srgb,var(--accent) 92%,white),
+      var(--accent) 58%,
+      color-mix(in srgb,var(--accent) 82%,#B94E45))!important;
+    color:#fff!important;
+    box-shadow:
+      0 9px 22px -8px color-mix(in srgb,var(--accent) 58%,transparent),
+      0 3px 8px rgba(15,20,25,.16),
+      inset 0 1px 0 rgba(255,255,255,.38)!important;
+    font:400 35px/1 'Arial',sans-serif!important;
+    letter-spacing:-1px!important;
+    text-shadow:0 1px 2px rgba(70,25,20,.12)!important;
+    -webkit-text-stroke:0!important;
+    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-nav>.mobile-add::after{
+    content:"";
+    position:absolute;inset:4px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:15px;
+    pointer-events:none;
+  }
+  .mobile-nav>.mobile-add:active{
+    transform:scale(.93)!important;
+    filter:saturate(.92)!important;
+    box-shadow:0 4px 12px -7px color-mix(in srgb,var(--accent) 62%,transparent),inset 0 1px 2px rgba(0,0,0,.12)!important;
+  }
+  .mobile-nav>.mobile-add:focus-visible{
+    outline:3px solid var(--accent-soft)!important;
+    outline-offset:3px!important;
+  }
+  :root[data-theme="dark"] .mobile-nav>.mobile-add{
+    border-color:color-mix(in srgb,var(--accent) 70%,white)!important;
+    box-shadow:0 10px 26px -8px color-mix(in srgb,var(--accent) 48%,transparent),0 3px 9px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.28)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-nav>.mobile-add{transition:none!important}
+}
