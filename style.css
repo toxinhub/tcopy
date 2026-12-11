@@ -7394,3 +7394,30 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   .hd>label.search>.search-input{font-size:13px!important}
 }
 
+/* v95 — remove the mobile search field's right-side inset.
+   Use the full grid track width (rather than 100% of an intrinsic grid item)
+   and keep the header's left/right safe-area padding symmetric. */
+@media (max-width:720px){
+  header.top.hd{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    padding-left:max(12px,env(safe-area-inset-left))!important;
+    padding-right:max(12px,env(safe-area-inset-right))!important;
+  }
+  header.top.hd>label.search{
+    grid-column:1/-1!important;
+    justify-self:stretch!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:380px){
+  header.top.hd{
+    padding-left:max(10px,env(safe-area-inset-left))!important;
+    padding-right:max(10px,env(safe-area-inset-right))!important;
+  }
+}
+
