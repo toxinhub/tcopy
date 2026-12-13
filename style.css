@@ -7658,3 +7658,19 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   #list .cards{columns:1!important;column-gap:0!important}
   #list .cards>.clip{margin-bottom:10px!important}
 }
+
+
+/* v108 — give masonry cards clear, consistent separation. */
+#list .cards{
+  column-gap:22px!important;
+  padding:2px 3px 4px!important;
+}
+#list .cards>.clip{margin:0 0 20px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:18px!important;padding:2px!important}
+  #list .cards>.clip{margin-bottom:16px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:13px!important}
+}
