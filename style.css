@@ -7674,3 +7674,19 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   #list .cards{column-gap:0!important;padding:0!important}
   #list .cards>.clip{margin-bottom:13px!important}
 }
+
+
+/* v109 — balanced masonry spacing: compact, but visually distinct. */
+#list .cards{
+  column-gap:16px!important;
+  padding:2px!important;
+}
+#list .cards>.clip{margin:0 0 14px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:12px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:12px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:10px!important}
+}
