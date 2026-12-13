@@ -7706,3 +7706,16 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   #list .cards{column-gap:0!important;padding:0!important}
   #list .cards>.clip{margin-bottom:8px!important}
 }
+
+
+/* v111 — slightly tighter masonry spacing. */
+#list .cards{column-gap:10px!important;padding:1px!important}
+#list .cards>.clip{margin:0 0 9px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:8px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:8px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:7px!important}
+}
