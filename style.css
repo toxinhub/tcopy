@@ -7745,3 +7745,9 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   #list .cards{column-gap:0!important;padding:0!important}
   #list .cards>.clip{margin-bottom:5px!important}
 }
+
+/* Full-reader management actions; never shown on note cards. */
+.reader-pin,.reader-edit,.reader-delete{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:650;white-space:nowrap}
+.reader-pin:hover,.reader-edit:hover{border-color:var(--accent);color:var(--accent)}
+.reader-delete{color:#c94b4b;border-color:color-mix(in srgb,#c94b4b 35%,var(--line))}
+.reader-delete:hover{background:color-mix(in srgb,#c94b4b 10%,var(--surface));}
