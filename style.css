@@ -7832,7 +7832,7 @@ html[data-theme="dark"] dialog.reader{
 }
 
 
-/* v119 — desktop reader: larger canvas, fuller note context, less wasted space. */
+/* v120 — desktop reader: adaptive note typography and balanced reading scale. */
 @media (min-width:721px){
   dialog.reader{
     width:min(96vw,1440px)!important;
@@ -7852,7 +7852,7 @@ html[data-theme="dark"] dialog.reader{
     overflow:hidden!important;
     text-overflow:ellipsis!important;
     white-space:nowrap!important;
-    font-size:19px!important;
+    font-size:17px!important;
   }
   .reader-tools{flex:0 0 auto!important;gap:8px!important}
   .reader-body{
@@ -7862,7 +7862,7 @@ html[data-theme="dark"] dialog.reader{
     max-width:none!important;
     box-sizing:border-box!important;
     padding:30px clamp(32px,4.2vw,68px) 42px!important;
-    font-size:var(--reader-size,19px)!important;
+    font-size:var(--reader-size,16px)!important;
     line-height:1.78!important;
     overflow:auto!important;
     white-space:pre-wrap!important;
