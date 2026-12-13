@@ -7830,3 +7830,47 @@ html[data-theme="dark"] dialog.reader{
     border-color:rgba(255,255,255,.28)!important;
   }
 }
+
+
+/* v119 — desktop reader: larger canvas, fuller note context, less wasted space. */
+@media (min-width:721px){
+  dialog.reader{
+    width:min(96vw,1440px)!important;
+    height:min(94dvh,1100px)!important;
+    max-width:none!important;
+    max-height:none!important;
+    border-radius:20px!important;
+  }
+  .reader-head{
+    flex:0 0 auto!important;
+    min-height:64px!important;
+    padding:12px 24px 12px 30px!important;
+  }
+  .reader-head>b{
+    min-width:0!important;
+    max-width:42%!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    font-size:19px!important;
+  }
+  .reader-tools{flex:0 0 auto!important;gap:8px!important}
+  .reader-body{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding:30px clamp(32px,4.2vw,68px) 42px!important;
+    font-size:var(--reader-size,19px)!important;
+    line-height:1.78!important;
+    overflow:auto!important;
+    white-space:pre-wrap!important;
+    overflow-wrap:anywhere!important;
+  }
+  .reader-body.code{
+    padding:26px clamp(24px,3vw,48px) 36px!important;
+    font-size:calc(var(--reader-size,19px) - 3px)!important;
+    line-height:1.7!important;
+  }
+}
