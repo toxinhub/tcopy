@@ -7616,7 +7616,7 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
     gap:8px;
   }
 }
-@media (max-width:459px){
+@media (max-width:359px){
   .cards{columns:1;column-gap:0}
   .cards > .clip{margin-bottom:10px;padding:12px}
 }
