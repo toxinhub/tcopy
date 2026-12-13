@@ -7732,3 +7732,16 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
   #list .cards{column-gap:0!important;padding:0!important}
   #list .cards>.clip{margin-bottom:6px!important}
 }
+
+
+/* v113 — slightly tighter card spacing, preserving clear separation. */
+#list .cards{column-gap:6px!important;padding:1px!important}
+#list .cards>.clip{margin:0 0 5px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:5px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:5px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:5px!important}
+}
