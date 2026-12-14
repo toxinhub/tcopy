@@ -49,7 +49,20 @@ let readerNoteId=null,readerFontSize=18,pendingDeleteId=null,readerEditMode=fals
 const readerSizesByNote=new Map();
 function openReader(c){if(!c||editing)return;clearTimeout(readerSaveTimer);readerEditMode=false;readerFocusMode=false;const reader=$("reader");reader.classList.remove("reader-focus","reader-keyboard-open");$("readerFocus").textContent="Focus";$("readerFocus").hidden=false;$("readerFocus").setAttribute("aria-pressed","false");$("readerEdit").disabled=false;$("readerCancelEdit").disabled=false;$("readerEdit").textContent="Edit";$("readerCancelEdit").hidden=true;$("readerCopy").hidden=false;$("readerSmaller").hidden=false;$("readerLarger").hidden=false;$("readerSaveStatus").hidden=true;readerNoteId=c.id;const firstLine=c.text.split("\n").find(line=>line.trim())||"Full note";$("readerTitle").textContent=firstLine.length>64?firstLine.slice(0,61)+"…":firstLine;const body=$("readerBody");const content=document.createElement("div");content.className="reader-content";content.textContent=c.text;body.replaceChildren(content);body.scrollTop=0;const codeNote=isCode(c.text);body.classList.toggle("code",codeNote);const noteLength=c.text.length;const noteLines=c.text.split("\n").length;const longestLine=Math.max(...c.text.split("\n").map(line=>line.length));reader.classList.remove("reader-xs","reader-compact","reader-medium","reader-large","reader-full");const readerSizeClass=noteLength<90&&noteLines<3&&longestLine<75?"reader-xs":noteLength<260&&noteLines<6&&longestLine<100?"reader-compact":noteLength<1100&&noteLines<22?"reader-medium":noteLength<3200&&noteLines<55?"reader-large":"reader-full";reader.classList.add(readerSizeClass);const savedReaderSize=readerSizesByNote.get(c.id);if(savedReaderSize){reader.style.setProperty("--reader-user-width",savedReaderSize.width+"px");reader.style.setProperty("--reader-user-height",savedReaderSize.height+"px")}else{reader.style.removeProperty("--reader-user-width");reader.style.removeProperty("--reader-user-height")}readerFontSize=18;body.style.setProperty("--reader-size",readerFontSize+"px");const canManage=(!!user&&c.ownerUid===user.uid)||(isAdmin&&document.body.classList.contains("admin"));const pin=$("readerPin"),edit=$("readerEdit"),del=$("readerDelete");pin.hidden=!canManage;pin.textContent=c.pinned?"Unpin":"Pin";pin.setAttribute("aria-pressed",String(!!c.pinned));edit.hidden=!canManage;if(del)del.hidden=!canManage;if(!reader.open)reader.showModal();if(window.visualViewport)document.documentElement.style.setProperty("--tcopy-visual-height",window.visualViewport.height+"px");requestAnimationFrame(updateReaderProgress);$("readerClose").focus({preventScroll:true})}
 function closeReader(){if($("reader").open)$("reader").close();readerNoteId=null;readerEditMode=false;readerFocusMode=false;$("reader").classList.remove("reader-focus","reader-keyboard-open")}
-function updateReaderProgress(){const body=$("readerBody"),bar=$("readerProgress"),fill=$("readerProgressFill");if(!body||!bar||!fill)return;const max=body.scrollHeight-body.clientHeight,progress=max>8?Math.round(body.scrollTop/max*100):0;bar.hidden=max<=8||readerEditMode;fill.style.height=progress+"%";bar.setAttribute("aria-valuenow",String(progress))}
+let readerProgressFrame=0;
+function updateReaderProgress(){
+ if(readerProgressFrame)return;
+ readerProgressFrame=requestAnimationFrame(()=>{
+  readerProgressFrame=0;
+  const body=$("readerBody"),bar=$("readerProgress"),fill=$("readerProgressFill");
+  if(!body||!bar||!fill)return;
+  const max=body.scrollHeight-body.clientHeight;
+  const progress=max>8?Math.max(0,Math.min(100,body.scrollTop/max*100)):0;
+  bar.hidden=max<=8||readerEditMode;
+  fill.style.transform="scaleY("+(progress/100)+")";
+  bar.setAttribute("aria-valuenow",String(Math.round(progress)));
+ });
+}
 let readerProgressPointerId=null;
 function moveReaderToProgress(clientY){const body=$("readerBody"),bar=$("readerProgress");if(!body||!bar||bar.hidden)return;const rect=bar.getBoundingClientRect(),max=body.scrollHeight-body.clientHeight;if(max<=0||rect.height<=0)return;const ratio=Math.max(0,Math.min(1,(clientY-rect.top)/rect.height));body.scrollTop=ratio*max;updateReaderProgress()}
 function beginReaderProgressDrag(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();readerProgressPointerId=e.pointerId;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}moveReaderToProgress(e.clientY)}
@@ -245,6 +258,15 @@ if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventLi
     reader.style.setProperty("--reader-user-height",nextHeight+"px");
     if(readerNoteId)readerSizesByNote.set(readerNoteId,{width:nextWidth,height:nextHeight});
   }
+  let resizeFrame=0,pendingSize=null;
+  function queueSize(width,height){
+    pendingSize={width,height};
+    if(resizeFrame)return;
+    resizeFrame=requestAnimationFrame(()=>{
+      resizeFrame=0;
+      if(pendingSize){applySize(pendingSize.width,pendingSize.height);pendingSize=null}
+    });
+  }
   handle.addEventListener("pointerdown",event=>{
     if(!desktop()||!reader.open||event.button!==0)return;
     event.preventDefault();
@@ -255,11 +277,13 @@ if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventLi
   handle.addEventListener("pointermove",event=>{
     if(!drag||drag.pointerId!==event.pointerId)return;
     event.preventDefault();
-    applySize(drag.width+(event.clientX-drag.x),drag.height+(event.clientY-drag.y));
+    queueSize(drag.width+(event.clientX-drag.x),drag.height+(event.clientY-drag.y));
   });
   const end=event=>{
     if(!drag||event.pointerId!==drag.pointerId)return;
     drag=null;
+    if(resizeFrame){cancelAnimationFrame(resizeFrame);resizeFrame=0}
+    if(pendingSize){applySize(pendingSize.width,pendingSize.height);pendingSize=null}
     try{if(handle.hasPointerCapture(event.pointerId))handle.releasePointerCapture(event.pointerId)}catch{}
   };
   handle.addEventListener("pointerup",end);
