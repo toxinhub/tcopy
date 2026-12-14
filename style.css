@@ -8999,32 +8999,3 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   color:var(--accent-ink)!important;
  }
 }
-
-
-/* v165 — separate the title surface from the transparent toolbar area on mobile. */
-@media(max-width:720px){
- dialog.reader .reader-head{
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  gap:0!important;padding:0!important;background:transparent!important;
- }
- dialog.reader .reader-title-section{
-  display:flex!important;align-items:center!important;width:100%!important;
-  min-height:calc(58px + env(safe-area-inset-top))!important;
-  padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))!important;
-  background:var(--surface)!important;
- }
- dialog.reader .reader-title-section>b#readerTitle{max-width:100%!important;background:transparent!important}
- dialog.reader .reader-toolbar-section{
-  display:flex!important;align-items:center!important;justify-content:flex-end!important;
-  width:100%!important;min-height:50px!important;
-  padding:4px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left))!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
- }
- dialog.reader .reader-tools{
-  display:flex!important;align-items:center!important;justify-content:flex-end!important;
-  width:100%!important;background:transparent!important;border:0!important;box-shadow:none!important;
- }
-}
-@media(min-width:721px){
- dialog.reader .reader-title-section,dialog.reader .reader-toolbar-section{display:contents}
-}
