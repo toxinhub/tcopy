@@ -8188,3 +8188,27 @@ html[data-theme="dark"] dialog.reader{
   dialog.reader.reader-large{width:var(--reader-user-width, min(760px,calc(100vw - 64px)))!important}
   dialog.reader.reader-full{width:var(--reader-user-width, min(880px,calc(100vw - 64px)))!important}
 }
+
+
+/* v138 — smoother reader progress and frame-synced modal resizing. */
+.reader-progress-rail>span{
+  height:100%!important;
+  transform:scaleY(0);
+  transform-origin:top center;
+  will-change:transform;
+  transition:transform 110ms cubic-bezier(.22,.61,.36,1)!important;
+}
+@media(min-width:821px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    will-change:width,height;
+  }
+  .reader-resize-handle{touch-action:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reader-progress-rail>span{transition:none!important}
+  dialog.reader{will-change:auto!important}
+}
