@@ -8973,29 +8973,3 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   display:none!important;
  }
 }
-
-
-/* v164 — make only the toolbar container transparent; preserve individual controls. */
-@media(max-width:720px){
- dialog.reader .reader-tools{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  padding:0!important;
- }
- dialog.reader .reader-tools button:not(#readerClose){
-  background:var(--surface-2)!important;
-  background-image:none!important;
-  border:1px solid var(--line-strong)!important;
-  box-shadow:none!important;
- }
- dialog.reader .reader-tools #readerCopy{
-  background:var(--accent)!important;
-  border-color:var(--accent)!important;
-  color:var(--accent-ink)!important;
- }
-}
