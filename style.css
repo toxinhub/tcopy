@@ -7874,3 +7874,52 @@ html[data-theme="dark"] dialog.reader{
     line-height:1.7!important;
   }
 }
+
+
+/* v121 — desktop reader modal grows with the actual note content. */
+@media (min-width:721px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    height:auto!important;
+    max-height:86dvh!important;
+    margin:auto!important;
+  }
+  dialog.reader.reader-xs{
+    width:min(460px,calc(100vw - 48px))!important;
+  }
+  dialog.reader.reader-compact{
+    width:min(580px,calc(100vw - 48px))!important;
+  }
+  dialog.reader.reader-medium{
+    width:min(760px,calc(100vw - 56px))!important;
+  }
+  dialog.reader.reader-large{
+    width:min(1000px,calc(100vw - 64px))!important;
+    max-height:90dvh!important;
+  }
+  dialog.reader.reader-full{
+    width:min(1240px,94vw)!important;
+    max-height:92dvh!important;
+  }
+  dialog.reader.reader-xs .reader-body,
+  dialog.reader.reader-compact .reader-body,
+  dialog.reader.reader-medium .reader-body{
+    flex:0 1 auto!important;
+    min-height:0!important;
+    max-height:calc(86dvh - 66px)!important;
+    padding:22px clamp(22px,3vw,38px) 28px!important;
+  }
+  dialog.reader.reader-xs .reader-body{
+    min-height:30px!important;
+  }
+  dialog.reader.reader-large .reader-body,
+  dialog.reader.reader-full .reader-body{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    max-height:calc(90dvh - 66px)!important;
+    padding:28px clamp(28px,4vw,60px) 36px!important;
+  }
+}
