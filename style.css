@@ -8973,3 +8973,19 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   display:none!important;
  }
 }
+
+
+/* v164 — fade only the toolbar's surrounding surface while the note is scrolled. */
+.reader-toolbar-wrap{
+ display:flex;align-items:center;justify-content:center;flex:none;min-width:0;
+ padding:4px;border-radius:14px;
+ background:var(--surface-2);
+ transition:background-color .24s ease,background .24s ease;
+}
+.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+}
+@media(max-width:720px){
+ dialog.reader .reader-toolbar-wrap{padding:2px;border-radius:12px;}
+}
+@media(prefers-reduced-motion:reduce){.reader-toolbar-wrap{transition:none!important}}
