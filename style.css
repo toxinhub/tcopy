@@ -9176,3 +9176,25 @@ dialog.reader .reader-body{padding-top:88px!important}
  dialog.reader .reader-toolbar-row .reader-tools{gap:3px!important}
  dialog.reader .reader-body{padding-top:82px!important}
 }
+
+
+/* v170 — transparent floating toolbar; blur only the scrolling content beneath it. */
+dialog.reader .reader-toolbar-row{
+ position:absolute!important;z-index:20!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+dialog.reader .reader-toolbar-wrap{
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:blur(7px) saturate(1.08)!important;
+ backdrop-filter:blur(7px) saturate(1.08)!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+dialog.reader .reader-body{padding-top:28px!important}
+@media(max-width:720px){
+ dialog.reader .reader-body{padding-top:22px!important}
+}
