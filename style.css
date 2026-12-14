@@ -8604,3 +8604,10 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   border-radius:9px!important;
  }
 }
+
+
+/* v147 — slightly smaller note text on mobile cards. */
+@media(max-width:820px){
+  #list .clip>.txt:not(.code){font-size:15px!important;line-height:1.68!important}
+  #list .clip>.txt.link-text{font-size:14.5px!important;line-height:1.65!important}
+}
