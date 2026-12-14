@@ -8650,3 +8650,51 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   font-size:inherit!important;line-height:inherit!important;
  }
 }
+
+
+/* v153 — compact, balanced glass toolbar for the mobile Reader (including guest mode). */
+@media(max-width:720px){
+ dialog.reader .reader-tools{
+  display:flex!important;flex:0 1 auto!important;
+  width:max-content!important;max-width:100%!important;min-width:0!important;
+  align-self:flex-start!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;
+  padding:5px!important;
+  border:1px solid color-mix(in srgb,var(--line-strong) 78%,transparent)!important;
+  border-radius:14px!important;
+  background:color-mix(in srgb,var(--surface) 72%,transparent)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.055),inset 0 1px 0 rgba(255,255,255,.28)!important;
+ }
+ dialog.reader .reader-tools button{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  max-width:38px!important;height:38px!important;min-height:38px!important;
+  max-height:38px!important;margin:0!important;padding:0!important;
+  border:1px solid transparent!important;border-radius:10px!important;
+  background:transparent!important;box-shadow:none!important;
+ }
+ dialog.reader .reader-tools .reader-copy{
+  border-color:color-mix(in srgb,var(--accent) 18%,transparent)!important;
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+  box-shadow:0 2px 7px var(--accent-soft)!important;
+ }
+ dialog.reader .reader-tools .reader-close{
+  border-color:transparent!important;background:transparent!important;
+ }
+ dialog.reader .reader-tools button:hover{
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+ }
+ dialog.reader .reader-tools .reader-copy:hover{
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+ }
+}
+@media(max-width:360px){
+ dialog.reader .reader-tools{gap:6px!important;padding:4px!important}
+ dialog.reader .reader-tools button{
+  flex-basis:36px!important;width:36px!important;min-width:36px!important;
+  max-width:36px!important;height:36px!important;min-height:36px!important;
+ }
+}
