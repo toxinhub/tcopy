@@ -9273,3 +9273,32 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
  }
  dialog.reader .reader-body{padding-top:18px!important}
 }
+
+
+/* v175 — desktop: place toolbar inside the title bar; mobile keeps its own second row. */
+@media(min-width:721px){
+ dialog.reader .reader-head{
+  position:relative!important;display:flex!important;flex:0 0 64px!important;
+  min-height:64px!important;height:64px!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:10px 20px!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  display:block!important;flex:1 1 auto!important;width:auto!important;
+  max-width:calc(100% - 330px)!important;min-width:0!important;
+  margin:0!important;text-align:left!important;
+ }
+ dialog.reader .reader-toolbar-row{
+  position:absolute!important;top:50%!important;right:54px!important;left:auto!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  width:max-content!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;z-index:30!important;
+ }
+ dialog.reader .reader-toolbar-wrap{margin:0!important;padding:3px 7px!important}
+ dialog.reader .reader-body{padding-top:18px!important}
+}
+@media(max-width:720px){
+ dialog.reader .reader-head{height:auto!important;min-height:0!important}
+ dialog.reader .reader-toolbar-row{position:absolute!important;top:49px!important;left:0!important;right:0!important;transform:none!important}
+}
