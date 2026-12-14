@@ -8593,3 +8593,14 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
  }
  dialog.reader .reader-tools button .ui-icon{width:17px!important;height:17px!important;flex-basis:17px!important}
 }
+
+
+/* v146 — compact tag field in the mobile reader edit form only. */
+@media(max-width:720px){
+ dialog.reader .reader-edit-tags{
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin-top:8px!important;padding:7px 10px!important;
+  font-size:13px!important;line-height:1.25!important;
+  border-radius:9px!important;
+ }
+}
