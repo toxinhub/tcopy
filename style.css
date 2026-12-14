@@ -9224,3 +9224,11 @@ dialog.reader .reader-body{padding-top:88px!important}
  dialog.reader .reader-toolbar-wrap{padding:3px 6px!important}
  dialog.reader .reader-body{padding-top:82px!important}
 }
+
+
+/* v172 — make the reader toolbar pill transparent only while the note is scrolled. */
+dialog.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
