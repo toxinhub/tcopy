@@ -8934,3 +8934,42 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   backdrop-filter:none!important;
  }
 }
+
+
+/* v163 — mobile Reader toolbar: remove every button tile and text label; keep icons only. */
+@media(max-width:720px){
+ dialog.reader .reader-tools,
+ dialog.reader .reader-tools button,
+ dialog.reader .reader-tools button:hover,
+ dialog.reader .reader-tools button:active,
+ dialog.reader .reader-tools button:focus,
+ dialog.reader .reader-tools button:focus-visible{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+ }
+ dialog.reader .reader-tools button{
+  font-size:0!important;
+  line-height:0!important;
+  text-indent:-9999px!important;
+  overflow:hidden!important;
+ }
+ dialog.reader .reader-tools button .ui-icon{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  text-indent:0!important;
+ }
+ dialog.reader .reader-tools .reader-copy{
+  color:var(--accent)!important;
+ }
+ dialog.reader .reader-tools button::before,
+ dialog.reader .reader-tools button::after{
+  content:none!important;
+  display:none!important;
+ }
+}
