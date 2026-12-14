@@ -7545,3 +7545,1708 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
 
 /* Incremental feed loading: keep the first mobile paint light. */
 .load-more-notes{display:block;width:min(100%,280px);min-height:42px;margin:8px auto 28px;padding:9px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--muted);font:650 12px/1.3 var(--f-b);transition:background .18s,border-color .18s,color .18s}.load-more-notes:not(:disabled):active{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}.load-more-notes:disabled{opacity:.65;cursor:wait}
+
+
+/* v105 — keep the standalone mobile plus identical in light and dark themes. */
+@media screen and (max-width:820px){
+  :root[data-theme="dark"] .mobile-nav>.mobile-add,
+  :root[data-theme="dark"] .mobile-nav>.mobile-add:hover,
+  :root[data-theme="dark"] .mobile-nav>.mobile-add:active,
+  :root[data-theme="dark"] .mobile-nav>.mobile-add:focus,
+  :root[data-theme="dark"] .mobile-nav>.mobile-add:focus-visible{
+    display:flex!important;
+    width:88px!important;height:88px!important;
+    min-width:88px!important;min-height:88px!important;
+    padding:0!important;margin:0!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;
+    color:#F28C28!important;
+    box-shadow:none!important;
+    font-family:Arial,sans-serif!important;
+    font-size:88px!important;font-weight:400!important;
+    line-height:.85!important;letter-spacing:0!important;
+    text-align:center!important;text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    outline:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  :root[data-theme="dark"] .mobile-nav>.mobile-add::before,
+  :root[data-theme="dark"] .mobile-nav>.mobile-add::after{
+    display:none!important;content:none!important;
+  }
+  :root[data-theme="dark"] .mobile-nav>.mobile-add:active{
+    transform:scale(.94)!important;
+  }
+}
+
+
+/* Google Keep-inspired responsive masonry note grid */
+.cards{
+  display:block;
+  columns:2;
+  column-gap:14px;
+  column-fill:balance;
+}
+.cards > .clip{
+  display:inline-flex;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  vertical-align:top;
+  break-inside:avoid;
+  -webkit-column-break-inside:avoid;
+  margin:0 0 14px;
+}
+@media (min-width:1100px){
+  .cards{column-gap:16px}
+  .cards > .clip{margin-bottom:16px}
+}
+@media (max-width:720px){
+  .cards{
+    display:block;
+    columns:2;
+    column-gap:10px;
+  }
+  .cards > .clip{
+    display:inline-flex;
+    width:100%;
+    margin-bottom:10px;
+    padding:11px;
+    border-radius:13px;
+    gap:8px;
+  }
+}
+@media (max-width:359px){
+  .cards{columns:1;column-gap:0}
+  .cards > .clip{margin-bottom:10px;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cards > .clip{animation:none;transition:none}
+}
+
+
+/* v107 — apply masonry to the real notes container; #list specificity
+   overrides legacy grid rules that previously kept the cards in rows. */
+#list .cards{
+  display:block!important;
+  columns:3!important;
+  column-gap:16px!important;
+  column-fill:balance!important;
+  grid-template-columns:none!important;
+  grid-auto-flow:initial!important;
+  grid-template-rows:none!important;
+  gap:0!important;
+  row-gap:0!important;
+  overflow:visible!important;
+}
+#list .cards>.clip{
+  display:inline-flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  vertical-align:top!important;
+  break-inside:avoid!important;
+  -webkit-column-break-inside:avoid!important;
+  margin:0 0 16px!important;
+}
+@media(max-width:1024px){
+  #list .cards{columns:2!important;column-gap:14px!important}
+  #list .cards>.clip{margin-bottom:14px!important}
+}
+@media(max-width:359px){
+  #list .cards{columns:1!important;column-gap:0!important}
+  #list .cards>.clip{margin-bottom:10px!important}
+}
+
+
+/* v108 — give masonry cards clear, consistent separation. */
+#list .cards{
+  column-gap:22px!important;
+  padding:2px 3px 4px!important;
+}
+#list .cards>.clip{margin:0 0 20px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:18px!important;padding:2px!important}
+  #list .cards>.clip{margin-bottom:16px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:13px!important}
+}
+
+
+/* v109 — balanced masonry spacing: compact, but visually distinct. */
+#list .cards{
+  column-gap:16px!important;
+  padding:2px!important;
+}
+#list .cards>.clip{margin:0 0 14px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:12px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:12px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:10px!important}
+}
+
+
+/* v110 — tighter, balanced spacing between note cards. */
+#list .cards{
+  column-gap:12px!important;
+  padding:1px!important;
+}
+#list .cards>.clip{margin:0 0 10px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:9px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:9px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:8px!important}
+}
+
+
+/* v111 — slightly tighter masonry spacing. */
+#list .cards{column-gap:10px!important;padding:1px!important}
+#list .cards>.clip{margin:0 0 9px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:8px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:8px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:7px!important}
+}
+
+
+/* v112 — make the note grid a little more compact. */
+#list .cards{column-gap:8px!important;padding:1px!important}
+#list .cards>.clip{margin:0 0 7px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:6px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:6px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:6px!important}
+}
+
+
+/* v113 — slightly tighter card spacing, preserving clear separation. */
+#list .cards{column-gap:6px!important;padding:1px!important}
+#list .cards>.clip{margin:0 0 5px!important}
+@media(max-width:1024px){
+  #list .cards{column-gap:5px!important;padding:1px!important}
+  #list .cards>.clip{margin-bottom:5px!important}
+}
+@media(max-width:359px){
+  #list .cards{column-gap:0!important;padding:0!important}
+  #list .cards>.clip{margin-bottom:5px!important}
+}
+
+/* Full-reader management actions; never shown on note cards. */
+.reader-pin,.reader-edit,.reader-delete{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:12px;font-weight:650;white-space:nowrap}
+.reader-pin:hover,.reader-edit:hover{border-color:var(--accent);color:var(--accent)}
+.reader-delete{color:#c94b4b;border-color:color-mix(in srgb,#c94b4b 35%,var(--line))}
+.reader-delete:hover{background:color-mix(in srgb,#c94b4b 10%,var(--surface));}
+
+
+/* Responsive note separation: desktop hover depth, mobile touch clarity. */
+#list .cards>.clip{
+  border:1px solid color-mix(in srgb,var(--line) 82%,var(--ink) 18%)!important;
+  border-radius:14px!important;
+  background:var(--surface)!important;
+  box-shadow:0 1px 2px rgba(20,18,12,.045),0 5px 14px -12px rgba(20,18,12,.20)!important;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease!important;
+}
+@media (hover:hover) and (pointer:fine) and (min-width:721px){
+  #list .cards>.clip:hover{
+    border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;
+    box-shadow:0 2px 5px rgba(20,18,12,.055),0 12px 24px -17px rgba(20,18,12,.28)!important;
+    transform:translateY(-2px);
+  }
+}
+@media (max-width:720px){
+  #list .cards>.clip{
+    border-color:color-mix(in srgb,var(--line) 72%,var(--ink) 28%)!important;
+    border-radius:13px!important;
+    box-shadow:0 1px 2px rgba(20,18,12,.055),0 4px 10px -9px rgba(20,18,12,.20)!important;
+  }
+  #list .cards>.clip:active{
+    border-color:color-mix(in srgb,var(--accent) 48%,var(--line))!important;
+    box-shadow:0 1px 3px rgba(20,18,12,.08)!important;
+  }
+}
+html[data-theme="dark"] #list .cards>.clip{
+  border-color:color-mix(in srgb,var(--line) 72%,white 28%)!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 16px -12px rgba(0,0,0,.55)!important;
+}
+@media (hover:hover) and (pointer:fine) and (min-width:721px){
+  html[data-theme="dark"] #list .cards>.clip:hover{
+    border-color:color-mix(in srgb,var(--accent) 52%,var(--line))!important;
+    box-shadow:0 3px 7px rgba(0,0,0,.22),0 14px 28px -18px rgba(0,0,0,.65)!important;
+  }
+}
+dialog.reader{
+  border:1.5px solid color-mix(in srgb,var(--line) 65%,var(--ink) 35%)!important;
+  box-shadow:0 28px 80px -20px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.035)!important;
+}
+html[data-theme="dark"] dialog.reader{
+  border-color:color-mix(in srgb,var(--line) 58%,white 42%)!important;
+}
+@media(max-width:720px){
+  dialog.reader{
+    width:calc(100vw - 20px)!important;
+    height:min(88dvh,900px)!important;
+    border-radius:17px!important;
+  }
+  .reader-head{padding:10px 11px 10px 15px!important}
+  .reader-body{padding:22px 17px!important}
+}
+
+
+/* v118 — slightly brighter white edges in dark mode; keep all theme surfaces unchanged. */
+:root[data-theme="dark"] #list .cards>.clip{
+  border:1px solid rgba(255,255,255,.25)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22),0 5px 14px -11px rgba(0,0,0,.72)!important;
+}
+:root[data-theme="dark"] #list .cards>.clip:hover,
+:root[data-theme="dark"] #list .cards>.clip:focus-within{
+  border-color:rgba(255,255,255,.34)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.28),0 7px 17px -12px rgba(0,0,0,.78)!important;
+}
+:root[data-theme="dark"] dialog.reader{
+  border:1.5px solid rgba(255,255,255,.30)!important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.28),0 28px 80px -20px rgba(0,0,0,.72)!important;
+}
+@media(max-width:720px){
+  :root[data-theme="dark"] #list .cards>.clip{
+    border-color:rgba(255,255,255,.27)!important;
+    box-shadow:0 0 0 1px rgba(0,0,0,.2),0 4px 11px -9px rgba(0,0,0,.72)!important;
+  }
+  :root[data-theme="dark"] dialog.reader{
+    border-color:rgba(255,255,255,.28)!important;
+  }
+}
+
+
+/* v120 — desktop reader: adaptive note typography and balanced reading scale. */
+@media (min-width:721px){
+  dialog.reader{
+    width:min(96vw,1440px)!important;
+    height:min(94dvh,1100px)!important;
+    max-width:none!important;
+    max-height:none!important;
+    border-radius:20px!important;
+  }
+  .reader-head{
+    flex:0 0 auto!important;
+    min-height:64px!important;
+    padding:12px 24px 12px 30px!important;
+  }
+  .reader-head>b{
+    min-width:0!important;
+    max-width:42%!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    font-size:17px!important;
+  }
+  .reader-tools{flex:0 0 auto!important;gap:8px!important}
+  .reader-body{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding:30px clamp(32px,4.2vw,68px) 42px!important;
+    font-size:var(--reader-size,16px)!important;
+    line-height:1.78!important;
+    overflow:auto!important;
+    white-space:pre-wrap!important;
+    overflow-wrap:anywhere!important;
+  }
+  .reader-body.code{
+    padding:26px clamp(24px,3vw,48px) 36px!important;
+    font-size:calc(var(--reader-size,19px) - 3px)!important;
+    line-height:1.7!important;
+  }
+}
+
+
+/* v121 — desktop reader modal grows with the actual note content. */
+@media (min-width:721px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    height:auto!important;
+    max-height:86dvh!important;
+    margin:auto!important;
+  }
+  dialog.reader.reader-xs{
+    width:min(460px,calc(100vw - 48px))!important;
+  }
+  dialog.reader.reader-compact{
+    width:min(580px,calc(100vw - 48px))!important;
+  }
+  dialog.reader.reader-medium{
+    width:min(760px,calc(100vw - 56px))!important;
+  }
+  dialog.reader.reader-large{
+    width:min(1000px,calc(100vw - 64px))!important;
+    max-height:90dvh!important;
+  }
+  dialog.reader.reader-full{
+    width:min(1240px,94vw)!important;
+    max-height:92dvh!important;
+  }
+  dialog.reader.reader-xs .reader-body,
+  dialog.reader.reader-compact .reader-body,
+  dialog.reader.reader-medium .reader-body{
+    flex:0 1 auto!important;
+    min-height:0!important;
+    max-height:calc(86dvh - 66px)!important;
+    padding:22px clamp(22px,3vw,38px) 28px!important;
+  }
+  dialog.reader.reader-xs .reader-body{
+    min-height:30px!important;
+  }
+  dialog.reader.reader-large .reader-body,
+  dialog.reader.reader-full .reader-body{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    max-height:calc(90dvh - 66px)!important;
+    padding:28px clamp(28px,4vw,60px) 36px!important;
+  }
+}
+
+
+/* v122 — consistent reader type size and visible text-size controls. */
+.reader-size{
+  display:grid!important;place-items:center!important;
+  width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;
+  padding:0!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;background:var(--surface-2)!important;
+  color:var(--ink)!important;
+  font:700 19px/1 'Poppins','Hind Siliguri',sans-serif!important;
+  cursor:pointer!important;user-select:none!important;
+}
+.reader-size:hover{border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent)!important}
+.reader-size:active{transform:scale(.94)}
+.reader-size:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+.reader-body,.reader-body.code{font-size:var(--reader-size,16px)!important}
+@media(max-width:720px){
+  .reader-tools{gap:4px!important}
+  .reader-size{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+}
+
+/* v123 — edit notes directly inside the reader modal. */
+.reader-edit-text{
+  display:block!important;width:100%!important;min-height: min(52dvh,460px)!important;
+  max-height:62dvh!important;resize:vertical!important;box-sizing:border-box!important;
+  padding:18px!important;border:1px solid var(--line)!important;border-radius:12px!important;
+  background:var(--bg)!important;color:var(--ink)!important;
+  font:inherit!important;line-height:1.7!important;white-space:pre-wrap!important;
+}
+.reader-edit-tags{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  margin-top:14px!important;padding:12px 14px!important;
+  border:1px solid var(--line)!important;border-radius:10px!important;
+  background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;
+}
+.reader-edit-cancel{
+  height:38px;padding:0 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface-2);color:var(--ink);
+  font-size:12px;font-weight:650;cursor:pointer;
+}
+.reader-edit-cancel:hover{border-color:var(--accent);color:var(--accent)}
+.reader-edit[hidden],.reader-edit-cancel[hidden]{display:none!important}
+@media(max-width:720px){
+ .reader-edit-text{min-height:42dvh!important;max-height:56dvh!important;padding:14px!important}
+ .reader-tools{gap:4px!important}
+ .reader-edit-cancel{height:34px;padding:0 9px}
+}
+
+
+/* v126 — native reader scrollbar doubles as the reading-position indicator. */
+.reader-body{
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--accent) 78%,var(--muted)) var(--surface-2);
+}
+.reader-body::-webkit-scrollbar{width:7px;height:7px}
+.reader-body::-webkit-scrollbar-track{background:var(--surface-2);border-radius:8px}
+.reader-body::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--accent) 78%,var(--muted));
+  border:2px solid var(--surface-2);border-radius:8px;
+}
+.reader-body::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.reader-body::-webkit-scrollbar-corner{background:transparent}
+.reader-content{
+  width:min(100%,96ch);margin-inline:auto;
+  color:inherit;line-height:1.72;letter-spacing:.002em;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.reader-body.code .reader-content{
+  width:100%;max-width:none;font-family:var(--f-m);
+  line-height:1.7;letter-spacing:0;
+}
+.reader-save-status{
+  align-self:center;max-width:30vw;padding:4px 8px;border-radius:999px;
+  color:var(--muted);background:var(--surface-2);
+  font:600 10px/1.2 var(--f-b);white-space:nowrap;
+}
+.reader-save-status[hidden]{display:none!important}
+.reader-save-status[data-state="dirty"]{color:var(--muted)}
+.reader-save-status[data-state="saving"]{color:var(--accent)}
+.reader-save-status[data-state="saved"]{color:var(--success);background:color-mix(in srgb,var(--success) 10%,var(--surface))}
+.reader-save-status[data-state="error"]{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--surface))}
+.reader-focus-toggle{
+  min-width:54px!important;height:36px!important;min-height:36px!important;
+  padding:0 10px!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;background:transparent!important;
+  color:var(--muted)!important;font:650 11px/1 var(--f-b)!important;
+}
+.reader-focus-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important;background:var(--accent-soft)!important}
+.reader-edit-hint{
+  margin-top:10px;padding:0 2px;color:var(--muted);
+  font:500 11px/1.5 var(--f-b);
+}
+.reader.reader-focus .reader-head{
+  min-height:42px!important;padding:5px 12px!important;
+  justify-content:flex-end!important;border-bottom-color:transparent!important;
+}
+.reader.reader-focus .reader-head>b,
+.reader.reader-focus #readerSaveStatus{display:none!important}
+.reader.reader-focus .reader-tools>button:not(#readerFocus):not(#readerClose){display:none!important}
+.reader.reader-focus .reader-body{
+  padding-top:clamp(22px,5vh,54px)!important;
+  padding-bottom:clamp(28px,6vh,64px)!important;
+}
+.reader.reader-keyboard-open{
+  height:var(--tcopy-visual-height,100dvh)!important;
+  max-height:var(--tcopy-visual-height,100dvh)!important;
+}
+.reader-keyboard-open .reader-body{min-height:0!important}
+.reader-keyboard-open .reader-edit-text{
+  min-height:min(34dvh,240px)!important;
+  max-height:calc(var(--tcopy-visual-height,100dvh) - 190px)!important;
+}
+@media(max-width:720px){
+  .reader-content{width:100%;line-height:1.72}
+  .reader-save-status{max-width:24vw;font-size:9px;padding:4px 6px}
+  .reader-focus-toggle{min-width:48px!important;height:34px!important;min-height:34px!important;padding:0 8px!important}
+  .reader.reader-focus .reader-head{min-height:calc(44px + env(safe-area-inset-top))!important;padding:calc(5px + env(safe-area-inset-top)) 10px 5px!important}
+  .reader.reader-focus .reader-body{padding-left:18px!important;padding-right:18px!important}
+}
+
+
+/* v127 — vertical reading progress occupies the former scrollbar gutter. */
+.reader-viewport{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
+.reader-viewport>.reader-body{flex:1;width:100%;height:100%;min-height:0;scrollbar-width:none}
+.reader-viewport>.reader-body::-webkit-scrollbar{display:none;width:0;height:0}
+.reader-progress-rail{
+  position:absolute;z-index:4;top:12px;right:3px;bottom:12px;width:7px;
+  overflow:hidden;border-radius:999px;background:var(--surface-2);
+  pointer-events:auto;cursor:pointer;touch-action:none;opacity:.95;
+}
+.reader-progress-rail[hidden]{display:none!important}
+.reader-progress-rail>span{
+  position:absolute;top:0;left:0;right:0;height:0;border-radius:999px;
+  background:var(--accent);transition:height 100ms linear;
+}
+.reader.reader-focus .reader-progress-rail{top:8px;bottom:8px}
+@media(prefers-reduced-motion:reduce){.reader-progress-rail>span{transition:none!important}}
+
+/* v128 — reduce excessive desktop reader side gutters without changing mobile layout. */
+@media(min-width:721px){
+  .reader-viewport>.reader-body{
+    padding:28px 24px 40px!important;
+  }
+  .reader-viewport>.reader-body>.reader-content{
+    width:min(100%,112ch)!important;
+    max-width:none!important;
+    margin-inline:auto!important;
+  }
+}
+
+/* v130 — lock the desktop reader defaults to the approved reference layout. */
+@media(min-width:721px){
+  .reader-viewport>.reader-body{
+    font-size:var(--reader-size,16px)!important;
+    padding:28px 24px 40px!important;
+  }
+  .reader-viewport>.reader-body>.reader-content{
+    width:min(100%,112ch)!important;
+    max-width:112ch!important;
+    margin-inline:auto!important;
+  }
+}
+
+/* v131 — enforce the approved desktop reader typography and modal-edge spacing
+   after all note-length-specific reader rules. */
+@media(min-width:721px){
+  dialog.reader .reader-viewport>.reader-body{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding:28px 48px 36px!important;
+    font-size:16px!important;
+    line-height:1.72!important;
+  }
+  dialog.reader .reader-viewport>.reader-body>.reader-content{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0 auto!important;
+    font-size:inherit!important;
+    line-height:inherit!important;
+  }
+  dialog.reader .reader-viewport>.reader-body.code{
+    padding:26px 40px 36px!important;
+  }
+}
+
+
+/* v132 — slightly larger default desktop reader text. */
+@media(min-width:721px){
+  dialog.reader .reader-viewport>.reader-body{font-size:var(--reader-size,18px)!important;line-height:1.74!important}
+  dialog.reader .reader-viewport>.reader-body>.reader-content{font-size:inherit!important;line-height:inherit!important}
+}
+
+
+/* v134 — narrower desktop reader with user-resizable dimensions. */
+@media (min-width:821px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    height:auto!important;
+    max-height:88dvh!important;
+    min-width:360px!important;
+    min-height:280px!important;
+    max-width:calc(100vw - 48px)!important;
+    resize:both!important;
+    overflow:hidden!important;
+  }
+  dialog.reader.reader-xs{width:min(400px,calc(100vw - 48px))!important}
+  dialog.reader.reader-compact{width:min(480px,calc(100vw - 48px))!important}
+  dialog.reader.reader-medium{width:min(620px,calc(100vw - 56px))!important}
+  dialog.reader.reader-large{width:min(760px,calc(100vw - 64px))!important}
+  dialog.reader.reader-full{width:min(880px,calc(100vw - 64px))!important}
+}
+@media(max-width:820px){
+  dialog.reader{resize:none!important}
+}
+
+
+/* v135 — custom draggable desktop reader resize handle. */
+@media(min-width:821px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    height:var(--reader-user-height, auto)!important;
+    min-width:360px!important;
+    min-height:280px!important;
+    max-width:calc(100vw - 48px)!important;
+    max-height:88dvh!important;
+    resize:none!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  .reader-resize-handle{
+    position:absolute;z-index:20;right:3px;bottom:3px;
+    width:24px;height:24px;display:block;cursor:nwse-resize;
+    touch-action:none;user-select:none;border-radius:5px;
+    background:
+      linear-gradient(135deg,transparent 0 48%,var(--muted) 49% 54%,transparent 55%),
+      linear-gradient(135deg,transparent 0 64%,var(--muted) 65% 70%,transparent 71%),
+      linear-gradient(135deg,transparent 0 80%,var(--muted) 81% 86%,transparent 87%);
+    opacity:.68;
+  }
+  .reader-resize-handle:hover,.reader-resize-handle:focus-visible{opacity:1;outline:2px solid var(--accent);outline-offset:-2px}
+}
+@media(max-width:820px){
+  dialog.reader{resize:none!important}
+  .reader-resize-handle{display:none!important}
+}
+
+/* v136 — retain note-length-based default widths until the user resizes. */
+@media(min-width:821px){
+  dialog.reader.reader-xs{width:var(--reader-user-width, min(400px,calc(100vw - 48px)))!important}
+  dialog.reader.reader-compact{width:var(--reader-user-width, min(480px,calc(100vw - 48px)))!important}
+  dialog.reader.reader-medium{width:var(--reader-user-width, min(620px,calc(100vw - 56px)))!important}
+  dialog.reader.reader-large{width:var(--reader-user-width, min(760px,calc(100vw - 64px)))!important}
+  dialog.reader.reader-full{width:var(--reader-user-width, min(880px,calc(100vw - 64px)))!important}
+}
+
+
+/* v138 — smoother reader progress and frame-synced modal resizing. */
+.reader-progress-rail>span{
+  height:100%!important;
+  transform:scaleY(0);
+  transform-origin:top center;
+  will-change:transform;
+  transition:transform 110ms cubic-bezier(.22,.61,.36,1)!important;
+}
+@media(min-width:821px){
+  dialog.reader.reader-xs,
+  dialog.reader.reader-compact,
+  dialog.reader.reader-medium,
+  dialog.reader.reader-large,
+  dialog.reader.reader-full{
+    will-change:width,height;
+  }
+  .reader-resize-handle{touch-action:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reader-progress-rail>span{transition:none!important}
+  dialog.reader{will-change:auto!important}
+}
+
+/* v139 — responsive reader toolbar: clear hierarchy on desktop, touch-first on mobile. */
+dialog.reader .reader-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;
+}
+dialog.reader .reader-head>b{
+  flex:1 1 auto!important;min-width:0!important;max-width:min(34%,360px)!important;
+  font-weight:700!important;letter-spacing:-.035em!important;
+}
+dialog.reader .reader-tools{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 1 auto!important;min-width:0!important;gap:7px!important;
+}
+dialog.reader .reader-tools button{
+  min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0 11px!important;border:1px solid var(--line-strong)!important;
+  border-radius:11px!important;background:var(--surface-2)!important;
+  color:var(--muted)!important;font-size:12px!important;font-weight:650!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.035)!important;
+}
+dialog.reader .reader-tools button:hover{
+  transform:translateY(-1px);
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+  box-shadow:0 4px 12px var(--accent-soft)!important;
+}
+dialog.reader .reader-tools .reader-size{
+  width:40px!important;min-width:40px!important;padding:0!important;
+  background:color-mix(in srgb,var(--surface-2) 78%,var(--accent-soft))!important;
+  color:var(--ink)!important;font-size:18px!important;
+}
+dialog.reader .reader-tools .reader-copy{
+  min-width:76px!important;border-color:var(--accent)!important;
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+  box-shadow:0 3px 10px var(--accent-soft)!important;
+}
+dialog.reader .reader-tools .reader-edit{
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-tools .reader-pin[aria-pressed="true"],
+dialog.reader .reader-tools .reader-focus-toggle[aria-pressed="true"]{
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-tools .reader-delete{
+  border-color:color-mix(in srgb,var(--danger) 30%,var(--line))!important;
+  background:color-mix(in srgb,var(--danger) 7%,var(--surface))!important;
+  color:var(--danger)!important;
+}
+dialog.reader .reader-tools .reader-close{
+  width:40px!important;min-width:40px!important;padding:0!important;
+  border-color:transparent!important;background:transparent!important;
+  color:var(--muted)!important;font-size:25px!important;font-weight:400!important;
+}
+dialog.reader .reader-tools .reader-close:hover{
+  border-color:color-mix(in srgb,var(--danger) 24%,var(--line))!important;
+  background:color-mix(in srgb,var(--danger) 10%,transparent)!important;
+  color:var(--danger)!important;box-shadow:none!important;
+}
+dialog.reader .reader-save-status{
+  flex:none!important;margin-right:3px!important;padding:5px 8px!important;
+  border:1px solid var(--line)!important;border-radius:999px!important;
+  font-size:10px!important;font-weight:650!important;white-space:nowrap!important;
+}
+@media(max-width:720px){
+  dialog.reader .reader-head{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;align-content:start!important;
+    gap:9px!important;min-height:0!important;
+    padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))!important;
+  }
+  dialog.reader .reader-head>b{
+    display:block!important;max-width:100%!important;width:100%!important;
+    font-size:15px!important;line-height:1.25!important;
+  }
+  dialog.reader .reader-tools{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    justify-content:flex-start!important;gap:6px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    padding:1px 1px 4px!important;margin:0!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
+  }
+  dialog.reader .reader-tools::-webkit-scrollbar{display:none!important}
+  dialog.reader .reader-tools button{
+    flex:0 0 auto!important;min-width:36px!important;width:auto!important;
+    height:36px!important;min-height:36px!important;padding:0 9px!important;
+    border-radius:10px!important;font-size:11px!important;
+  }
+  dialog.reader .reader-tools .reader-size{
+    width:36px!important;min-width:36px!important;padding:0!important;font-size:17px!important;
+  }
+  dialog.reader .reader-tools .reader-copy{min-width:64px!important;padding-inline:10px!important}
+  dialog.reader .reader-tools .reader-close{width:36px!important;min-width:36px!important;font-size:23px!important}
+  dialog.reader .reader-save-status{font-size:9px!important;padding:4px 7px!important}
+}
+@media(max-width:380px){
+  dialog.reader .reader-head{gap:7px!important}
+  dialog.reader .reader-tools{gap:5px!important}
+  dialog.reader .reader-tools button{padding-inline:8px!important}
+  dialog.reader .reader-tools .reader-size,
+  dialog.reader .reader-tools .reader-close{width:34px!important;min-width:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.reader .reader-tools button{transition:none!important}
+}
+
+/* v140 — icon-first reader toolbar; labels remain accessible via title and aria-label. */
+@media(min-width:0px){
+  dialog.reader .reader-tools button{
+    position:relative!important;display:inline-grid!important;place-items:center!important;
+    font-size:0!important;line-height:0!important;white-space:nowrap!important;
+  }
+  dialog.reader .reader-tools button::before{
+    content:"";display:block;width:18px;height:18px;flex:none;
+    background:currentColor;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-position:center;mask-position:center;
+    -webkit-mask-size:contain;mask-size:contain;
+  }
+  dialog.reader .reader-tools #readerSmaller::before,
+  dialog.reader .reader-tools #readerLarger::before{width:17px;height:17px}
+  dialog.reader .reader-tools #readerSmaller::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerLarger::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerPin::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 3 5 5-4 1-4 4-1 5-2-2-5 5 4-7-2-2 5-1 4-4z'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 3 5 5-4 1-4 4-1 5-2-2-5 5 4-7-2-2 5-1 4-4z'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerEdit::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerCancelEdit::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m18 6-12 12M6 6l12 12'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m18 6-12 12M6 6l12 12'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerDelete::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerCopy::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerFocus::before{
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerClose::before{
+    width:19px;height:19px;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m18 6-12 12M6 6l12 12'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m18 6-12 12M6 6l12 12'/%3E%3C/svg%3E");
+  }
+  dialog.reader .reader-tools #readerCopy{width:40px!important;min-width:40px!important;padding:0!important}
+  dialog.reader .reader-tools #readerFocus{width:40px!important;min-width:40px!important;padding:0!important}
+  dialog.reader .reader-tools #readerCancelEdit{width:40px!important;min-width:40px!important;padding:0!important}
+  dialog.reader .reader-tools #readerPin,
+  dialog.reader .reader-tools #readerEdit,
+  dialog.reader .reader-tools #readerDelete{width:40px!important;min-width:40px!important;padding:0!important}
+}
+@media(max-width:720px){
+  dialog.reader .reader-tools{gap:6px!important}
+  dialog.reader .reader-tools button{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;border-radius:10px!important}
+  dialog.reader .reader-tools button::before{width:17px;height:17px}
+  dialog.reader .reader-tools #readerClose::before{width:18px;height:18px}
+  dialog.reader .reader-tools #readerSaveStatus{font-size:9px!important;line-height:1.2!important}
+}
+@media(prefers-reduced-motion:reduce){dialog.reader .reader-tools button{transition:none!important}}
+
+
+/* v141 — keep icon controls single, aligned and correctly hidden. */
+dialog.reader .reader-tools{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 8px)!important;
+  flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;
+  overflow-y:hidden!important;scrollbar-width:none!important;
+}
+dialog.reader .reader-tools::-webkit-scrollbar{display:none!important}
+dialog.reader .reader-tools button{
+  display:inline-grid!important;place-items:center!important;align-items:center!important;
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;padding:0!important;
+  font-size:0!important;line-height:0!important;white-space:nowrap!important;
+}
+dialog.reader .reader-tools button[hidden],
+dialog.reader .reader-tools [hidden]{display:none!important}
+dialog.reader .reader-tools button::before{
+  content:"";display:block;width:18px;height:18px;flex:none;
+}
+dialog.reader .reader-tools #readerClose{font-size:0!important;line-height:0!important}
+dialog.reader .reader-tools #readerCopy{background:var(--accent)!important;color:var(--accent-ink)!important}
+dialog.reader .reader-tools #readerCopy:hover{background:var(--accent)!important;filter:brightness(1.06)}
+dialog.reader .reader-tools #readerDelete{color:var(--danger)!important}
+dialog.reader .reader-tools #readerPin[aria-pressed="true"],
+dialog.reader .reader-tools #readerFocus[aria-pressed="true"]{
+  color:var(--accent)!important;background:var(--accent-soft)!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;
+}
+@media(max-width:720px){
+  dialog.reader .reader-head{min-width:0!important;gap:8px!important}
+  dialog.reader .reader-head>b{flex:0 1 auto!important;min-width:0!important;max-width:26%!important}
+  dialog.reader .reader-tools{flex:1 1 auto!important;max-width:none!important;gap:4px!important}
+  dialog.reader .reader-tools button{
+    flex-basis:36px!important;width:36px!important;min-width:36px!important;
+    height:36px!important;min-height:36px!important;border-radius:9px!important;
+  }
+  dialog.reader .reader-tools button::before{width:17px;height:17px}
+  dialog.reader .reader-tools #readerClose::before{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.reader .reader-tools button{transition:none!important}
+}
+
+
+/* v142 — clean, unified inline-SVG reader toolbar. */
+dialog.reader .reader-head{display:flex;align-items:center;gap:14px}
+dialog.reader .reader-head>b{min-width:0;flex:1 1 auto}
+dialog.reader .reader-tools{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 1 auto!important;gap:7px!important;min-width:0!important;max-width:100%!important;
+ padding:5px!important;border:1px solid var(--line)!important;border-radius:15px!important;
+ background:var(--surface-2)!important;overflow-x:auto!important;scrollbar-width:none!important;
+}
+dialog.reader .reader-tools::-webkit-scrollbar{display:none}
+dialog.reader .reader-tools button{
+ position:relative!important;display:grid!important;place-items:center!important;
+ flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+ height:38px!important;min-height:38px!important;padding:0!important;
+ border:1px solid transparent!important;border-radius:11px!important;
+ background:transparent!important;color:var(--muted)!important;
+ font-size:0!important;line-height:0!important;box-shadow:none!important;
+ transition:background .16s ease,color .16s ease,transform .16s ease!important;
+}
+dialog.reader .reader-tools button .ui-icon{
+ display:block!important;width:18px!important;height:18px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+dialog.reader .reader-tools button:hover{
+ background:var(--surface)!important;color:var(--ink)!important;
+ border-color:var(--line)!important;transform:translateY(-1px);
+}
+dialog.reader .reader-tools button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+dialog.reader .reader-tools button[hidden]{display:none!important}
+dialog.reader .reader-tools #readerCopy{
+ background:var(--accent)!important;color:var(--accent-ink)!important;
+ border-color:transparent!important;box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 24%,transparent)!important;
+}
+dialog.reader .reader-tools #readerCopy:hover{filter:brightness(1.06)}
+dialog.reader .reader-tools #readerDelete{color:var(--danger)!important}
+dialog.reader .reader-tools #readerDelete:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)!important}
+dialog.reader .reader-tools #readerPin[aria-pressed="true"],
+dialog.reader .reader-tools #readerFocus[aria-pressed="true"]{
+ background:var(--accent-soft)!important;color:var(--accent)!important;
+ border-color:color-mix(in srgb,var(--accent) 24%,transparent)!important;
+}
+dialog.reader .reader-tools #readerClose{margin-left:3px;border-left:1px solid var(--line)!important;border-radius:0 10px 10px 0!important}
+dialog.reader .reader-tools #readerSaveStatus{
+ flex:0 0 auto!important;max-width:76px!important;margin:0 3px!important;
+ font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+:root[data-theme="dark"] dialog.reader .reader-tools{background:color-mix(in srgb,var(--surface-2) 90%,#000)!important}
+@media(max-width:720px){
+ dialog.reader .reader-head{gap:8px!important;padding-inline:12px!important}
+ dialog.reader .reader-head>b{max-width:24%!important;font-size:15px!important}
+ dialog.reader .reader-tools{gap:3px!important;padding:3px!important;border-radius:13px!important}
+ dialog.reader .reader-tools button{flex-basis:34px!important;width:34px!important;min-width:34px!important;height:36px!important;min-height:36px!important;border-radius:9px!important}
+ dialog.reader .reader-tools button .ui-icon{width:17px!important;height:17px!important}
+ dialog.reader .reader-tools #readerClose{margin-left:1px!important}
+}
+@media(prefers-reduced-motion:reduce){dialog.reader .reader-tools button{transition:none!important}}
+
+
+/* v143 — icon-only reader controls: no labels, status text, or toolbar chrome. */
+dialog.reader .reader-tools{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;gap:8px!important;overflow:visible!important}
+dialog.reader .reader-tools button{font-size:0!important;letter-spacing:0!important;text-indent:-9999px!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important}
+dialog.reader .reader-tools button::before,
+dialog.reader .reader-tools button::after{content:none!important;display:none!important}
+dialog.reader .reader-tools button .ui-icon{position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;flex:none!important}
+dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0!important;border-radius:10px!important}
+@media(max-width:720px){dialog.reader .reader-tools{gap:4px!important;padding:0!important}}
+
+
+/* v144 — mobile reader toolbar: title row + compact, horizontally scrollable icon strip. */
+@media(max-width:720px){
+ dialog.reader .reader-head{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:7px!important;
+  padding:10px 12px!important;min-width:0!important;
+ }
+ dialog.reader .reader-head>b{
+  display:block!important;flex:0 0 100%!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;margin:0!important;
+  font-size:15px!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ dialog.reader .reader-tools{
+  display:flex!important;flex:0 0 100%!important;width:100%!important;
+  min-width:0!important;max-width:100%!important;
+  flex-flow:row nowrap!important;justify-content:flex-start!important;align-items:center!important;
+  gap:3px!important;padding:0 0 2px!important;margin:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-width:none!important;-ms-overflow-style:none!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
+ }
+ dialog.reader .reader-tools::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+ dialog.reader .reader-tools button{
+  position:relative!important;display:inline-flex!important;flex:0 0 30px!important;
+  width:30px!important;min-width:30px!important;max-width:30px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:8px!important;
+  font-size:0!important;line-height:0!important;text-indent:-9999px!important;
+  overflow:hidden!important;box-shadow:none!important;
+ }
+ dialog.reader .reader-tools button .ui-icon{
+  position:absolute!important;left:50%!important;top:50%!important;
+  inset:auto!important;width:17px!important;height:17px!important;
+  transform:translate(-50%,-50%)!important;display:block!important;
+ }
+ dialog.reader .reader-tools #readerClose{margin:0!important;border:0!important;border-radius:8px!important}
+ dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+}
+
+
+/* v145 — mobile reader icons: visible SVGs, one fixed row, no text clipping. */
+@media(max-width:720px){
+ dialog.reader .reader-head{
+  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;
+ }
+ dialog.reader .reader-head>b{
+  display:block!important;flex:0 0 auto!important;width:100%!important;
+  max-width:100%!important;margin:0!important;
+ }
+ dialog.reader .reader-tools{
+  display:flex!important;flex:0 0 auto!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:0!important;overflow:visible!important;touch-action:auto!important;
+ }
+ dialog.reader .reader-tools button{
+  position:relative!important;display:flex!important;flex:0 0 32px!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  color:var(--ink)!important;font-size:0!important;line-height:0!important;
+  text-indent:0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;
+ }
+ dialog.reader .reader-tools button .ui-icon{
+  position:static!important;display:block!important;flex:0 0 18px!important;
+  width:18px!important;height:18px!important;min-width:18px!important;
+  margin:0!important;inset:auto!important;transform:none!important;
+  opacity:1!important;visibility:visible!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;
+ }
+ dialog.reader .reader-tools #readerCopy{
+  color:var(--accent-ink)!important;background:var(--accent)!important;
+  border-radius:9px!important;
+ }
+ dialog.reader .reader-tools #readerDelete{color:var(--danger)!important}
+ dialog.reader .reader-tools #readerClose{margin:0!important}
+ dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+}
+@media(max-width:360px){
+ dialog.reader .reader-tools{justify-content:space-between!important;gap:0!important}
+ dialog.reader .reader-tools button{
+  flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important;
+ }
+ dialog.reader .reader-tools button .ui-icon{width:17px!important;height:17px!important;flex-basis:17px!important}
+}
+
+
+/* v146 — compact tag field in the mobile reader edit form only. */
+@media(max-width:720px){
+ dialog.reader .reader-edit-tags{
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin-top:8px!important;padding:7px 10px!important;
+  font-size:13px!important;line-height:1.25!important;
+  border-radius:9px!important;
+ }
+}
+
+
+/* v148 — compact mobile note text. */
+@media(max-width:820px){
+  #list .clip>.txt:not(.code){font-size:14px!important;line-height:1.65!important}
+  #list .clip>.txt.link-text{font-size:14px!important;line-height:1.65!important}
+}
+
+
+/* v150 — visible mobile divider below each note heading. */
+@media(max-width:820px){
+  #list .cards>.clip>.clip-head{
+    display:flex!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    padding:0 0 9px!important;
+    margin:0 0 2px!important;
+    border:0!important;
+    background-image:linear-gradient(to right,color-mix(in srgb,var(--muted) 42%,transparent),color-mix(in srgb,var(--muted) 42%,transparent))!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 1px!important;
+    background-position:left bottom!important;
+  }
+}
+
+
+/* v151 — divider directly below the Reader modal title, not note cards. */
+@media(max-width:720px){
+ dialog.reader .reader-head>b#readerTitle{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  padding:0 0 10px!important;margin:0 0 2px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--muted) 48%,transparent)!important;
+ }
+}
+
+
+/* v152 — smaller default note typography inside the mobile Reader modal. */
+@media(max-width:720px){
+ dialog.reader .reader-viewport>.reader-body{
+  font-size:var(--reader-size,16px)!important;
+  line-height:1.68!important;
+ }
+ dialog.reader .reader-viewport>.reader-body>.reader-content{
+  font-size:inherit!important;line-height:inherit!important;
+ }
+}
+
+
+/* v153 — compact, balanced glass toolbar for the mobile Reader (including guest mode). */
+@media(max-width:720px){
+ dialog.reader .reader-tools{
+  display:flex!important;flex:0 1 auto!important;
+  width:max-content!important;max-width:100%!important;min-width:0!important;
+  align-self:flex-start!important;
+  flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;
+  padding:5px!important;
+  border:1px solid color-mix(in srgb,var(--line-strong) 78%,transparent)!important;
+  border-radius:14px!important;
+  background:color-mix(in srgb,var(--surface) 72%,transparent)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  backdrop-filter:blur(14px)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.055),inset 0 1px 0 rgba(255,255,255,.28)!important;
+ }
+ dialog.reader .reader-tools button{
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  max-width:38px!important;height:38px!important;min-height:38px!important;
+  max-height:38px!important;margin:0!important;padding:0!important;
+  border:1px solid transparent!important;border-radius:10px!important;
+  background:transparent!important;box-shadow:none!important;
+ }
+ dialog.reader .reader-tools .reader-copy{
+  border-color:color-mix(in srgb,var(--accent) 18%,transparent)!important;
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+  box-shadow:0 2px 7px var(--accent-soft)!important;
+ }
+ dialog.reader .reader-tools .reader-close{
+  border-color:transparent!important;background:transparent!important;
+ }
+ dialog.reader .reader-tools button:hover{
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+ }
+ dialog.reader .reader-tools .reader-copy:hover{
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+ }
+}
+@media(max-width:360px){
+ dialog.reader .reader-tools{gap:6px!important;padding:4px!important}
+ dialog.reader .reader-tools button{
+  flex-basis:36px!important;width:36px!important;min-width:36px!important;
+  max-width:36px!important;height:36px!important;min-height:36px!important;
+ }
+}
+
+
+/* v154 — center the mobile Reader title and keep guest/user controls inside the viewport. */
+@media(max-width:720px){
+ dialog.reader .reader-head{
+  align-items:stretch!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  width:100%!important;max-width:100%!important;
+  text-align:center!important;
+  margin-inline:auto!important;
+ }
+ dialog.reader .reader-tools{
+  display:flex!important;
+  align-self:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:7px!important;
+  padding:5px!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-tools button{
+  flex:0 0 36px!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  box-sizing:border-box!important;
+ }
+ dialog.reader .reader-tools #readerClose{
+  position:relative!important;inset:auto!important;
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;
+  max-width:36px!important;margin:0!important;
+ }
+ dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+}
+@media(max-width:380px){
+ dialog.reader .reader-tools{gap:5px!important;padding:4px!important}
+ dialog.reader .reader-tools button,
+ dialog.reader .reader-tools #readerClose{
+  flex-basis:34px!important;width:34px!important;min-width:34px!important;
+  max-width:34px!important;height:34px!important;min-height:34px!important;
+ }
+}
+
+
+/* v155 — floating bare close glyph above the mobile Reader modal. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-tools #readerClose{
+  position:absolute!important;
+  top:-46px!important;right:2px!important;left:auto!important;inset-block:auto!important;
+  display:grid!important;place-items:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:36px!important;min-height:36px!important;
+  max-height:36px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;
+ }
+ dialog.reader .reader-tools #readerClose:hover,
+ dialog.reader .reader-tools #readerClose:active,
+ dialog.reader .reader-tools #readerClose:focus-visible{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;transform:none!important;
+ }
+ dialog.reader .reader-tools #readerClose .ui-icon{
+  width:25px!important;height:25px!important;min-width:25px!important;
+  flex:0 0 25px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+}
+
+
+/* v156 — align the floating close cross with the user's marked position. */
+@media(max-width:720px){
+ dialog.reader .reader-tools #readerClose{
+  position:absolute!important;
+  top:-52px!important;right:44px!important;left:auto!important;
+  inset-block:auto!important;
+  color:var(--ink)!important;
+ }
+ dialog.reader .reader-tools #readerClose:hover,
+ dialog.reader .reader-tools #readerClose:active,
+ dialog.reader .reader-tools #readerClose:focus-visible{
+  color:var(--ink)!important;
+ }
+}
+
+
+/* v157 — mount the close control as a direct dialog child so it truly sits outside the modal panel. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  overflow:visible!important;
+ }
+ dialog.reader>.reader-close#readerClose{
+  position:absolute!important;
+  top:-54px!important;right:8px!important;left:auto!important;
+  z-index:20!important;
+  display:grid!important;place-items:center!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  font-size:0!important;line-height:1!important;
+ }
+ dialog.reader>.reader-close#readerClose::before{
+  content:"×"!important;display:block!important;
+  color:var(--ink)!important;font:400 34px/1 Arial,sans-serif!important;
+ }
+ dialog.reader>.reader-close#readerClose:hover,
+ dialog.reader>.reader-close#readerClose:active,
+ dialog.reader>.reader-close#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  transform:none!important;
+ }
+ dialog.reader .reader-tools #readerClose{display:none!important}
+}
+
+
+/* v158 — floating close control is a sibling, never part of the modal layout. */
+@media(max-width:720px){
+ dialog.reader{
+  overflow:hidden!important;
+ }
+ .reader-close-float#readerClose{
+  position:fixed!important;z-index:10000!important;
+  display:grid!important;place-items:center!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  font-size:0!important;line-height:1!important;
+  transform:none!important;
+ }
+ .reader-close-float#readerClose[hidden]{display:none!important}
+ .reader-close-float#readerClose::before{content:none!important;display:none!important}
+ .reader-close-float#readerClose .ui-icon{
+  display:block!important;width:26px!important;height:26px!important;
+  min-width:26px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+ .reader-close-float#readerClose:hover,
+ .reader-close-float#readerClose:active,
+ .reader-close-float#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:var(--ink)!important;transform:none!important;
+ }
+}
+
+
+/* v159 — keep the floating close glyph in the dialog top layer, outside its panel without affecting dimensions. */
+@media(max-width:720px){
+ dialog.reader{
+  overflow:visible!important;
+ }
+ dialog.reader>.reader-close-float#readerClose{
+  position:absolute!important;
+  top:-48px!important;right:8px!important;left:auto!important;
+  z-index:2147483000!important;
+  display:grid!important;place-items:center!important;
+  width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;font-size:0!important;line-height:1!important;
+  transform:none!important;
+ }
+ dialog.reader>.reader-close-float#readerClose[hidden]{display:none!important}
+ dialog.reader>.reader-close-float#readerClose::before{content:none!important;display:none!important}
+ dialog.reader>.reader-close-float#readerClose .ui-icon{
+  display:block!important;width:27px!important;height:27px!important;
+  min-width:27px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+ dialog.reader>.reader-close-float#readerClose:hover,
+ dialog.reader>.reader-close-float#readerClose:active,
+ dialog.reader>.reader-close-float#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;transform:none!important;
+ }
+}
+
+
+/* v160 — restore the mobile Reader as a rounded floating panel; keep the bare close glyph above it. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  width:calc(100vw - 20px)!important;
+  max-width:calc(100vw - 20px)!important;
+  height:calc(100dvh - 64px)!important;
+  max-height:calc(100dvh - 64px)!important;
+  min-width:0!important;min-height:0!important;
+  margin:auto!important;
+  border:1px solid var(--line-strong)!important;
+  border-radius:22px!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-head{
+  border-radius:21px 21px 0 0!important;
+ }
+ dialog.reader .reader-viewport{
+  min-height:0!important;
+  border-radius:0 0 21px 21px!important;
+  overflow:hidden!important;
+ }
+ dialog.reader>.reader-close-float#readerClose{
+  top:-36px!important;right:6px!important;
+  width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+ }
+}
+
+
+/* v162 — remove the mobile Reader toolbar pill background entirely. */
+@media(max-width:720px){
+ dialog.reader .reader-tools{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+ }
+}
+
+
+/* v163 — legacy all-button transparency rule superseded by v164. */
+@media(max-width:720px){
+ dialog.reader .reader-tools,
+ dialog.reader .reader-tools button,
+ dialog.reader .reader-tools button:hover,
+ dialog.reader .reader-tools button:active,
+ dialog.reader .reader-tools button:focus,
+ dialog.reader .reader-tools button:focus-visible{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+ }
+ dialog.reader .reader-tools button{
+  font-size:0!important;
+  line-height:0!important;
+  text-indent:-9999px!important;
+  overflow:hidden!important;
+ }
+ dialog.reader .reader-tools button .ui-icon{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  text-indent:0!important;
+ }
+ dialog.reader .reader-tools .reader-copy{
+  color:var(--accent)!important;
+ }
+ dialog.reader .reader-tools button::before,
+ dialog.reader .reader-tools button::after{
+  content:none!important;
+  display:none!important;
+ }
+}
+
+
+/* v164 — fade only the toolbar's surrounding surface while the note is scrolled. */
+.reader-toolbar-wrap{
+ display:flex;align-items:center;justify-content:center;flex:none;min-width:0;
+ padding:4px;border-radius:14px;
+ background:var(--surface-2);
+ transition:background-color .24s ease,background .24s ease;
+}
+.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+}
+@media(max-width:720px){
+ dialog.reader .reader-toolbar-wrap{padding:2px;border-radius:12px;}
+}
+@media(prefers-reduced-motion:reduce){.reader-toolbar-wrap{transition:none!important}}
+
+
+/* v165 — make the toolbar row itself transparent on scroll, while retaining the title surface. */
+dialog.reader.reader-scrolled .reader-head{
+ background:transparent!important;
+}
+dialog.reader.reader-scrolled .reader-head>b#readerTitle{
+ background:var(--surface)!important;
+}
+dialog.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+}
+
+
+/* v166 — strict three-part Reader layout: title bar, toolbar row, note. */
+dialog.reader .reader-head{
+ display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ gap:0!important;margin:0!important;padding:12px 16px!important;
+ border:0!important;border-radius:0!important;
+ background:var(--surface)!important;box-shadow:none!important;
+}
+dialog.reader .reader-head>b#readerTitle{
+ display:block!important;flex:1 1 auto!important;width:100%!important;
+ max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;background:transparent!important;text-align:center!important;
+}
+dialog.reader .reader-toolbar-row{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;width:100%!important;min-width:0!important;
+ min-height:42px!important;height:auto!important;margin:0!important;padding:2px 10px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+dialog.reader .reader-toolbar-wrap{
+ display:flex!important;flex:0 1 auto!important;align-items:center!important;
+ justify-content:center!important;min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+dialog.reader .reader-viewport{
+ flex:1 1 auto!important;min-height:0!important;margin:0!important;
+ border:0!important;border-radius:0 0 21px 21px!important;
+}
+dialog.reader.reader-scrolled .reader-head,
+dialog.reader.reader-scrolled .reader-toolbar-row,
+dialog.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:720px){
+ dialog.reader .reader-head{padding:10px 14px!important;}
+ dialog.reader .reader-toolbar-row{min-height:40px!important;padding:1px 8px!important;}
+ dialog.reader .reader-toolbar-row .reader-tools{gap:5px!important;}
+}
+
+
+/* v168 — Reader hierarchy: floating close, divided title, floating toolbar, content. */
+dialog.reader{
+ position:relative!important;
+ overflow:visible!important;
+}
+dialog.reader>.reader-close-float#readerClose{
+ position:absolute!important;
+ top:-48px!important;right:8px!important;left:auto!important;
+ z-index:2147483000!important;
+ display:grid!important;place-items:center!important;
+ width:38px!important;min-width:38px!important;max-width:38px!important;
+ height:38px!important;min-height:38px!important;max-height:38px!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:var(--ink)!important;font-size:0!important;line-height:1!important;
+ transform:none!important;
+}
+dialog.reader>.reader-close-float#readerClose[hidden]{display:none!important}
+dialog.reader>.reader-close-float#readerClose::before{content:none!important;display:none!important}
+dialog.reader>.reader-close-float#readerClose .ui-icon{
+ display:block!important;width:27px!important;height:27px!important;
+ min-width:27px!important;stroke:currentColor!important;stroke-width:2!important;
+}
+dialog.reader>.reader-close-float#readerClose:hover,
+dialog.reader>.reader-close-float#readerClose:active,
+dialog.reader>.reader-close-float#readerClose:focus-visible{
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:var(--ink)!important;transform:none!important;
+}
+dialog.reader .reader-head{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;width:100%!important;
+ padding:13px 16px 12px!important;margin:0!important;
+ border:0!important;border-bottom:1px solid var(--line-strong)!important;
+ border-radius:21px 21px 0 0!important;
+ background:var(--surface)!important;box-shadow:none!important;
+}
+dialog.reader .reader-head>b#readerTitle{
+ display:block!important;flex:1 1 auto!important;width:100%!important;
+ margin:0!important;padding:0!important;border:0!important;
+ background:transparent!important;text-align:center!important;
+}
+dialog.reader .reader-toolbar-row{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;width:100%!important;min-width:0!important;
+ min-height:0!important;margin:0!important;padding:12px 12px 14px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+dialog.reader .reader-toolbar-wrap{
+ display:flex!important;flex:0 1 auto!important;align-items:center!important;
+ justify-content:center!important;min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:999px!important;
+ background:transparent!important;box-shadow:none!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ display:flex!important;flex:0 1 auto!important;align-items:center!important;
+ justify-content:center!important;flex-wrap:wrap!important;gap:6px!important;
+ width:max-content!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:5px 8px!important;
+ border:1px solid var(--line-strong)!important;border-radius:999px!important;
+ background:var(--surface)!important;
+ box-shadow:0 7px 22px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+}
+dialog.reader .reader-viewport{
+ flex:1 1 auto!important;min-height:0!important;margin:0!important;
+ border:0!important;border-radius:0 0 21px 21px!important;
+}
+dialog.reader.reader-scrolled .reader-head{background:var(--surface)!important}
+dialog.reader.reader-scrolled .reader-toolbar-row,
+dialog.reader.reader-scrolled .reader-toolbar-wrap{background:transparent!important}
+@media(max-width:720px){
+ dialog.reader>.reader-close-float#readerClose{top:-43px!important;right:5px!important}
+ dialog.reader .reader-head{padding:11px 14px 10px!important}
+ dialog.reader .reader-toolbar-row{padding:10px 8px 12px!important}
+ dialog.reader .reader-toolbar-row .reader-tools{gap:4px!important;padding:4px 6px!important}
+}
+
+
+/* v169 — floating reader toolbar over softly blurred note text. */
+dialog.reader{position:relative!important}
+dialog.reader .reader-toolbar-row{
+ position:absolute!important;top:52px!important;left:0!important;right:0!important;
+ z-index:20!important;display:flex!important;justify-content:center!important;
+ align-items:center!important;width:100%!important;height:auto!important;
+ min-height:0!important;margin:0!important;padding:3px 10px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ pointer-events:none!important;
+}
+dialog.reader .reader-toolbar-wrap{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:calc(100% - 12px)!important;
+ margin:0!important;padding:3px 6px!important;
+ border:0!important;border-radius:12px!important;
+ background:color-mix(in srgb,var(--surface) 13%,transparent)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:blur(8px) saturate(1.08)!important;
+ backdrop-filter:blur(8px) saturate(1.08)!important;
+ pointer-events:auto!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:wrap!important;gap:5px!important;width:max-content!important;
+ max-width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools button,
+dialog.reader .reader-toolbar-row .reader-tools button:hover,
+dialog.reader .reader-toolbar-row .reader-tools button:active,
+dialog.reader .reader-toolbar-row .reader-tools button:focus-visible{
+ border:0!important;border-radius:9px!important;background:transparent!important;
+ background-image:none!important;box-shadow:none!important;outline-offset:2px!important;
+}
+dialog.reader .reader-viewport{position:relative!important;flex:1 1 auto!important;min-height:0!important}
+dialog.reader .reader-body{padding-top:88px!important}
+@media(max-width:720px){
+ dialog.reader .reader-toolbar-row{top:49px!important;padding:2px 7px!important}
+ dialog.reader .reader-toolbar-wrap{padding:2px 4px!important;border-radius:10px!important}
+ dialog.reader .reader-toolbar-row .reader-tools{gap:3px!important}
+ dialog.reader .reader-body{padding-top:82px!important}
+}
+
+
+/* v170 — transparent floating toolbar; blur only the scrolling content beneath it. */
+dialog.reader .reader-toolbar-row{
+ position:absolute!important;z-index:20!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+dialog.reader .reader-toolbar-wrap{
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:blur(7px) saturate(1.08)!important;
+ backdrop-filter:blur(7px) saturate(1.08)!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+dialog.reader .reader-body{padding-top:28px!important}
+@media(max-width:720px){
+ dialog.reader .reader-body{padding-top:22px!important}
+}
+
+
+/* v171 — keep note text below the floating pill; blur the backdrop, not the toolbar. */
+dialog.reader .reader-toolbar-wrap{
+ padding:4px 8px!important;
+ border:1px solid var(--line-strong)!important;
+ border-radius:999px!important;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.09)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(1.08)!important;
+ backdrop-filter:blur(9px) saturate(1.08)!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ filter:none!important;opacity:1!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools button{
+ filter:none!important;opacity:1!important;
+}
+dialog.reader .reader-body{padding-top:88px!important}
+@media(max-width:720px){
+ dialog.reader .reader-toolbar-wrap{padding:3px 6px!important}
+ dialog.reader .reader-body{padding-top:82px!important}
+}
+
+
+/* v172 — make the reader toolbar pill transparent only while the note is scrolled. */
+dialog.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+
+
+/* v173 — lower and whiten the reader close cross for visual balance. */
+dialog.reader>.reader-close-float#readerClose{
+ top:-42px!important;
+ color:#fff!important;
+}
+dialog.reader>.reader-close-float#readerClose .ui-icon{
+ color:#fff!important;stroke:#fff!important;
+}
+dialog.reader>.reader-close-float#readerClose:hover,
+dialog.reader>.reader-close-float#readerClose:active,
+dialog.reader>.reader-close-float#readerClose:focus-visible{
+ color:#fff!important;
+}
+@media(max-width:720px){
+ dialog.reader>.reader-close-float#readerClose{top:-37px!important}
+}
