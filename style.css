@@ -8892,3 +8892,33 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   color:#fff!important;transform:none!important;
  }
 }
+
+
+/* v160 — restore the mobile Reader as a rounded floating panel; keep the bare close glyph above it. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  width:calc(100vw - 20px)!important;
+  max-width:calc(100vw - 20px)!important;
+  height:calc(100dvh - 64px)!important;
+  max-height:calc(100dvh - 64px)!important;
+  min-width:0!important;min-height:0!important;
+  margin:auto!important;
+  border:1px solid var(--line-strong)!important;
+  border-radius:22px!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-head{
+  border-radius:21px 21px 0 0!important;
+ }
+ dialog.reader .reader-viewport{
+  min-height:0!important;
+  border-radius:0 0 21px 21px!important;
+  overflow:hidden!important;
+ }
+ dialog.reader>.reader-close-float#readerClose{
+  top:-42px!important;right:6px!important;
+  width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+ }
+}
