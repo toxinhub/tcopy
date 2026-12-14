@@ -8936,7 +8936,7 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
 }
 
 
-/* v163 — mobile Reader toolbar: remove every button tile and text label; keep icons only. */
+/* v163 — legacy all-button transparency rule superseded by v164. */
 @media(max-width:720px){
  dialog.reader .reader-tools,
  dialog.reader .reader-tools button,
@@ -8971,5 +8971,31 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
  dialog.reader .reader-tools button::after{
   content:none!important;
   display:none!important;
+ }
+}
+
+
+/* v164 — make only the toolbar container transparent; preserve individual controls. */
+@media(max-width:720px){
+ dialog.reader .reader-tools{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0!important;
+ }
+ dialog.reader .reader-tools button:not(#readerClose){
+  background:var(--surface-2)!important;
+  background-image:none!important;
+  border:1px solid var(--line-strong)!important;
+  box-shadow:none!important;
+ }
+ dialog.reader .reader-tools #readerCopy{
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  color:var(--accent-ink)!important;
  }
 }
