@@ -8388,3 +8388,46 @@ dialog.reader .reader-save-status{
   dialog.reader .reader-tools #readerSaveStatus{font-size:9px!important;line-height:1.2!important}
 }
 @media(prefers-reduced-motion:reduce){dialog.reader .reader-tools button{transition:none!important}}
+
+
+/* v141 — keep icon controls single, aligned and correctly hidden. */
+dialog.reader .reader-tools{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 1 auto!important;min-width:0!important;max-width:calc(100% - 8px)!important;
+  flex-wrap:nowrap!important;gap:6px!important;overflow-x:auto!important;
+  overflow-y:hidden!important;scrollbar-width:none!important;
+}
+dialog.reader .reader-tools::-webkit-scrollbar{display:none!important}
+dialog.reader .reader-tools button{
+  display:inline-grid!important;place-items:center!important;align-items:center!important;
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;padding:0!important;
+  font-size:0!important;line-height:0!important;white-space:nowrap!important;
+}
+dialog.reader .reader-tools button[hidden],
+dialog.reader .reader-tools [hidden]{display:none!important}
+dialog.reader .reader-tools button::before{
+  content:"";display:block;width:18px;height:18px;flex:none;
+}
+dialog.reader .reader-tools #readerClose{font-size:0!important;line-height:0!important}
+dialog.reader .reader-tools #readerCopy{background:var(--accent)!important;color:var(--accent-ink)!important}
+dialog.reader .reader-tools #readerCopy:hover{background:var(--accent)!important;filter:brightness(1.06)}
+dialog.reader .reader-tools #readerDelete{color:var(--danger)!important}
+dialog.reader .reader-tools #readerPin[aria-pressed="true"],
+dialog.reader .reader-tools #readerFocus[aria-pressed="true"]{
+  color:var(--accent)!important;background:var(--accent-soft)!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;
+}
+@media(max-width:720px){
+  dialog.reader .reader-head{min-width:0!important;gap:8px!important}
+  dialog.reader .reader-head>b{flex:0 1 auto!important;min-width:0!important;max-width:26%!important}
+  dialog.reader .reader-tools{flex:1 1 auto!important;max-width:none!important;gap:4px!important}
+  dialog.reader .reader-tools button{
+    flex-basis:36px!important;width:36px!important;min-width:36px!important;
+    height:36px!important;min-height:36px!important;border-radius:9px!important;
+  }
+  dialog.reader .reader-tools button::before{width:17px;height:17px}
+  dialog.reader .reader-tools #readerClose::before{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.reader .reader-tools button{transition:none!important}
+}
