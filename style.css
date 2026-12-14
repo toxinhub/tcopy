@@ -7944,3 +7944,30 @@ html[data-theme="dark"] dialog.reader{
   .reader-tools{gap:4px!important}
   .reader-size{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
 }
+
+/* v123 — edit notes directly inside the reader modal. */
+.reader-edit-text{
+  display:block!important;width:100%!important;min-height: min(52dvh,460px)!important;
+  max-height:62dvh!important;resize:vertical!important;box-sizing:border-box!important;
+  padding:18px!important;border:1px solid var(--line)!important;border-radius:12px!important;
+  background:var(--bg)!important;color:var(--ink)!important;
+  font:inherit!important;line-height:1.7!important;white-space:pre-wrap!important;
+}
+.reader-edit-tags{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  margin-top:14px!important;padding:12px 14px!important;
+  border:1px solid var(--line)!important;border-radius:10px!important;
+  background:var(--bg)!important;color:var(--ink)!important;font:inherit!important;
+}
+.reader-edit-cancel{
+  height:38px;padding:0 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface-2);color:var(--ink);
+  font-size:12px;font-weight:650;cursor:pointer;
+}
+.reader-edit-cancel:hover{border-color:var(--accent);color:var(--accent)}
+.reader-edit[hidden],.reader-edit-cancel[hidden]{display:none!important}
+@media(max-width:720px){
+ .reader-edit-text{min-height:42dvh!important;max-height:56dvh!important;padding:14px!important}
+ .reader-tools{gap:4px!important}
+ .reader-edit-cancel{height:34px;padding:0 9px}
+}
