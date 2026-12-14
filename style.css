@@ -8154,8 +8154,7 @@ html[data-theme="dark"] dialog.reader{
   dialog.reader.reader-medium,
   dialog.reader.reader-large,
   dialog.reader.reader-full{
-    width:var(--reader-user-width, min(620px,calc(100vw - 56px)))!important;
-    height:var(--reader-user-height, min(78dvh,760px))!important;
+    height:var(--reader-user-height, auto)!important;
     min-width:360px!important;
     min-height:280px!important;
     max-width:calc(100vw - 48px)!important;
@@ -8179,4 +8178,13 @@ html[data-theme="dark"] dialog.reader{
 @media(max-width:820px){
   dialog.reader{resize:none!important}
   .reader-resize-handle{display:none!important}
+}
+
+/* v136 — retain note-length-based default widths until the user resizes. */
+@media(min-width:821px){
+  dialog.reader.reader-xs{width:var(--reader-user-width, min(400px,calc(100vw - 48px)))!important}
+  dialog.reader.reader-compact{width:var(--reader-user-width, min(480px,calc(100vw - 48px)))!important}
+  dialog.reader.reader-medium{width:var(--reader-user-width, min(620px,calc(100vw - 56px)))!important}
+  dialog.reader.reader-large{width:var(--reader-user-width, min(760px,calc(100vw - 64px)))!important}
+  dialog.reader.reader-full{width:var(--reader-user-width, min(880px,calc(100vw - 64px)))!important}
 }
