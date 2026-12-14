@@ -63,6 +63,8 @@ function updateReaderProgress(){
   if(!body||!bar||!fill)return;
   const max=body.scrollHeight-body.clientHeight;
   const progress=max>8?Math.max(0,Math.min(100,body.scrollTop/max*100)):0;
+  const reader=$("reader");
+  reader?.classList.toggle("reader-scrolled",body.scrollTop>12);
   bar.hidden=max<=8||readerEditMode;
   fill.style.transform="scaleY("+(progress/100)+")";
   bar.setAttribute("aria-valuenow",String(Math.round(progress)));
