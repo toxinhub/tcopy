@@ -9405,3 +9405,7 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
   color:#fff!important;outline:0!important;
  }
 }
+
+
+/* v179 — preserve the hidden state until the Reader is opened. */
+dialog.reader .reader-head>#readerClose[hidden]{display:none!important}
