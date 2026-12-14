@@ -9232,3 +9232,21 @@ dialog.reader.reader-scrolled .reader-toolbar-wrap{
  -webkit-backdrop-filter:none!important;
  backdrop-filter:none!important;
 }
+
+
+/* v173 — lower and whiten the reader close cross for visual balance. */
+dialog.reader>.reader-close-float#readerClose{
+ top:-42px!important;
+ color:#fff!important;
+}
+dialog.reader>.reader-close-float#readerClose .ui-icon{
+ color:#fff!important;stroke:#fff!important;
+}
+dialog.reader>.reader-close-float#readerClose:hover,
+dialog.reader>.reader-close-float#readerClose:active,
+dialog.reader>.reader-close-float#readerClose:focus-visible{
+ color:#fff!important;
+}
+@media(max-width:720px){
+ dialog.reader>.reader-close-float#readerClose{top:-37px!important}
+}
