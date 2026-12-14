@@ -8112,3 +8112,10 @@ html[data-theme="dark"] dialog.reader{
     padding:26px 40px 36px!important;
   }
 }
+
+
+/* v132 — slightly larger default desktop reader text. */
+@media(min-width:721px){
+  dialog.reader .reader-viewport>.reader-body{font-size:18px!important;line-height:1.74!important}
+  dialog.reader .reader-viewport>.reader-body>.reader-content{font-size:inherit!important;line-height:inherit!important}
+}
