@@ -8698,3 +8698,48 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   max-width:36px!important;height:36px!important;min-height:36px!important;
  }
 }
+
+
+/* v154 — center the mobile Reader title and keep guest/user controls inside the viewport. */
+@media(max-width:720px){
+ dialog.reader .reader-head{
+  align-items:stretch!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  width:100%!important;max-width:100%!important;
+  text-align:center!important;
+  margin-inline:auto!important;
+ }
+ dialog.reader .reader-tools{
+  display:flex!important;
+  align-self:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+  flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:7px!important;
+  padding:5px!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-tools button{
+  flex:0 0 36px!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  box-sizing:border-box!important;
+ }
+ dialog.reader .reader-tools #readerClose{
+  position:relative!important;inset:auto!important;
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;
+  max-width:36px!important;margin:0!important;
+ }
+ dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+}
+@media(max-width:380px){
+ dialog.reader .reader-tools{gap:5px!important;padding:4px!important}
+ dialog.reader .reader-tools button,
+ dialog.reader .reader-tools #readerClose{
+  flex-basis:34px!important;width:34px!important;min-width:34px!important;
+  max-width:34px!important;height:34px!important;min-height:34px!important;
+ }
+}
