@@ -9198,3 +9198,29 @@ dialog.reader .reader-body{padding-top:28px!important}
 @media(max-width:720px){
  dialog.reader .reader-body{padding-top:22px!important}
 }
+
+
+/* v171 — keep note text below the floating pill; blur the backdrop, not the toolbar. */
+dialog.reader .reader-toolbar-wrap{
+ padding:4px 8px!important;
+ border:1px solid var(--line-strong)!important;
+ border-radius:999px!important;
+ background:color-mix(in srgb,var(--surface) 76%,transparent)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.09)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(1.08)!important;
+ backdrop-filter:blur(9px) saturate(1.08)!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools{
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ filter:none!important;opacity:1!important;
+}
+dialog.reader .reader-toolbar-row .reader-tools button{
+ filter:none!important;opacity:1!important;
+}
+dialog.reader .reader-body{padding-top:88px!important}
+@media(max-width:720px){
+ dialog.reader .reader-toolbar-wrap{padding:3px 6px!important}
+ dialog.reader .reader-body{padding-top:82px!important}
+}
