@@ -8086,3 +8086,29 @@ html[data-theme="dark"] dialog.reader{
     margin-inline:auto!important;
   }
 }
+
+/* v131 — enforce the approved desktop reader typography and modal-edge spacing
+   after all note-length-specific reader rules. */
+@media(min-width:721px){
+  dialog.reader .reader-viewport>.reader-body{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    padding:28px 48px 36px!important;
+    font-size:16px!important;
+    line-height:1.72!important;
+  }
+  dialog.reader .reader-viewport>.reader-body>.reader-content{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0 auto!important;
+    font-size:inherit!important;
+    line-height:inherit!important;
+  }
+  dialog.reader .reader-viewport>.reader-body.code{
+    padding:26px 40px 36px!important;
+  }
+}
