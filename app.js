@@ -226,3 +226,56 @@ if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventLi
   });
   document.addEventListener("focusout",()=>setTimeout(update,80));
 })();
+
+
+/* Custom desktop reader resize: reliable pointer-driven sizing instead of native dialog resize. */
+(function setupReaderResize(){
+  const reader=document.getElementById("reader");
+  const handle=document.getElementById("readerResizeHandle");
+  if(!reader||!handle)return;
+  let drag=null;
+  const desktop=()=>window.matchMedia("(min-width:821px)").matches;
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  function applySize(width,height){
+    const maxWidth=Math.max(360,window.innerWidth-48);
+    const maxHeight=Math.max(280,window.innerHeight*.88);
+    reader.style.setProperty("--reader-user-width",clamp(width,360,maxWidth)+"px");
+    reader.style.setProperty("--reader-user-height",clamp(height,280,maxHeight)+"px");
+  }
+  handle.addEventListener("pointerdown",event=>{
+    if(!desktop()||!reader.open||event.button!==0)return;
+    event.preventDefault();
+    const rect=reader.getBoundingClientRect();
+    drag={pointerId:event.pointerId,x:event.clientX,y:event.clientY,width:rect.width,height:rect.height};
+    try{handle.setPointerCapture(event.pointerId)}catch{}
+  });
+  handle.addEventListener("pointermove",event=>{
+    if(!drag||drag.pointerId!==event.pointerId)return;
+    event.preventDefault();
+    applySize(drag.width+(event.clientX-drag.x),drag.height+(event.clientY-drag.y));
+  });
+  const end=event=>{
+    if(!drag||event.pointerId!==drag.pointerId)return;
+    drag=null;
+    try{if(handle.hasPointerCapture(event.pointerId))handle.releasePointerCapture(event.pointerId)}catch{}
+  };
+  handle.addEventListener("pointerup",end);
+  handle.addEventListener("pointercancel",end);
+  handle.addEventListener("lostpointercapture",()=>{drag=null});
+  handle.addEventListener("keydown",event=>{
+    if(!desktop()||!reader.open)return;
+    const rect=reader.getBoundingClientRect(),step=event.shiftKey?40:12;
+    let width=rect.width,height=rect.height,handled=true;
+    if(event.key==="ArrowRight")width+=step;
+    else if(event.key==="ArrowLeft")width-=step;
+    else if(event.key==="ArrowDown")height+=step;
+    else if(event.key==="ArrowUp")height-=step;
+    else handled=false;
+    if(handled){event.preventDefault();applySize(width,height)}
+  });
+  window.addEventListener("resize",()=>{
+    if(!reader.open||!desktop())return;
+    const rect=reader.getBoundingClientRect();
+    applySize(rect.width,rect.height);
+  },{passive:true});
+})();
