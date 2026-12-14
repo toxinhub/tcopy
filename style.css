@@ -8790,3 +8790,38 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   color:var(--ink)!important;
  }
 }
+
+
+/* v157 — mount the close control as a direct dialog child so it truly sits outside the modal panel. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  overflow:visible!important;
+ }
+ dialog.reader>.reader-close#readerClose{
+  position:absolute!important;
+  top:-54px!important;right:8px!important;left:auto!important;
+  z-index:20!important;
+  display:grid!important;place-items:center!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  font-size:0!important;line-height:1!important;
+ }
+ dialog.reader>.reader-close#readerClose::before{
+  content:"×"!important;display:block!important;
+  color:var(--ink)!important;font:400 34px/1 Arial,sans-serif!important;
+ }
+ dialog.reader>.reader-close#readerClose:hover,
+ dialog.reader>.reader-close#readerClose:active,
+ dialog.reader>.reader-close#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  transform:none!important;
+ }
+ dialog.reader .reader-tools #readerClose{display:none!important}
+}
