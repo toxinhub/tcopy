@@ -9250,3 +9250,12 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
 @media(max-width:720px){
  dialog.reader>.reader-close-float#readerClose{top:-37px!important}
 }
+
+
+/* v174 — reader toolbar stays transparent from the moment the modal opens. */
+dialog.reader .reader-toolbar-wrap{
+ background:transparent!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
