@@ -9259,3 +9259,22 @@ dialog.reader .reader-toolbar-wrap{
  -webkit-backdrop-filter:none!important;
  backdrop-filter:none!important;
 }
+
+
+/* v175 — force every reader toolbar layer and control surface to stay transparent. */
+dialog.reader .reader-toolbar-row,
+dialog.reader .reader-toolbar-wrap,
+dialog.reader .reader-toolbar-row .reader-tools,
+dialog.reader .reader-toolbar-row .reader-tools button,
+dialog.reader .reader-toolbar-row .reader-tools button:hover,
+dialog.reader .reader-toolbar-row .reader-tools button:active,
+dialog.reader .reader-toolbar-row .reader-tools button:focus,
+dialog.reader .reader-toolbar-row .reader-tools button:focus-visible{
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
