@@ -7923,3 +7923,24 @@ html[data-theme="dark"] dialog.reader{
     padding:28px clamp(28px,4vw,60px) 36px!important;
   }
 }
+
+
+/* v122 — consistent reader type size and visible text-size controls. */
+.reader-size{
+  display:grid!important;place-items:center!important;
+  width:38px!important;min-width:38px!important;
+  height:38px!important;min-height:38px!important;
+  padding:0!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;background:var(--surface-2)!important;
+  color:var(--ink)!important;
+  font:700 19px/1 'Poppins','Hind Siliguri',sans-serif!important;
+  cursor:pointer!important;user-select:none!important;
+}
+.reader-size:hover{border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent)!important}
+.reader-size:active{transform:scale(.94)}
+.reader-size:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+.reader-body,.reader-body.code{font-size:var(--reader-size,16px)!important}
+@media(max-width:720px){
+  .reader-tools{gap:4px!important}
+  .reader-size{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+}
