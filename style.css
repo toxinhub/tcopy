@@ -8638,3 +8638,15 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   border-bottom:1px solid color-mix(in srgb,var(--muted) 48%,transparent)!important;
  }
 }
+
+
+/* v152 — smaller default note typography inside the mobile Reader modal. */
+@media(max-width:720px){
+ dialog.reader .reader-viewport>.reader-body{
+  font-size:var(--reader-size,16px)!important;
+  line-height:1.68!important;
+ }
+ dialog.reader .reader-viewport>.reader-body>.reader-content{
+  font-size:inherit!important;line-height:inherit!important;
+ }
+}
