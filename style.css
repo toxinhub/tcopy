@@ -7973,16 +7973,19 @@ html[data-theme="dark"] dialog.reader{
 }
 
 
-/* v124 — focused editorial reading, readable content measure and keyboard-safe editing. */
-.reader-progress{
-  position:relative;z-index:2;flex:0 0 3px;height:3px;overflow:hidden;
-  background:var(--surface-2);border:0;
+/* v126 — native reader scrollbar doubles as the reading-position indicator. */
+.reader-body{
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--accent) 78%,var(--muted)) var(--surface-2);
 }
-.reader-progress[hidden]{display:none!important}
-.reader-progress>span{
-  display:block;width:0;height:100%;border-radius:0 3px 3px 0;
-  background:var(--accent);transition:width 100ms linear;
+.reader-body::-webkit-scrollbar{width:7px;height:7px}
+.reader-body::-webkit-scrollbar-track{background:var(--surface-2);border-radius:8px}
+.reader-body::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--accent) 78%,var(--muted));
+  border:2px solid var(--surface-2);border-radius:8px;
 }
+.reader-body::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.reader-body::-webkit-scrollbar-corner{background:transparent}
 .reader-content{
   width:min(100%,96ch);margin-inline:auto;
   color:inherit;line-height:1.72;letter-spacing:.002em;
