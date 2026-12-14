@@ -8973,3 +8973,24 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   display:none!important;
  }
 }
+
+
+/* v164 — only the outer Reader controls lose their tiles; keep the Edit button styled. */
+@media(max-width:720px){
+  dialog.reader .reader-tools #readerSmaller,
+  dialog.reader .reader-tools #readerFocus{
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    border-color:transparent!important;
+    box-shadow:none!important;
+  }
+  dialog.reader .reader-tools #readerSmaller:hover,
+  dialog.reader .reader-tools #readerSmaller:active,
+  dialog.reader .reader-tools #readerFocus:hover,
+  dialog.reader .reader-tools #readerFocus:active{
+    background:transparent!important;
+    border-color:transparent!important;
+    box-shadow:none!important;
+  }
+}
