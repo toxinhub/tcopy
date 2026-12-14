@@ -8490,3 +8490,14 @@ dialog.reader .reader-tools #readerSaveStatus{
  dialog.reader .reader-tools #readerClose{margin-left:1px!important}
 }
 @media(prefers-reduced-motion:reduce){dialog.reader .reader-tools button{transition:none!important}}
+
+
+/* v143 — icon-only reader controls: no labels, status text, or toolbar chrome. */
+dialog.reader .reader-tools{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;gap:8px!important;overflow:visible!important}
+dialog.reader .reader-tools button{font-size:0!important;letter-spacing:0!important;text-indent:-9999px!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important}
+dialog.reader .reader-tools button::before,
+dialog.reader .reader-tools button::after{content:none!important;display:none!important}
+dialog.reader .reader-tools button .ui-icon{position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;flex:none!important}
+dialog.reader .reader-tools #readerSaveStatus{display:none!important}
+dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0!important;border-radius:10px!important}
+@media(max-width:720px){dialog.reader .reader-tools{gap:4px!important;padding:0!important}}
