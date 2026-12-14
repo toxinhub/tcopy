@@ -7984,7 +7984,7 @@ html[data-theme="dark"] dialog.reader{
   background:var(--accent);transition:width 100ms linear;
 }
 .reader-content{
-  width:min(100%,78ch);margin-inline:auto;
+  width:min(100%,96ch);margin-inline:auto;
   color:inherit;line-height:1.72;letter-spacing:.002em;
   white-space:pre-wrap;overflow-wrap:anywhere;
 }
