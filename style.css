@@ -9250,3 +9250,26 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
 @media(max-width:720px){
  dialog.reader>.reader-close-float#readerClose{top:-37px!important}
 }
+
+
+/* v174 — desktop reader toolbar shares the title-bar row; mobile stays unchanged. */
+@media(min-width:721px){
+ dialog.reader .reader-head{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:58px!important;padding:10px 230px 10px 20px!important;
+  text-align:left!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  margin:0!important;text-align:left!important;
+ }
+ dialog.reader .reader-toolbar-row{
+  position:absolute!important;top:8px!important;right:54px!important;left:auto!important;
+  width:max-content!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;justify-content:flex-end!important;
+  z-index:30!important;
+ }
+ dialog.reader .reader-toolbar-wrap{
+  margin:0!important;padding:3px 7px!important;
+ }
+ dialog.reader .reader-body{padding-top:18px!important}
+}
