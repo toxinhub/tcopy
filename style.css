@@ -8431,3 +8431,62 @@ dialog.reader .reader-tools #readerFocus[aria-pressed="true"]{
 @media(prefers-reduced-motion:reduce){
   dialog.reader .reader-tools button{transition:none!important}
 }
+
+
+/* v142 — clean, unified inline-SVG reader toolbar. */
+dialog.reader .reader-head{display:flex;align-items:center;gap:14px}
+dialog.reader .reader-head>b{min-width:0;flex:1 1 auto}
+dialog.reader .reader-tools{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 1 auto!important;gap:7px!important;min-width:0!important;max-width:100%!important;
+ padding:5px!important;border:1px solid var(--line)!important;border-radius:15px!important;
+ background:var(--surface-2)!important;overflow-x:auto!important;scrollbar-width:none!important;
+}
+dialog.reader .reader-tools::-webkit-scrollbar{display:none}
+dialog.reader .reader-tools button{
+ position:relative!important;display:grid!important;place-items:center!important;
+ flex:0 0 38px!important;width:38px!important;min-width:38px!important;
+ height:38px!important;min-height:38px!important;padding:0!important;
+ border:1px solid transparent!important;border-radius:11px!important;
+ background:transparent!important;color:var(--muted)!important;
+ font-size:0!important;line-height:0!important;box-shadow:none!important;
+ transition:background .16s ease,color .16s ease,transform .16s ease!important;
+}
+dialog.reader .reader-tools button .ui-icon{
+ display:block!important;width:18px!important;height:18px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+dialog.reader .reader-tools button:hover{
+ background:var(--surface)!important;color:var(--ink)!important;
+ border-color:var(--line)!important;transform:translateY(-1px);
+}
+dialog.reader .reader-tools button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+dialog.reader .reader-tools button[hidden]{display:none!important}
+dialog.reader .reader-tools #readerCopy{
+ background:var(--accent)!important;color:var(--accent-ink)!important;
+ border-color:transparent!important;box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 24%,transparent)!important;
+}
+dialog.reader .reader-tools #readerCopy:hover{filter:brightness(1.06)}
+dialog.reader .reader-tools #readerDelete{color:var(--danger)!important}
+dialog.reader .reader-tools #readerDelete:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)!important}
+dialog.reader .reader-tools #readerPin[aria-pressed="true"],
+dialog.reader .reader-tools #readerFocus[aria-pressed="true"]{
+ background:var(--accent-soft)!important;color:var(--accent)!important;
+ border-color:color-mix(in srgb,var(--accent) 24%,transparent)!important;
+}
+dialog.reader .reader-tools #readerClose{margin-left:3px;border-left:1px solid var(--line)!important;border-radius:0 10px 10px 0!important}
+dialog.reader .reader-tools #readerSaveStatus{
+ flex:0 0 auto!important;max-width:76px!important;margin:0 3px!important;
+ font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+:root[data-theme="dark"] dialog.reader .reader-tools{background:color-mix(in srgb,var(--surface-2) 90%,#000)!important}
+@media(max-width:720px){
+ dialog.reader .reader-head{gap:8px!important;padding-inline:12px!important}
+ dialog.reader .reader-head>b{max-width:24%!important;font-size:15px!important}
+ dialog.reader .reader-tools{gap:3px!important;padding:3px!important;border-radius:13px!important}
+ dialog.reader .reader-tools button{flex-basis:34px!important;width:34px!important;min-width:34px!important;height:36px!important;min-height:36px!important;border-radius:9px!important}
+ dialog.reader .reader-tools button .ui-icon{width:17px!important;height:17px!important}
+ dialog.reader .reader-tools #readerClose{margin-left:1px!important}
+}
+@media(prefers-reduced-motion:reduce){dialog.reader .reader-tools button{transition:none!important}}
