@@ -63,7 +63,7 @@ function startReaderEdit(){
  const status=document.createElement("div");status.className="reader-edit-hint";status.textContent="Tip: Ctrl + Enter to save";status.setAttribute("aria-live","polite");
  body.append(ta,tags,status);grow(ta);
  $("readerEdit").textContent="Save";$("readerCancelEdit").hidden=false;setReaderSaveStatus("Unsaved changes","dirty");
- $("readerCopy").hidden=true;$("readerSmaller").hidden=true;$("readerLarger").hidden=true;$("readerFocus").hidden=true;$("readerProgress").hidden=true;
+ $("readerCopy").hidden=true;$("readerSmaller").hidden=true;$("readerLarger").hidden=true;$("readerFocus").hidden=true;
  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);$("reader").classList.add("reader-keyboard-open");
 }
 function cancelReaderEdit(){const c=find(readerNoteId);if(!c)return;readerEditMode=false;readerFocusMode=false;openReader(c)}
