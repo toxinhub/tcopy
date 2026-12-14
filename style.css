@@ -8061,3 +8061,15 @@ html[data-theme="dark"] dialog.reader{
 }
 .reader.reader-focus .reader-progress-rail{top:8px;bottom:8px}
 @media(prefers-reduced-motion:reduce){.reader-progress-rail>span{transition:none!important}}
+
+/* v128 — reduce excessive desktop reader side gutters without changing mobile layout. */
+@media(min-width:721px){
+  .reader-viewport>.reader-body{
+    padding:28px 24px 40px!important;
+  }
+  .reader-viewport>.reader-body>.reader-content{
+    width:min(100%,112ch)!important;
+    max-width:none!important;
+    margin-inline:auto!important;
+  }
+}
