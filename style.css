@@ -8743,3 +8743,34 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   max-width:34px!important;height:34px!important;min-height:34px!important;
  }
 }
+
+
+/* v155 — floating bare close glyph above the mobile Reader modal. */
+@media(max-width:720px){
+ dialog.reader{
+  position:relative!important;
+  overflow:visible!important;
+ }
+ dialog.reader .reader-tools #readerClose{
+  position:absolute!important;
+  top:-46px!important;right:2px!important;left:auto!important;inset-block:auto!important;
+  display:grid!important;place-items:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:36px!important;min-height:36px!important;
+  max-height:36px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;
+ }
+ dialog.reader .reader-tools #readerClose:hover,
+ dialog.reader .reader-tools #readerClose:active,
+ dialog.reader .reader-tools #readerClose:focus-visible{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;transform:none!important;
+ }
+ dialog.reader .reader-tools #readerClose .ui-icon{
+  width:25px!important;height:25px!important;min-width:25px!important;
+  flex:0 0 25px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+}
