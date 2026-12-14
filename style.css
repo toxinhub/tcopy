@@ -8825,3 +8825,36 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
  }
  dialog.reader .reader-tools #readerClose{display:none!important}
 }
+
+
+/* v158 — floating close control is a sibling, never part of the modal layout. */
+@media(max-width:720px){
+ dialog.reader{
+  overflow:hidden!important;
+ }
+ .reader-close-float#readerClose{
+  position:fixed!important;z-index:10000!important;
+  display:grid!important;place-items:center!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--ink)!important;
+  font-size:0!important;line-height:1!important;
+  transform:none!important;
+ }
+ .reader-close-float#readerClose[hidden]{display:none!important}
+ .reader-close-float#readerClose::before{content:none!important;display:none!important}
+ .reader-close-float#readerClose .ui-icon{
+  display:block!important;width:26px!important;height:26px!important;
+  min-width:26px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+ .reader-close-float#readerClose:hover,
+ .reader-close-float#readerClose:active,
+ .reader-close-float#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:var(--ink)!important;transform:none!important;
+ }
+}
