@@ -1,4 +1,4 @@
-const CACHE = "tcopy-shell-v166";
+const CACHE = "tcopy-shell-v167";
 const SHELL = ["./", "./index.html", "./style.css?v=166", "./app.js?v=96", "./manifest.webmanifest", "./icon.svg"];
 const SHARE_DB = "tcopy-share";
 const SCOPE_PATH = new URL("./", self.location.href).pathname;
