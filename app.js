@@ -54,6 +54,7 @@ function setReaderSaveStatus(message,kind=""){const status=$("readerSaveStatus")
 function startReaderEdit(){
  const c=find(readerNoteId);if(!c||readerEditMode)return;
  readerEditMode=true;
+ requestAnimationFrame(updateReaderProgress);
  const body=$("readerBody");
  body.replaceChildren();
  const ta=document.createElement("textarea");
