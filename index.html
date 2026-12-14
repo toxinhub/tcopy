@@ -9,9 +9,6 @@
 <meta property="og:title" content="tcopy — Quick notes">
 <meta property="og:description" content="Save links, text and quick notes in one place.">
 <meta property="og:image" content="https://toxinhub.github.io/tcopy/icon.svg">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <script>try{const t=localStorage.getItem("tcopy-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"}catch{}</script>
-<link rel="stylesheet" href="./style.css?v=179">
+<link rel="stylesheet" href="./style.css?v=104">
 <title>tcopy — Quick notes</title>
 
 <style id="visibility-switch-critical">
@@ -59,16 +56,14 @@
 
 
  <dialog class="reader" id="reader" aria-labelledby="readerTitle">
-  <div class="reader-head"><b id="readerTitle">Full note</b><div class="reader-toolbar-row"><div class="reader-toolbar-wrap"><div class="reader-tools"><span class="reader-save-status" id="readerSaveStatus" aria-live="polite" hidden></span><button type="button" class="reader-size" id="readerSmaller" aria-label="Decrease text size" title="Decrease text size">−</button><button type="button" class="reader-size" id="readerLarger" aria-label="Increase text size" title="Increase text size">+</button><button type="button" class="reader-pin" id="readerPin" aria-pressed="false" aria-label="Pin note" title="Pin note" hidden>Pin</button><button type="button" class="reader-edit" id="readerEdit" aria-label="Edit note" title="Edit note" hidden>Edit</button><button type="button" class="reader-edit-cancel" id="readerCancelEdit" aria-label="Cancel editing" title="Cancel editing" hidden>Cancel</button><button type="button" class="reader-delete" id="readerDelete" aria-label="Delete note" title="Delete note" hidden>Delete</button><button type="button" class="reader-copy" id="readerCopy" aria-label="Copy note" title="Copy note">Copy</button><button type="button" class="reader-focus-toggle" id="readerFocus" aria-pressed="false" aria-label="Focus mode" title="Focus mode">Focus</button></div></div></div><button type="button" class="reader-close reader-close-float" id="readerClose" aria-label="Close reader" title="Close reader" hidden></button></div>
-  <div class="reader-viewport"><div class="reader-body" id="readerBody" tabindex="0"></div><div class="reader-progress-rail" id="readerProgress" role="scrollbar" aria-label="Reading position" aria-controls="readerBody" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden><span id="readerProgressFill"></span></div></div>
- <div class="reader-resize-handle" id="readerResizeHandle" role="button" tabindex="0" aria-label="Resize reader window" title="Drag to resize"></div>
+  <div class="reader-head"><b id="readerTitle">Full note</b><div class="reader-tools"><button type="button" class="reader-size" id="readerSmaller" aria-label="Decrease text size" title="Smaller text">A−</button><button type="button" class="reader-size" id="readerLarger" aria-label="Increase text size" title="Larger text">A+</button><button type="button" class="reader-pin" id="readerPin" aria-pressed="false" hidden>Pin</button><button type="button" class="reader-edit" id="readerEdit" hidden>Edit</button><button type="button" class="reader-copy" id="readerCopy">Copy</button><button type="button" class="reader-close" id="readerClose" aria-label="Close reader" title="Close">×</button></div></div>
+  <div class="reader-body" id="readerBody" tabindex="0"></div>
  </dialog>
-
  <dialog class="confirm-dialog" id="deleteDialog" aria-labelledby="deleteTitle"><h2 id="deleteTitle">Delete this note?</h2><p>This note will be removed from your notebook. This can’t be undone.</p><div class="confirm-actions"><button type="button" id="deleteCancel">Cancel</button><button type="button" id="deleteConfirm">Delete note</button></div></dialog>
  <div class="authveil" id="authveil" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="authbox"><h2 id="authTitle">Welcome to tcopy</h2><p>Sign in to unlock Private notes and sync your personal notebook across devices. Public notes stay available to everyone.</p>
   <form id="authform"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><div class="authactions"><button type="button" id="authclose">Not now</button><button class="primary" type="submit" id="authsubmit"><span>Sign in</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></form><p class="authhint" id="authhint" aria-live="polite"></p>
  </div>
 </div>
-<script type="module" src="./app.js?v=96"></script>
+<script type="module" src="./app.js?v=73"></script>
 </body></html>
