@@ -8989,3 +8989,15 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
  dialog.reader .reader-toolbar-wrap{padding:2px;border-radius:12px;}
 }
 @media(prefers-reduced-motion:reduce){.reader-toolbar-wrap{transition:none!important}}
+
+
+/* v165 — make the toolbar row itself transparent on scroll, while retaining the title surface. */
+dialog.reader.reader-scrolled .reader-head{
+ background:transparent!important;
+}
+dialog.reader.reader-scrolled .reader-head>b#readerTitle{
+ background:var(--surface)!important;
+}
+dialog.reader.reader-scrolled .reader-toolbar-wrap{
+ background:transparent!important;
+}
