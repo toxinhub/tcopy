@@ -8628,3 +8628,13 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
     background-position:left bottom!important;
   }
 }
+
+
+/* v151 — divider directly below the Reader modal title, not note cards. */
+@media(max-width:720px){
+ dialog.reader .reader-head>b#readerTitle{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  padding:0 0 10px!important;margin:0 0 2px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--muted) 48%,transparent)!important;
+ }
+}
