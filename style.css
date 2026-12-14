@@ -8212,3 +8212,111 @@ html[data-theme="dark"] dialog.reader{
   .reader-progress-rail>span{transition:none!important}
   dialog.reader{will-change:auto!important}
 }
+
+/* v139 — responsive reader toolbar: clear hierarchy on desktop, touch-first on mobile. */
+dialog.reader .reader-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;
+}
+dialog.reader .reader-head>b{
+  flex:1 1 auto!important;min-width:0!important;max-width:min(34%,360px)!important;
+  font-weight:700!important;letter-spacing:-.035em!important;
+}
+dialog.reader .reader-tools{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:0 1 auto!important;min-width:0!important;gap:7px!important;
+}
+dialog.reader .reader-tools button{
+  min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0 11px!important;border:1px solid var(--line-strong)!important;
+  border-radius:11px!important;background:var(--surface-2)!important;
+  color:var(--muted)!important;font-size:12px!important;font-weight:650!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.035)!important;
+}
+dialog.reader .reader-tools button:hover{
+  transform:translateY(-1px);
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+  box-shadow:0 4px 12px var(--accent-soft)!important;
+}
+dialog.reader .reader-tools .reader-size{
+  width:40px!important;min-width:40px!important;padding:0!important;
+  background:color-mix(in srgb,var(--surface-2) 78%,var(--accent-soft))!important;
+  color:var(--ink)!important;font-size:18px!important;
+}
+dialog.reader .reader-tools .reader-copy{
+  min-width:76px!important;border-color:var(--accent)!important;
+  background:var(--accent)!important;color:var(--accent-ink)!important;
+  box-shadow:0 3px 10px var(--accent-soft)!important;
+}
+dialog.reader .reader-tools .reader-edit{
+  border-color:color-mix(in srgb,var(--accent) 30%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-tools .reader-pin[aria-pressed="true"],
+dialog.reader .reader-tools .reader-focus-toggle[aria-pressed="true"]{
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-tools .reader-delete{
+  border-color:color-mix(in srgb,var(--danger) 30%,var(--line))!important;
+  background:color-mix(in srgb,var(--danger) 7%,var(--surface))!important;
+  color:var(--danger)!important;
+}
+dialog.reader .reader-tools .reader-close{
+  width:40px!important;min-width:40px!important;padding:0!important;
+  border-color:transparent!important;background:transparent!important;
+  color:var(--muted)!important;font-size:25px!important;font-weight:400!important;
+}
+dialog.reader .reader-tools .reader-close:hover{
+  border-color:color-mix(in srgb,var(--danger) 24%,var(--line))!important;
+  background:color-mix(in srgb,var(--danger) 10%,transparent)!important;
+  color:var(--danger)!important;box-shadow:none!important;
+}
+dialog.reader .reader-save-status{
+  flex:none!important;margin-right:3px!important;padding:5px 8px!important;
+  border:1px solid var(--line)!important;border-radius:999px!important;
+  font-size:10px!important;font-weight:650!important;white-space:nowrap!important;
+}
+@media(max-width:720px){
+  dialog.reader .reader-head{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;align-content:start!important;
+    gap:9px!important;min-height:0!important;
+    padding:calc(10px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))!important;
+  }
+  dialog.reader .reader-head>b{
+    display:block!important;max-width:100%!important;width:100%!important;
+    font-size:15px!important;line-height:1.25!important;
+  }
+  dialog.reader .reader-tools{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    justify-content:flex-start!important;gap:6px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    padding:1px 1px 4px!important;margin:0!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
+  }
+  dialog.reader .reader-tools::-webkit-scrollbar{display:none!important}
+  dialog.reader .reader-tools button{
+    flex:0 0 auto!important;min-width:36px!important;width:auto!important;
+    height:36px!important;min-height:36px!important;padding:0 9px!important;
+    border-radius:10px!important;font-size:11px!important;
+  }
+  dialog.reader .reader-tools .reader-size{
+    width:36px!important;min-width:36px!important;padding:0!important;font-size:17px!important;
+  }
+  dialog.reader .reader-tools .reader-copy{min-width:64px!important;padding-inline:10px!important}
+  dialog.reader .reader-tools .reader-close{width:36px!important;min-width:36px!important;font-size:23px!important}
+  dialog.reader .reader-save-status{font-size:9px!important;padding:4px 7px!important}
+}
+@media(max-width:380px){
+  dialog.reader .reader-head{gap:7px!important}
+  dialog.reader .reader-tools{gap:5px!important}
+  dialog.reader .reader-tools button{padding-inline:8px!important}
+  dialog.reader .reader-tools .reader-size,
+  dialog.reader .reader-tools .reader-close{width:34px!important;min-width:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog.reader .reader-tools button{transition:none!important}
+}
