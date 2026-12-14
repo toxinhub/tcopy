@@ -9289,8 +9289,8 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
   margin:0!important;text-align:left!important;
  }
  dialog.reader .reader-toolbar-row{
-  position:absolute!important;top:50%!important;right:54px!important;left:auto!important;
-  transform:translateY(-50%)!important;
+  position:absolute!important;top:32px!important;right:54px!important;left:auto!important;
+  transform:translateY(-50%)!;
   display:flex!important;align-items:center!important;justify-content:flex-end!important;
   width:max-content!important;height:auto!important;min-height:0!important;
   margin:0!important;padding:0!important;z-index:30!important;
