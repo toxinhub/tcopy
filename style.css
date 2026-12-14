@@ -8858,3 +8858,37 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   color:var(--ink)!important;transform:none!important;
  }
 }
+
+
+/* v159 — keep the floating close glyph in the dialog top layer, outside its panel without affecting dimensions. */
+@media(max-width:720px){
+ dialog.reader{
+  overflow:visible!important;
+ }
+ dialog.reader>.reader-close-float#readerClose{
+  position:absolute!important;
+  top:-48px!important;right:8px!important;left:auto!important;
+  z-index:2147483000!important;
+  display:grid!important;place-items:center!important;
+  width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;font-size:0!important;line-height:1!important;
+  transform:none!important;
+ }
+ dialog.reader>.reader-close-float#readerClose[hidden]{display:none!important}
+ dialog.reader>.reader-close-float#readerClose::before{content:none!important;display:none!important}
+ dialog.reader>.reader-close-float#readerClose .ui-icon{
+  display:block!important;width:27px!important;height:27px!important;
+  min-width:27px!important;stroke:currentColor!important;stroke-width:2!important;
+ }
+ dialog.reader>.reader-close-float#readerClose:hover,
+ dialog.reader>.reader-close-float#readerClose:active,
+ dialog.reader>.reader-close-float#readerClose:focus-visible{
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#fff!important;transform:none!important;
+ }
+}
