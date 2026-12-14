@@ -8073,3 +8073,16 @@ html[data-theme="dark"] dialog.reader{
     margin-inline:auto!important;
   }
 }
+
+/* v130 — lock the desktop reader defaults to the approved reference layout. */
+@media(min-width:721px){
+  .reader-viewport>.reader-body{
+    font-size:var(--reader-size,16px)!important;
+    padding:28px 24px 40px!important;
+  }
+  .reader-viewport>.reader-body>.reader-content{
+    width:min(100%,112ch)!important;
+    max-width:112ch!important;
+    margin-inline:auto!important;
+  }
+}
