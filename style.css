@@ -9348,3 +9348,60 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
  dialog.reader .reader-head .reader-toolbar-wrap{max-width:100%!important}
  dialog.reader .reader-body{padding-top:18px!important}
 }
+
+
+/* v178 — desktop sequence: title, toolbar, close cross; mobile keeps its floating close. */
+@media(min-width:721px){
+ dialog.reader .reader-head{
+  justify-content:flex-start!important;
+  gap:14px!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  flex:1 1 auto!important;
+ }
+ dialog.reader .reader-head>.reader-toolbar-row{
+  flex:0 1 auto!important;
+  width:auto!important;max-width:calc(100% - 92px)!important;
+ }
+ dialog.reader .reader-head>#readerClose{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:grid!important;place-items:center!important;
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:32px!important;min-height:32px!important;
+  max-height:32px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#fff!important;z-index:2!important;
+ }
+ dialog.reader .reader-head>#readerClose .ui-icon{
+  display:block!important;width:25px!important;height:25px!important;
+  stroke:#fff!important;stroke-width:2!important;
+ }
+ dialog.reader .reader-head>#readerClose:hover,
+ dialog.reader .reader-head>#readerClose:active,
+ dialog.reader .reader-head>#readerClose:focus-visible{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#fff!important;outline:0!important;
+ }
+}
+@media(max-width:720px){
+ dialog.reader .reader-head{position:static!important}
+ dialog.reader .reader-head>#readerClose{
+  position:absolute!important;top:-37px!important;right:5px!important;left:auto!important;
+  z-index:2147483000!important;display:grid!important;place-items:center!important;
+  flex:none!important;width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#fff!important;
+  transform:none!important;
+ }
+ dialog.reader .reader-head>#readerClose .ui-icon{
+  display:block!important;width:27px!important;height:27px!important;
+  stroke:#fff!important;stroke-width:2!important;
+ }
+ dialog.reader .reader-head>#readerClose:hover,
+ dialog.reader .reader-head>#readerClose:active,
+ dialog.reader .reader-head>#readerClose:focus-visible{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  color:#fff!important;outline:0!important;
+ }
+}
