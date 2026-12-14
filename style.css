@@ -9302,3 +9302,49 @@ dialog.reader>.reader-close-float#readerClose:focus-visible{
  dialog.reader .reader-head{height:auto!important;min-height:0!important}
  dialog.reader .reader-toolbar-row{position:absolute!important;top:49px!important;left:0!important;right:0!important;transform:none!important}
 }
+
+
+/* v177 — desktop toolbar is a normal sequential flex item in the title bar. */
+@media(min-width:721px){
+ dialog.reader .reader-head{
+  position:relative!important;display:flex!important;flex:0 0 64px!important;
+  width:100%!important;height:64px!important;min-height:64px!important;
+  box-sizing:border-box!important;align-items:center!important;
+  justify-content:space-between!important;gap:18px!important;
+  padding:10px 20px!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  display:block!important;flex:1 1 auto!important;width:auto!important;
+  min-width:0!important;max-width:none!important;margin:0!important;
+  text-align:left!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;
+ }
+ dialog.reader .reader-head>.reader-toolbar-row{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-end!important;width:auto!important;max-width:65%!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+  z-index:1!important;pointer-events:auto!important;
+ }
+ dialog.reader .reader-head .reader-toolbar-wrap{
+  width:auto!important;max-width:100%!important;margin:0!important;padding:3px 7px!important;
+ }
+ dialog.reader .reader-body{padding-top:18px!important}
+}
+@media(max-width:720px){
+ dialog.reader .reader-head{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;
+ }
+ dialog.reader .reader-head>b#readerTitle{
+  flex:0 0 100%!important;width:100%!important;text-align:center!important;
+ }
+ dialog.reader .reader-head>.reader-toolbar-row{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;flex:0 0 100%!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;margin:0!important;
+  padding:10px 8px 12px!important;pointer-events:auto!important;
+ }
+ dialog.reader .reader-head .reader-toolbar-wrap{max-width:100%!important}
+ dialog.reader .reader-body{padding-top:18px!important}
+}
