@@ -8774,3 +8774,19 @@ dialog.reader .reader-tools #readerClose{margin-left:4px!important;border-left:0
   flex:0 0 25px!important;stroke:currentColor!important;stroke-width:2!important;
  }
 }
+
+
+/* v156 — align the floating close cross with the user's marked position. */
+@media(max-width:720px){
+ dialog.reader .reader-tools #readerClose{
+  position:absolute!important;
+  top:-52px!important;right:44px!important;left:auto!important;
+  inset-block:auto!important;
+  color:var(--ink)!important;
+ }
+ dialog.reader .reader-tools #readerClose:hover,
+ dialog.reader .reader-tools #readerClose:active,
+ dialog.reader .reader-tools #readerClose:focus-visible{
+  color:var(--ink)!important;
+ }
+}
