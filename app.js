@@ -206,6 +206,35 @@ $("list").addEventListener("input",e=>{if(e.target.matches("[data-edit]"))grow(e
 $("deleteCancel").onclick=()=>{$("deleteDialog").close();pendingDeleteId=null};$("deleteConfirm").onclick=async()=>{const id=pendingDeleteId,c=find(id);if(!c){$("deleteDialog").close();pendingDeleteId=null;return}const button=$("deleteConfirm");button.disabled=true;try{await deleteDoc(doc(db,"clips",id));toast("Deleted")}catch(e){toast(errorMessage(e))}finally{button.disabled=false;$("deleteDialog").close();pendingDeleteId=null}};$("deleteDialog").addEventListener("click",e=>{if(e.target===$("deleteDialog")){$("deleteDialog").close();pendingDeleteId=null}});$("readerPin").onclick=async()=>{const c=find(readerNoteId);if(!c)return;try{await updateDoc(doc(db,"clips",c.id),{pinned:!c.pinned,visibility:c.visibility||"private",updatedAt:serverTimestamp()});setReaderToolbarIcon("readerPin","pin",c.pinned?"Pin note":"Unpin note");$("readerPin").setAttribute("aria-pressed",String(!c.pinned));toast(c.pinned?"Unpinned":"Pinned")}catch(e){toast(errorMessage(e))}};$("readerEdit").onclick=()=>{const c=find(readerNoteId);if(!c)return;if(readerEditMode)commitEdit(c);else startReaderEdit()};$("readerCancelEdit").onclick=cancelReaderEdit;$("readerDelete").onclick=()=>{if(!readerNoteId)return;pendingDeleteId=readerNoteId;closeReader();if(!$("deleteDialog").open)$("deleteDialog").showModal()};$("readerClose").onclick=closeReader;$("reader").addEventListener("click",e=>{if(e.target===$("reader"))closeReader()});$("readerCopy").onclick=async()=>{const c=find(readerNoteId);if(!c)return;try{await navigator.clipboard.writeText(c.text);toast("Copied to clipboard")}catch{toast("Clipboard access is blocked")}};$("readerSmaller").onclick=()=>setReaderSize(-1);$("readerLarger").onclick=()=>setReaderSize(1);$("readerFocus").onclick=setReaderFocus;$("readerBody").addEventListener("scroll",updateReaderProgress,{passive:true});
 $("readerProgress").addEventListener("pointerdown",beginReaderProgressDrag);$("readerProgress").addEventListener("pointermove",continueReaderProgressDrag);$("readerProgress").addEventListener("pointerup",endReaderProgressDrag);$("readerProgress").addEventListener("pointercancel",endReaderProgressDrag);$("readerProgress").addEventListener("lostpointercapture",()=>{readerProgressPointerId=null});$("readerProgress").addEventListener("keydown",e=>{const body=$("readerBody"),step=Math.max(40,body.clientHeight*.12);if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();body.scrollTop+=step}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();body.scrollTop-=step}else if(e.key==="PageDown"){e.preventDefault();body.scrollTop+=body.clientHeight*.85}else if(e.key==="PageUp"){e.preventDefault();body.scrollTop-=body.clientHeight*.85}else if(e.key==="Home"){e.preventDefault();body.scrollTop=0}else if(e.key==="End"){e.preventDefault();body.scrollTop=body.scrollHeight}updateReaderProgress()});$("readerBody").addEventListener("input",e=>{if(!readerEditMode)return;const ta=e.target.closest("[data-edit]");if(ta)grow(ta);setReaderSaveStatus("Unsaved changes","dirty");const hint=$("readerBody").querySelector(".reader-edit-hint");if(hint)hint.textContent="Tip: Ctrl + Enter to save"});$("readerBody").addEventListener("focusin",()=>{if(readerEditMode)$("reader").classList.add("reader-keyboard-open")});$("readerBody").addEventListener("focusout",()=>{if(!readerEditMode)return;requestAnimationFrame(()=>{if(! $("readerBody").contains(document.activeElement))$("reader").classList.remove("reader-keyboard-open")})});$("reader").addEventListener("keydown",e=>{if(readerEditMode&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const c=find(readerNoteId);if(c)commitEdit(c)}});window.visualViewport?.addEventListener("resize",()=>{const vv=window.visualViewport;if(!vv)return;document.documentElement.style.setProperty("--tcopy-visual-height",vv.height+"px");updateReaderProgress();if(readerEditMode&&document.activeElement?.matches("#readerBody textarea"))$("reader").classList.add("reader-keyboard-open")});$("reader").addEventListener("close",()=>{readerNoteId=null;readerFocusMode=false;$("reader").classList.remove("reader-focus","reader-keyboard-open")});
 $("list").addEventListener("keydown",e=>{if(!e.target.matches("[data-edit]"))return;if(e.key==="Escape"){editing=null;render()}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const c=find(editing);if(c)commitEdit(c)}});
+
+/* Theme preference: System / Light / Dark. This is presentation-only and does not touch note data. */
+(function setupTheme(){
+  const root=document.documentElement,button=$("themeToggle"),meta=document.querySelector('meta[name="theme-color"]');
+  const media=window.matchMedia("(prefers-color-scheme: dark)");
+  const choices=["system","light","dark"];
+  let choice=choices.includes(root.dataset.themeChoice)?root.dataset.themeChoice:"system";
+  const apply=(next,{persist=true}={})=>{
+    choice=choices.includes(next)?next:"system";
+    const dark=choice==="dark"||(choice==="system"&&media.matches);
+    root.dataset.theme=dark?"dark":"light";
+    root.dataset.themeChoice=choice;
+    if(meta)meta.content=dark?"#161614":"#F7F7F5";
+    if(button){
+      const nextChoice=choices[(choices.indexOf(choice)+1)%choices.length];
+      const label=choice[0].toUpperCase()+choice.slice(1);
+      const nextLabel=nextChoice[0].toUpperCase()+nextChoice.slice(1);
+      button.setAttribute("aria-label",`Theme: ${label}. Activate to switch to ${nextLabel}`);
+      button.title=`Appearance: ${label}`;
+      button.setAttribute("aria-pressed",String(choice==="dark"));
+    }
+    if(persist){try{localStorage.setItem("tcopy-theme",choice)}catch{}}
+  };
+  apply(choice,{persist:false});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.setAttribute("data-theme-ready","true")));
+  button?.addEventListener("click",()=>apply(choices[(choices.indexOf(choice)+1)%choices.length]));
+  media.addEventListener?.("change",()=>{if(choice==="system")apply("system",{persist:false})});
+})();
+
 const viewNavHandler=e=>{const b=e.target.closest("button[data-v]");if(!b||!e.currentTarget.contains(b))return;e.preventDefault();view=b.dataset.v;document.querySelectorAll(".seg [data-v],.mobile-nav [data-v]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===view)));$("scroller").scrollTop=0;render()};
 document.querySelectorAll(".seg,.mobile-nav").forEach(nav=>nav.addEventListener("click",viewNavHandler));
 function scopeClick(e){const b=e.target.closest("[data-scope]");if(!b)return;if(b.dataset.scope==="private"&&user?.isAnonymous){openAuth();toast("Sign in to view your Private notes.");return}filterVisibility=b.dataset.scope;selectedTag="";document.querySelectorAll("[data-scope]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.scope===filterVisibility)));render()}
