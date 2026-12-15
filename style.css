@@ -8044,3 +8044,43 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 #list .clip-head .visibility-tag.is-public{color:var(--accent)!important;}
 #list .clip-head .visibility-tag.is-private{color:var(--muted)!important;}
 #list .clip-head .edited-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:14px!important;height:14px!important;border-radius:4px!important;background:var(--surface-2)!important;color:var(--muted)!important;font:700 9px/1 var(--f-b)!important;}
+
+ 
+/* v193 — higher-specificity override for the mobile card-header rules. */
+#list .cards>.clip>.clip-head,
+#list .clip-head{
+  display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+  gap:6px!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;
+  font-size:10px!important;line-height:1.25!important;
+}
+#list .cards>.clip>.clip-head .clip-kind,
+#list .clip-head .clip-kind{
+  flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+  font-size:10px!important;font-weight:650!important;
+}
+#list .cards>.clip>.clip-head .clip-time,
+#list .clip-head .clip-time{
+  flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+  margin-left:0!important;white-space:nowrap!important;font-size:10px!important;
+}
+#list .cards>.clip>.clip-head .visibility-tag,
+#list .clip-head .visibility-tag{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 16px!important;width:16px!important;height:16px!important;min-width:16px!important;
+  max-width:16px!important;min-height:16px!important;margin:0!important;padding:0!important;
+  gap:0!important;border:0!important;border-radius:4px!important;background:transparent!important;
+  font-size:0!important;line-height:1!important;
+}
+#list .cards>.clip>.clip-head .visibility-tag .ui-icon,
+#list .clip-head .visibility-tag .ui-icon{display:block!important;width:13px!important;height:13px!important;}
+#list .cards>.clip>.clip-head .visibility-tag.is-public,
+#list .clip-head .visibility-tag.is-public{color:var(--accent)!important;}
+#list .cards>.clip>.clip-head .visibility-tag.is-private,
+#list .clip-head .visibility-tag.is-private{color:var(--muted)!important;}
+#list .cards>.clip>.clip-head .edited-mark,
+#list .clip-head .edited-mark{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 14px!important;width:14px!important;height:14px!important;min-width:14px!important;
+  margin:0!important;padding:0!important;border-radius:4px!important;background:var(--surface-2)!important;
+  color:var(--muted)!important;font:700 9px/1 var(--f-b)!important;
+}
