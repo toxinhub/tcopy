@@ -2298,7 +2298,7 @@ header.top.hd>.brand .brand-name{font-family:var(--type-display)!important;font-
 .cmp>#in,.edit{font-family:var(--type-body)!important;font-size:15.5px!important;line-height:1.72!important;letter-spacing:0!important;font-weight:400!important}
 .cmp>#in::placeholder,.search-input::placeholder{color:var(--muted)!important;opacity:.88!important;font-weight:400!important}
 .ibtn,.cb,.mb,.seg button,.visibility-option,.reader-tools button,.authactions button{font-family:var(--type-body)!important;font-weight:600!important;letter-spacing:0!important}
-:root[data-theme="light"] ::selection
+::selection
 {background:rgba(70,84,189,.18);color:#292923}
 @media(max-width:720px){
   /* Preserve the existing mobile layout and dock geometry; only tune legibility. */
