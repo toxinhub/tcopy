@@ -50,7 +50,7 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp
         && request.resource.data.createdAt == request.time;
 
-      allow update: if ((owns(resource.data) && !isGuest()) || (isAdmin() && adminModeEnabled()))
+      allow update: if ((owns(resource.data) && !isGuest() && !isAdmin()) || (isAdmin() && adminModeEnabled()))
         && request.resource.data.ownerUid == resource.data.ownerUid
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.keys().hasOnly(['ownerUid', 'text', 'visibility', 'pinned', 'createdAt', 'updatedAt', 'tags'])
@@ -71,7 +71,7 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if (owns(resource.data) && !isGuest()) || (isAdmin() && adminModeEnabled());
+      allow delete: if (owns(resource.data) && !isGuest() && !isAdmin()) || (isAdmin() && adminModeEnabled());
     }
   }
 }
