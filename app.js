@@ -102,27 +102,61 @@ function renderLinkCard(url){
 }
 function renderRichText(source){
  const lines=String(source).replace(/\r\n?/g,"\n").split("\n"),out=[];
- let paragraph=[],listType="",listItems=[],listStart=1,quote=[];
+ let paragraph=[],listItems=[],quote=[];
  const flushParagraph=()=>{if(paragraph.length){out.push('<p>'+paragraph.map(renderInline).join("<br>")+'</p>');paragraph=[]}};
- const flushList=()=>{if(!listItems.length)return;const tag=listType==="ol"?"ol":"ul",start=tag==="ol"&&listStart!==1?' start="'+listStart+'"':"";out.push("<"+tag+start+">"+listItems.map(item=>'<li>'+item+'</li>').join("")+"</"+tag+">");listItems=[];listType="";listStart=1};
+ const flushList=()=>{
+  if(!listItems.length)return;
+  const root={children:[]},parents=[root];
+  for(const item of listItems){
+   const depth=Math.min(item.depth,6);
+   parents.length=Math.min(parents.length,depth+1);
+   const parent=parents[depth]||root;
+   let list=parent.children[parent.children.length-1];
+   if(!list||list.type!==item.type){list={type:item.type,start:item.number||1,items:[]};parent.children.push(list)}
+   const li={content:item.content,number:item.number||null,children:[]};
+   list.items.push(li);parents[depth+1]=li;
+  }
+  const renderLists=node=>node.children.map(list=>{
+   const tag=list.type,attr=tag==="ol"&&list.start!==1?' start="'+list.start+'"':"";
+   return "<"+tag+attr+">"+list.items.map((item,index)=>{
+    const expected=list.start+index,value=item.number&&item.number!==expected?' value="'+item.number+'"':"";
+    return "<li"+value+">"+item.content+renderLists(item)+"</li>";
+   }).join("")+"</"+tag+">";
+  }).join("");
+  out.push(renderLists(root));listItems=[];
+ };
  const flushQuote=()=>{if(quote.length){out.push("<blockquote>"+quote.map(line=>"<p>"+renderInline(line)+"</p>").join("")+"</blockquote>");quote=[]}};
  for(let i=0;i<lines.length;i++){
   const line=lines[i],trim=line.trim();
   if(!trim){flushParagraph();flushList();flushQuote();continue}
   if(/^(?:~~~|\x60{3})/.test(trim)){flushParagraph();flushList();flushQuote();const code=[];i++;while(i<lines.length&&!/^(?:~~~|\x60{3})/.test(lines[i].trim()))code.push(lines[i++]);out.push('<pre class="reader-rich-code"><code>'+renderCodeText(code.join("\n"))+'</code></pre>');continue}
   if(/^\|.*\|$/.test(trim)&&i+1<lines.length&&/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(lines[i+1].trim())){
-   flushParagraph();flushList();flushQuote();const cells=row=>row.trim().replace(/^\|/,"").replace(/\|$/,"").split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,"|"));const headers=cells(trim);i+=2;const rows=[];while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim()))rows.push(cells(lines[i++]));i--;out.push('<div class="reader-table-wrap"><table class="reader-rich-table"><thead><tr>'+headers.map(x=>"<th>"+renderInline(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+headers.map((_,n)=>"<td>"+renderInline(row[n]||"")+"</td>").join("")+"</tr>").join("")+'</tbody></table></div>');continue;
+   flushParagraph();flushList();flushQuote();
+   const cells=row=>row.trim().replace(/^\|/,"").replace(/\|$/,"").split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,"|"));
+   const headers=cells(trim);i+=2;const rows=[];
+   while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim()))rows.push(cells(lines[i++]));
+   i--;
+   out.push('<div class="reader-table-wrap"><table class="reader-rich-table"><thead><tr>'+headers.map(x=>"<th>"+renderInline(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+headers.map((_,n)=>"<td>"+renderInline(row[n]||"")+"</td>").join("")+"</tr>").join("")+'</tbody></table></div>');
+   continue;
   }
   if(/^(?:-{3,}|_{3,}|\*{3,})$/.test(trim)){flushParagraph();flushList();flushQuote();out.push("<hr>");continue}
   const heading=trim.match(/^(#{1,6})\s+(.+)$/);
   if(heading){flushParagraph();flushList();flushQuote();const level=heading[1].length;out.push("<h"+level+">"+renderInline(heading[2])+"</h"+level+">");continue}
   const quoteMatch=trim.match(/^>\s?(.*)$/);
   if(quoteMatch){flushParagraph();flushList();quote.push(quoteMatch[1]);continue}else flushQuote();
-  const checklist=trim.match(/^[-*+]\s+\[([ xX])\]\s+(.+)$/);
-  const bullet=trim.match(/^[-*+]\s+(.+)$/),ordered=trim.match(/^(\d+)[.)]\s+(.+)$/);
-  if(checklist||bullet||ordered){flushParagraph();flushQuote();const nextType=ordered?"ol":"ul";if(listType&&listType!==nextType)flushList();if(!listType&&ordered)listStart=Number(ordered[1])||1;listType=nextType;const item=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[1].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[2])+'</span></label>':renderInline((bullet||ordered)[ordered?2:1]);listItems.push(item);continue}
+  const checklist=line.match(/^(\s*)[-*+]\s+\[([ xX])\]\s+(.+)$/);
+  const bullet=line.match(/^(\s*)[-*+]\s+(.+)$/);
+  const ordered=line.match(/^(\s*)(\d+)[.)]\s+(.+)$/);
+  if(checklist||bullet||ordered){
+   flushParagraph();flushQuote();
+   const indent=(checklist||bullet||ordered)[1].replace(/\t/g,"  ").length;
+   const depth=Math.floor(indent/2);
+   const type=ordered?"ol":"ul";
+   const content=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[2].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[3])+'</span></label>':renderInline((bullet||ordered)[ordered?3:2]);
+   listItems.push({depth,type,content,number:ordered?(Number(ordered[2])||1):null});
+   continue;
+  }
   flushList();
-
   paragraph.push(line);
  }
  flushParagraph();flushList();flushQuote();return out.join("");
