@@ -37,15 +37,29 @@ function normalizeTags(value){const raw=Array.isArray(value)?value:String(value|
 function renderFilterControls(){const counts={all:clips.length,public:clips.filter(c=>c.visibility==="public").length,private:clips.filter(c=>c.visibility!=="public").length};document.querySelectorAll("[data-scope]").forEach(b=>{const active=b.dataset.scope===filterVisibility;b.setAttribute("aria-pressed",String(active));const count=$(b.dataset.scope+"Count");if(count)count.textContent=String(counts[b.dataset.scope]||0)});const guest=!!user?.isAnonymous;document.querySelectorAll('[data-scope="private"]').forEach(b=>{b.title=guest?"Sign in to view your Private notes":"Show Private notes"})}
 function renderTagFilters(){const counts=new Map();clips.forEach(c=>normalizeTags(c.tags).forEach(t=>counts.set(t,(counts.get(t)||0)+1)));const entries=[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]));const markup=entries.length?entries.map(([tag,n])=>'<button type="button" class="side-tag'+(selectedTag===tag?' is-active':'')+'" data-tag="'+safe(tag)+'" aria-pressed="'+String(selectedTag===tag)+'"><span class="tag-hash">#</span><span class="tag-name">'+safe(tag)+'</span><span class="tag-count">'+n+'</span></button>').join(""):'<span class="tag-empty">No tags yet</span>';if($("tagList"))$("tagList").innerHTML=markup;if($("mobileTagList"))$("mobileTagList").innerHTML=entries.map(([tag])=>'<button type="button" class="mobile-tag'+(selectedTag===tag?' is-active':'')+'" data-tag="'+safe(tag)+'" aria-pressed="'+String(selectedTag===tag)+'">#'+safe(tag)+'</button>').join("")}
 function draw(){renderFilterControls();renderTagFilters();const queryText=qText.trim().toLowerCase(),arr=clips.filter(c=>(filterVisibility==="all"||(filterVisibility==="public"?c.visibility==="public":c.visibility!=="public"))&&(!selectedTag||normalizeTags(c.tags).includes(selectedTag))&&(!queryText||searchableText(c).includes(queryText)));let html="";const count=$("count");if(count)count.textContent=clips.length?(arr.length+" of "+clips.length):"";if(!arr.length){const filtered=!!queryText||filterVisibility!=="all"||!!selectedTag;html='<div class="empty">'+(filtered?"No matching notes":"Nothing saved yet")+'</div><div class="subempty">'+(filtered?"Try another filter or search term.":"Paste something above to get started.")+'</div>'}else{const groups=[],map=new Map(),pins=arr.filter(c=>c.pinned).sort((a,b)=>b.createdMs-a.createdMs);if(pins.length)groups.push({id:"pinned",label:"Pinned",sub:"",items:pins,pinned:true});for(const c of arr.filter(c=>!c.pinned).sort((a,b)=>b.createdMs-a.createdMs)){const g=dateGroup(c.createdMs),id=view+":"+g.key;if(!map.has(id)){const x={id,label:g.label,sub:g.sub,items:[]};map.set(id,x);groups.push(x)}map.get(id).items.push(c)}groups.forEach((g,i)=>{const closed=collapsed[g.id]!==undefined?collapsed[g.id]:(!g.pinned&&!queryText&&i>=4);html+='<section class="grp"><button class="gh" data-group="'+safe(g.id)+'" aria-expanded="'+(!closed)+'"><span class="chev"></span><b>'+safe(g.label)+'</b>'+(g.sub?'<small>'+safe(g.sub)+'</small>':'')+'<span class="n">'+g.items.length+'</span></button>';if(!closed)html+='<div class="cards">'+g.items.map(renderClip).join("")+'</div>';html+="</section>"})}if(!configured)html+='<p class="foot">Setup needed: add your Firebase web app config to enable sign-in and cloud sync.</p>';if(feedHasMore)html+='<button type="button" class="load-more-notes" data-load-more '+(feedLoadingMore?'disabled':'')+' aria-label="Load older notes">'+(feedLoadingMore?'Loading older notes…':'Load older notes')+'</button>'; $("list").innerHTML=html;fresh=null;if(editing){const ta=document.querySelector("[data-edit]"),c=find(editing);if(ta&&c){ta.value=c.text;const tags=document.querySelector("[data-edit-tags]");if(tags)tags.value=normalizeTags(c.tags).join(", ");grow(ta);ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}}
+function getNoteColor(tags){
+  const categories=[
+    {test:/(music|song|songs|playlist|album|artist|গান|সঙ্গীত|মিউজিক)/i,color:"#6D83B5",name:"Music"},
+    {test:/(work|task|project|office|job|কাজ|প্রজেক্ট|অফিস)/i,color:"#56856B",name:"Work"},
+    {test:/(study|class|exam|book|learn|পড়া|পড়া|পরীক্ষা|শিক্ষা|বই)/i,color:"#9876AE",name:"Study"},
+    {test:/(idea|creative|inspiration|concept|আইডিয়া|আইডিয়া|ধারণা|সৃজনশীল)/i,color:"#B77D3F",name:"Ideas"},
+    {test:/(personal|diary|journal|memory|ব্যক্তিগত|ডায়েরি|ডায়েরি|স্মৃতি)/i,color:"#B56F70",name:"Personal"}
+  ];
+  for(const tag of tags){const category=categories.find(item=>item.test.test(tag));if(category)return category}
+  if(!tags.length)return {color:"#A69B88",name:"Uncategorized"};
+  const palette=["#6D83B5","#56856B","#9876AE","#B77D3F","#B56F70","#4F9295"];
+  let hash=0;for(let i=0;i<tags[0].length;i++)hash=(hash*31+tags[0].charCodeAt(i))|0;
+  return {color:palette[Math.abs(hash)%palette.length],name:tags[0]};
+}
 function renderClip(c){
- const ed=editing===c.id,long=isLong(c.text),url=c.text.match(/https?:\/\/[^\s<>"]+/i),domain=url?(()=>{try{return new URL(url[0]).hostname.replace(/^www\./,"")}catch{return ""}})():"",type=isCode(c.text)?"Snippet":url?"Link":"Note",owned=!!user&&c.ownerUid===user.uid,canManage=owned||(isAdmin&&document.body.classList.contains("admin")),visibility=c.visibility==="public"?"Public":"Private",tags=normalizeTags(c.tags);
+ const ed=editing===c.id,long=isLong(c.text),url=c.text.match(/https?:\/\/[^\s<>"]+/i),domain=url?(()=>{try{return new URL(url[0]).hostname.replace(/^www\./,"")}catch{return ""}})():"",type=isCode(c.text)?"Snippet":url?"Link":"Note",owned=!!user&&c.ownerUid===user.uid,canManage=owned||(isAdmin&&document.body.classList.contains("admin")),visibility=c.visibility==="public"?"Public":"Private",tags=normalizeTags(c.tags),noteTone=getNoteColor(tags);
  let body;
  if(ed)body='<textarea class="edit" data-edit rows="3" aria-label="Edit note"></textarea><input class="edit-tags" data-edit-tags type="text" maxlength="240" aria-label="Edit note tags" placeholder="Tags · comma separated">';
  else if(isCode(c.text))body='<pre class="txt code'+(long?' clamp':'')+'">'+safe(c.text)+'</pre>';
  else body=(url?'<div class="link-preview"><span class="link-mark" aria-hidden="true">'+uiIcon("globe")+'</span><span class="link-domain">'+safe(domain)+'</span></div>':'')+'<p class="txt'+(url?' link-text':'')+(long?' clamp':'')+'">'+escapeLinks(c.text)+'</p>';
  const tagMarkup=ed?"":(tags.length?'<div class="clip-tags">'+tags.map(t=>'<button type="button" class="clip-tag" data-tag="'+safe(t)+'">#'+safe(t)+'</button>').join("")+'</div>':"");
  const actions=ed?'<button class="mb" data-action="cancel">'+uiIcon("x")+'<span>Cancel</span></button><button class="mb copy" data-action="confirm">'+uiIcon("check")+'<span>Save edit</span></button>':'<button class="mb copy" data-action="copy" aria-label="Copy note">'+uiIcon("copy")+'<span>Copy</span></button>';
- return '<article class="clip'+(c.pinned?' pinned':'')+(c.id===fresh?' new':'')+'" data-id="'+safe(c.id)+'"><div class="clip-head"><span class="clip-kind">'+type+'</span><span>·</span><span class="clip-time">'+fmtShort.format(c.createdMs)+' '+fmtTime.format(c.createdMs)+'</span><span class="visibility-tag '+(visibility==="Public"?"is-public":"is-private")+'">'+uiIcon(visibility==="Public"?"globe":"lock")+'<span>'+visibility+'</span></span>'+(c.updatedAt?'<span class="tag">Edited</span>':'')+'</div>'+body+tagMarkup+'<div class="card-foot"><div class="tools">'+actions+'</div></div></article>';
+ return '<article class="clip'+(c.pinned?' pinned':'')+(c.id===fresh?' new':'')+'" data-id="'+safe(c.id)+'"><div class="clip-head"><span class="clip-kind">'+type+'</span><span class="note-color-dot" style="--note-color:'+noteTone.color+'" title="'+safe(noteTone.name)+' note" aria-label="'+safe(noteTone.name)+' note color"></span><span>·</span><span class="clip-time">'+fmtShort.format(c.createdMs)+' '+fmtTime.format(c.createdMs)+'</span><span class="visibility-tag '+(visibility==="Public"?"is-public":"is-private")+'">'+uiIcon(visibility==="Public"?"globe":"lock")+'<span>'+visibility+'</span></span>'+(c.updatedAt?'<span class="tag">Edited</span>':'')+'</div>'+body+tagMarkup+'<div class="card-foot"><div class="tools">'+actions+'</div></div></article>';
 }
 /* Inline long-note expansion; keep the feed compact without hiding note content. */
 let readerNoteId=null,readerFontSize=18,pendingDeleteId=null,readerEditMode=false,readerFocusMode=false,readerSaveTimer=0;
@@ -207,32 +221,27 @@ $("deleteCancel").onclick=()=>{$("deleteDialog").close();pendingDeleteId=null};$
 $("readerProgress").addEventListener("pointerdown",beginReaderProgressDrag);$("readerProgress").addEventListener("pointermove",continueReaderProgressDrag);$("readerProgress").addEventListener("pointerup",endReaderProgressDrag);$("readerProgress").addEventListener("pointercancel",endReaderProgressDrag);$("readerProgress").addEventListener("lostpointercapture",()=>{readerProgressPointerId=null});$("readerProgress").addEventListener("keydown",e=>{const body=$("readerBody"),step=Math.max(40,body.clientHeight*.12);if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();body.scrollTop+=step}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();body.scrollTop-=step}else if(e.key==="PageDown"){e.preventDefault();body.scrollTop+=body.clientHeight*.85}else if(e.key==="PageUp"){e.preventDefault();body.scrollTop-=body.clientHeight*.85}else if(e.key==="Home"){e.preventDefault();body.scrollTop=0}else if(e.key==="End"){e.preventDefault();body.scrollTop=body.scrollHeight}updateReaderProgress()});$("readerBody").addEventListener("input",e=>{if(!readerEditMode)return;const ta=e.target.closest("[data-edit]");if(ta)grow(ta);setReaderSaveStatus("Unsaved changes","dirty");const hint=$("readerBody").querySelector(".reader-edit-hint");if(hint)hint.textContent="Tip: Ctrl + Enter to save"});$("readerBody").addEventListener("focusin",()=>{if(readerEditMode)$("reader").classList.add("reader-keyboard-open")});$("readerBody").addEventListener("focusout",()=>{if(!readerEditMode)return;requestAnimationFrame(()=>{if(! $("readerBody").contains(document.activeElement))$("reader").classList.remove("reader-keyboard-open")})});$("reader").addEventListener("keydown",e=>{if(readerEditMode&&e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const c=find(readerNoteId);if(c)commitEdit(c)}});window.visualViewport?.addEventListener("resize",()=>{const vv=window.visualViewport;if(!vv)return;document.documentElement.style.setProperty("--tcopy-visual-height",vv.height+"px");updateReaderProgress();if(readerEditMode&&document.activeElement?.matches("#readerBody textarea"))$("reader").classList.add("reader-keyboard-open")});$("reader").addEventListener("close",()=>{readerNoteId=null;readerFocusMode=false;$("reader").classList.remove("reader-focus","reader-keyboard-open")});
 $("list").addEventListener("keydown",e=>{if(!e.target.matches("[data-edit]"))return;if(e.key==="Escape"){editing=null;render()}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();const c=find(editing);if(c)commitEdit(c)}});
 
-/* Theme preference: System / Light / Dark. This is presentation-only and does not touch note data. */
+/* Two-theme switch: Normal / Paper (Sepia). This only changes presentation. */
 (function setupTheme(){
   const root=document.documentElement,button=$("themeToggle"),meta=document.querySelector('meta[name="theme-color"]');
-  const media=window.matchMedia("(prefers-color-scheme: dark)");
-  const choices=["system","light","dark"];
-  let choice=choices.includes(root.dataset.themeChoice)?root.dataset.themeChoice:"system";
+  const choices=["normal","paper"];
+  let choice=choices.includes(root.dataset.themeChoice)?root.dataset.themeChoice:"normal";
   const apply=(next,{persist=true}={})=>{
-    choice=choices.includes(next)?next:"system";
-    const dark=choice==="dark"||(choice==="system"&&media.matches);
-    root.dataset.theme=dark?"dark":"light";
+    choice=choices.includes(next)?next:"normal";
+    root.dataset.theme=choice;
     root.dataset.themeChoice=choice;
-    if(meta)meta.content=dark?"#161614":"#F7F7F5";
+    if(meta)meta.content=choice==="paper"?"#F4ECD8":"#F7F7F5";
     if(button){
-      const nextChoice=choices[(choices.indexOf(choice)+1)%choices.length];
-      const label=choice[0].toUpperCase()+choice.slice(1);
-      const nextLabel=nextChoice[0].toUpperCase()+nextChoice.slice(1);
-      button.setAttribute("aria-label",`Theme: ${label}. Activate to switch to ${nextLabel}`);
-      button.title=`Appearance: ${label}`;
-      button.setAttribute("aria-pressed",String(choice==="dark"));
+      const paper=choice==="paper";
+      button.setAttribute("aria-label",paper?"Switch to Normal theme":"Switch to Paper (Sepia) theme");
+      button.title=paper?"Switch to Normal":"Switch to Paper (Sepia)";
+      button.setAttribute("aria-pressed",String(paper));
     }
     if(persist){try{localStorage.setItem("tcopy-theme",choice)}catch{}}
   };
   apply(choice,{persist:false});
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.setAttribute("data-theme-ready","true")));
-  button?.addEventListener("click",()=>apply(choices[(choices.indexOf(choice)+1)%choices.length]));
-  media.addEventListener?.("change",()=>{if(choice==="system")apply("system",{persist:false})});
+  button?.addEventListener("click",()=>apply(choice==="normal"?"paper":"normal"));
 })();
 
 const viewNavHandler=e=>{const b=e.target.closest("button[data-v]");if(!b||!e.currentTarget.contains(b))return;e.preventDefault();view=b.dataset.v;document.querySelectorAll(".seg [data-v],.mobile-nav [data-v]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===view)));$("scroller").scrollTop=0;render()};
