@@ -204,7 +204,7 @@ async function saveReaderDraft(){
  catch(error){setReaderSaveStatus("Save failed · your text is still here","error");console.warn("tcopy reader auto-save failed:",error)}
  finally{readerAutoSaveBusy=false;if(readerAutoSaveAgain){readerAutoSaveAgain=false;readerAutoSaveTimer=setTimeout(saveReaderDraft,150)}}
 }
-function function setReaderSize(delta){readerFontSize=Math.max(14,Math.min(26,readerFontSize+delta));$("readerBody").style.setProperty("--reader-size",readerFontSize+"px");requestAnimationFrame(updateReaderProgress)}
+function setReaderSize(delta){readerFontSize=Math.max(14,Math.min(26,readerFontSize+delta));$("readerBody").style.setProperty("--reader-size",readerFontSize+"px");requestAnimationFrame(updateReaderProgress)}
 function grow(el,max){el.style.height="auto";el.style.height=Math.min(el.scrollHeight,max||Infinity)+"px"}
 function render(){$("list").setAttribute("aria-busy","false");requestAnimationFrame(draw)}
 function requireReady(visibility="public"){if(!configured){toast("Firebase setup is not finished yet.");return false}if(!user){toast("Connecting your guest session…");return false}if(visibility==="private"&&user.isAnonymous){toast("Sign in to save a Private note.");openAuth();return false}return true}
