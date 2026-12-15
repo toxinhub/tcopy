@@ -8127,3 +8127,12 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
   background:var(--surface-2)!important;color:var(--muted)!important;
   font:700 9px/1 var(--f-b)!important;
 }
+
+
+/* v195 — color the private lock icon with the matching private-note palette. */
+#list .clip-meta-line .visibility-tag.is-private{
+  color:var(--private-ink,#236c49)!important;
+}
+:root[data-theme="paper"] #list .clip-meta-line .visibility-tag.is-private{
+  color:#80602D!important;
+}
