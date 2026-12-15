@@ -1,5 +1,5 @@
-const CACHE = "tcopy-shell-v205";
-const SHELL = ["./", "./index.html", "./style.css?v=200", "./app.js?v=107", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "tcopy-shell-v206";
+const SHELL = ["./", "./index.html", "./style.css?v=200", "./app.js?v=108", "./manifest.webmanifest", "./icon.svg"];
 const SHARE_DB = "tcopy-share";
 const SCOPE_PATH = new URL("./", self.location.href).pathname;
 function storeIncoming(text) {
