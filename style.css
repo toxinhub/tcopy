@@ -8022,11 +8022,6 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
   z-index:15!important;height:1px!important;min-height:1px!important;
   pointer-events:none!important;
   background:color-mix(in srgb,var(--accent) 30%,transparent)!important;
-  box-shadow:
-   0 1px 4px color-mix(in srgb,var(--accent) 20%,transparent),
-   0 0 1px color-mix(in srgb,var(--accent) 16%,transparent),
-   0 2px 5px rgba(0,0,0,.13),
-   0 1px 1px rgba(0,0,0,.10)!important;
   opacity:.82!important;
  }
  dialog.reader.reader-keyboard-open .reader-reading-guide{display:none!important}
