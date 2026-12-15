@@ -238,7 +238,8 @@ function updateReaderEditMeta(editor){
 }
 function wrapReaderMarkdown(value,marker){
  const text=String(value);
- const alreadyWrapped=text.length>=marker.length*2&&text.startsWith(marker)&&text.endsWith(marker);
+ let alreadyWrapped=text.length>=marker.length*2&&text.startsWith(marker)&&text.endsWith(marker);
+ if(marker==="*")alreadyWrapped=alreadyWrapped&&!text.startsWith("**")&&!text.endsWith("**");
  return alreadyWrapped?text:marker+text+marker;
 }
 function readerNodeToMarkdown(node){
