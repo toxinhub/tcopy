@@ -164,7 +164,7 @@ function beginReaderProgressDrag(e){if(e.button!==undefined&&e.button!==0)return
 function continueReaderProgressDrag(e){if(readerProgressPointerId!==e.pointerId)return;moveReaderToProgress(e.clientY)}
 function endReaderProgressDrag(e){if(readerProgressPointerId!==e.pointerId)return;readerProgressPointerId=null;try{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)}catch{}}
 function setReaderFocus(){readerFocusMode=!readerFocusMode;const reader=$("reader");reader.classList.toggle("reader-focus",readerFocusMode);reader.classList.remove("reader-toolbar-hidden");setReaderToolbarIcon("readerFocus","focus",readerFocusMode?"Exit focus mode":"Focus mode");$("readerFocus").setAttribute("aria-pressed",String(readerFocusMode));$("readerClose").hidden=readerFocusMode;requestAnimationFrame(updateReaderProgress)}
-function setReaderSaveStatus(message,kind=""){const status=$("noteEditor").open?$("editorSaveStatus"):$("readerSaveStatus");if(!status)return;status.textContent=message;status.hidden=!message;status.dataset.state=kind;}
+function setReaderSaveStatus(message,kind=""){const status=readerEditMode?$("editorSaveStatus"):$("readerSaveStatus");if(!status)return;status.textContent=message;status.hidden=!message;status.dataset.state=kind;}
 function updateReaderEditMeta(editor){
  const count=$("readerEditCount");if(!count||!editor)return;
  const value=editor.innerText||"",words=value.trim()?value.trim().split(/\s+/).length:0;
