@@ -8085,3 +8085,32 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
     display:none!important;content:none!important;background:none!important;border:0!important;box-shadow:none!important;
   }
 }
+
+
+/* v184 — enforce the same background-free mobile plus in Normal and Paper. */
+@media screen and (max-width:820px){
+  html body nav.mobile-nav>button#mobileAdd,
+  html body nav.mobile-nav>button#mobileAdd:hover,
+  html body nav.mobile-nav>button#mobileAdd:active,
+  html body nav.mobile-nav>button#mobileAdd:focus,
+  html body nav.mobile-nav>button#mobileAdd:focus-visible{
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    border:0!important;
+    border-color:transparent!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    outline:0!important;
+    filter:none!important;
+    color:#F28C28!important;
+  }
+  html body nav.mobile-nav>button#mobileAdd::before,
+  html body nav.mobile-nav>button#mobileAdd::after{
+    content:none!important;
+    display:none!important;
+    background:none!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+}
