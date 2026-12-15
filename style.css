@@ -9218,3 +9218,33 @@ dialog.reader .reader-content p{margin-bottom:var(--reader-type-paragraph,1em)!i
  .reader-type-panel-head{align-items:flex-start;flex-direction:column;gap:2px}
  dialog.reader .reader-type-toggle{min-width:38px!important;height:34px!important;min-height:34px!important}
 }
+
+
+/* v228 — Make the typography control visible in the icon-first reader toolbar. */
+dialog.reader .reader-tools button#readerTypographyToggle{
+ display:inline-grid!important;place-items:center!important;
+ width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+ padding:0!important;font-family:var(--f-b)!important;font-size:13px!important;
+ line-height:1!important;font-weight:800!important;letter-spacing:-.07em!important;
+ color:var(--ink)!important;
+}
+dialog.reader .reader-tools button#readerTypographyToggle::before{
+ content:none!important;display:none!important;
+}
+dialog.reader .reader-tools button#readerTypographyToggle.is-active{
+ border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-tools button#readerTypographyToggle[hidden]{
+ display:none!important;
+}
+dialog.reader .reader-type-panel{
+ position:relative;z-index:2;flex:0 0 auto;box-sizing:border-box;
+}
+dialog.reader .reader-type-controls select{
+ appearance:auto;-webkit-appearance:menulist;cursor:pointer;
+}
+@media(max-width:720px){
+ dialog.reader .reader-tools button#readerTypographyToggle{
+  width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+ }
+}
