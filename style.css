@@ -8180,7 +8180,11 @@ dialog.reader .reader-content h2{font-size:1.35em!important}
 dialog.reader .reader-content h3{font-size:1.18em!important}
 dialog.reader .reader-content a{color:var(--accent)!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
 dialog.reader .reader-content code{padding:.12em .38em;border-radius:5px;background:var(--surface-2);font-family:var(--f-m);font-size:.88em}
-dialog.reader .reader-rich-code{margin:1em 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);white-space:pre;overflow:auto;font-family:var(--f-m);font-size:.88em;line-height:1.6}
+dialog.reader .reader-content hr{border:0;border-top:1px solid var(--line-strong,var(--line));margin:1.35em 0}
+ dialog.reader .reader-content ul,dialog.reader .reader-content ol{padding-left:1.65em}
+ dialog.reader .reader-content li{margin:.35em 0}
+ dialog.reader .reader-content table{max-width:100%}
+ dialog.reader .reader-rich-code{margin:1em 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);white-space:pre;overflow:auto;font-family:var(--f-m);font-size:.88em;line-height:1.6}
 dialog.reader .reader-content blockquote{margin:1em 0;padding:.15em 0 .15em 1em;border-left:3px solid var(--accent);color:var(--muted)}
 dialog.reader .reader-content blockquote p{margin:.45em 0!important}
 dialog.reader .reader-content ul,dialog.reader .reader-content ol{margin:.65em 0 1em;padding-left:1.6em}
