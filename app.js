@@ -198,7 +198,7 @@ function startReaderEdit(){
  formatBar.addEventListener("click",e=>{const button=e.target.closest("[data-format]");if(button)applyReaderFormat(button.dataset.format)});
  setReaderToolbarIcon("readerEdit","check","Save changes");$("readerCancelEdit").hidden=false;setReaderSaveStatus("Editing","clean");
  $("readerCopy").hidden=true;$("readerSmaller").hidden=true;$("readerLarger").hidden=true;$("readerFocus").hidden=true;$("readerPin").hidden=true;$("readerDelete").hidden=true;$("readerClose").hidden=true;
- ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);$("reader").classList.add("reader-keyboard-open");
+ ta.setSelectionRange(ta.value.length,ta.value.length);body.scrollTop=0;ta.focus({preventScroll:true});$("reader").classList.add("reader-keyboard-open");requestAnimationFrame(()=>{body.scrollTop=0;formatBar.scrollIntoView({block:"start",behavior:"instant"})});
 }
 function cancelReaderEdit(){const c=find(readerNoteId);if(!c)return;readerEditMode=false;readerFocusMode=false;openReader(c)}
 function setReaderSize(delta){readerFontSize=Math.max(14,Math.min(26,readerFontSize+delta));$("readerBody").style.setProperty("--reader-size",readerFontSize+"px");requestAnimationFrame(updateReaderProgress)}
