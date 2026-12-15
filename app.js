@@ -337,6 +337,10 @@ function richHtmlToText(source){
   if(tag==="BR")return "\n";
   if(tag==="HR")return "\n---\n";
   let value=[...node.childNodes].map(walk).join("");
+  if(tag==="A"){
+   const href=safeHref(node.getAttribute("href")||"");
+   return href&&href!==value?value+" ("+href+")":value;
+  }
   if(tag==="LI"){
    const list=node.parentElement,index=[...list.children].filter(item=>item.tagName==="LI").indexOf(node);
    value=(list?.tagName==="OL"?String(Number(node.getAttribute("value")||Number(list.getAttribute("start")||1)+index)+". "):"• ")+value;
@@ -441,6 +445,7 @@ async function commitEdit(c){
  const inReader=readerEditMode,scope=inReader?$("noteEditor"):document;
  const ta=inReader?$("noteEditorContent"):scope.querySelector("[data-edit]"),richContent=inReader?serializeReaderHtml(ta):null,text=(inReader?richHtmlToText(richContent):ta?.value||"").trim(),tags=normalizeTags((inReader?$("noteEditorTags"):scope.querySelector("[data-edit-tags]"))?.value||"");
  if(!text){toast("A note can’t be empty.");ta?.focus();return}
+ if(text.length>20000||(richContent&&richContent.length>50000)){toast("This note is too large to save. Please shorten it.");ta?.focus();return}
  if(inReader){$("editorSave").disabled=true;$("editorCancel").disabled=true;setReaderSaveStatus("Saving…","saving")}
  try{
   await updateDoc(doc(db,"clips",c.id),{text,richContent:inReader?richContent:null,contentVersion:1,tags,visibility:c.visibility||"private",updatedAt:serverTimestamp()});
