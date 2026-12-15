@@ -8009,3 +8009,19 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="paper"] .theme-toggle{background:var(--surface-2)!important;color:var(--accent)!important;border:1px solid var(--line-strong)!important;box-shadow:none!important}
 :root[data-theme="paper"] .theme-toggle:hover{background:var(--surface-raised)!important;color:#8F4D16!important}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
+
+
+/* v188 — subtle mobile reading guide, floating over the note text. */
+.reader-reading-guide{display:none}
+@media(max-width:720px){
+ dialog.reader .reader-reading-guide{
+  display:block!important;position:absolute!important;
+  top:113px!important;left:0!important;right:0!important;
+  z-index:15!important;height:1px!important;min-height:1px!important;
+  pointer-events:none!important;
+  background:color-mix(in srgb,var(--accent) 30%,transparent)!important;
+  box-shadow:0 1px 4px color-mix(in srgb,var(--accent) 20%,transparent),0 0 1px color-mix(in srgb,var(--accent) 16%,transparent)!important;
+  opacity:.82!important;
+ }
+ dialog.reader.reader-keyboard-open .reader-reading-guide{display:none!important}
+}
