@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="./style.css?v=225">
+<link rel="stylesheet" href="./style.css?v=226">
 <title>tcopy — Quick notes</title>
 
 <style id="visibility-switch-critical">
@@ -85,7 +85,27 @@
    <div class="note-editor-head-actions"><span id="editorSaveStatus" class="note-editor-status" aria-live="polite"></span><button type="button" id="editorUndo" class="note-editor-history" aria-label="Undo" title="Undo">↶</button><button type="button" id="editorRedo" class="note-editor-history" aria-label="Redo" title="Redo">↷</button><button type="button" id="editorCancel" class="note-editor-cancel">Cancel</button><button type="button" id="editorSave" class="note-editor-save">Save</button></div>
   </header>
   <div class="note-editor-formatbar" id="editorFormatBar" role="toolbar" aria-label="Text formatting">
-   <button type="button" data-format="bold" title="Bold" aria-label="Bold"><b>B</b></button><button type="button" data-format="italic" title="Italic" aria-label="Italic"><i>I</i></button><button type="button" data-format="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button><span class="note-editor-separator"></span><button type="button" data-format="h1" title="Heading 1">H1</button><button type="button" data-format="h2" title="Heading 2">H2</button><button type="button" data-format="bullet" title="Bulleted list">• List</button><button type="button" data-format="number" title="Numbered list">1. List</button><button type="button" data-format="quote" title="Quote">❝</button><span class="note-editor-separator"></span><button type="button" data-format="inline-code" title="Inline code">&lt;/&gt;</button><button type="button" data-format="code" title="Code block">{ }</button><button type="button" data-format="divider" title="Divider">—</button>
+   <div class="note-editor-toolgroup" role="group" aria-label="Inline formatting">
+    <button type="button" data-format="bold" title="Bold · Ctrl+B" aria-label="Bold"><b>B</b></button>
+    <button type="button" data-format="italic" title="Italic · Ctrl+I" aria-label="Italic"><i>I</i></button>
+    <button type="button" data-format="strike" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+    <button type="button" data-format="link" title="Insert link · Ctrl+K" aria-label="Insert link">↗</button>
+   </div>
+   <span class="note-editor-separator"></span>
+   <div class="note-editor-toolgroup" role="group" aria-label="Blocks and lists">
+    <button type="button" data-format="h1" title="Large heading">H1</button>
+    <button type="button" data-format="h2" title="Small heading">H2</button>
+    <button type="button" data-format="bullet" title="Bulleted list" aria-label="Bulleted list">☷</button>
+    <button type="button" data-format="number" title="Numbered list" aria-label="Numbered list">1.</button>
+    <button type="button" data-format="quote" title="Quote" aria-label="Quote">❝</button>
+   </div>
+   <span class="note-editor-separator"></span>
+   <div class="note-editor-toolgroup" role="group" aria-label="Code and cleanup">
+    <button type="button" data-format="inline-code" title="Inline code" aria-label="Inline code">&lt;/&gt;</button>
+    <button type="button" data-format="code" title="Code block" aria-label="Code block">{ }</button>
+    <button type="button" data-format="divider" title="Insert divider" aria-label="Insert divider">―</button>
+    <button type="button" data-format="clear" title="Clear formatting" aria-label="Clear formatting">Tx</button>
+   </div>
   </div>
   <section class="note-editor-workspace">
    <label class="note-editor-label" for="noteEditorContent">NOTE CONTENT</label>
@@ -101,5 +121,5 @@
   <form id="authform"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><div class="authactions"><button type="button" id="authclose">Not now</button><button class="primary" type="submit" id="authsubmit"><span>Sign in</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></form><p class="authhint" id="authhint" aria-live="polite"></p><div class="auth-switch"><span id="authSwitchPrompt">New to tcopy?</span><button type="button" id="authModeToggle">Create an account</button></div>
  </div>
 </div>
-<script type="module" src="./app.js?v=126"></script>
+<script type="module" src="./app.js?v=127"></script>
 </body></html>
