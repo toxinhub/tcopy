@@ -27,13 +27,16 @@ function setReaderToolbarIcon(id,name,title){const el=$(id);if(!el)return;el.rep
 function setupReaderToolbarIcons(){const map={readerSmaller:'minus',readerLarger:'plus',readerPin:'pin',readerEdit:'edit',readerCancelEdit:'x',readerDelete:'trash',readerCopy:'copy',readerFocus:'focus',readerClose:'x'};for(const [id,name] of Object.entries(map)){const el=$(id);if(el)setReaderToolbarIcon(id,name,el.title||el.getAttribute("aria-label")||name);}}
 function uiIcon(name){const p={minus:'<path d="M5 12h14"/>',plus:'<path d="M12 5v14M5 12h14"/>',focus:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9 9h6v6H9z"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',trash:'<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>',pin:'<path d="m16 3 5 5-4 1-4 4-1 5-2-2-2-2-2-2 5-1 4-4Z"/><path d="m9 15-5 6"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"/><path d="M4 5.5V22m4-15h8"/>',check:'<path d="m5 12 4 4L19 6"/>',x:'<path d="m18 6-12 12M6 6l12 12"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'};return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(p[name]||p.copy)+'</svg>';}
 setupReaderToolbarIcons();if($("readerClose"))$("readerClose").onclick=closeReader;
-function safeHref(value){try{const url=new URL(value);return ["http:","https:","mailto:","tel:"].includes(url.protocol)?url.href:""}catch{return ""}}
+function normalizeWebUrl(value){let raw=String(value||"").trim();if(!raw)return "";if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw))raw="https://"+raw;return raw}
+function safeHref(value){try{const url=new URL(normalizeWebUrl(value));return ["http:","https:","mailto:","tel:"].includes(url.protocol)?url.href:""}catch{return ""}}
+function trimUrlPunctuation(raw){const match=raw.match(/[.,;:!?)\]}]+$/);return match?{url:raw.slice(0,-match[0].length),tail:match[0]}:{url:raw,tail:""}}
+const WEB_LINK_PATTERN=/(?<![\w@])(?:https?:\/\/)?(?:www\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s<>"']*)?/gi;
 function renderInline(source){
  const tokens=[];
  const hold=html=>{const key="@@TCOPYTOKEN"+tokens.length+"@@";tokens.push(html);return key};
  let text=String(source);
  text=text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(all,label,url)=>{const href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+renderInline(label)+'</a>'):all});
- text=text.replace(/https?:\/\/[^\s<>"']+/gi,raw=>{const match=raw.match(/[.,;:!?)\]]+$/),tail=match?match[0]:"",url=tail?raw.slice(0,-tail.length):raw,href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(url)+'</a>'+safe(tail)):raw});
+ text=text.replace(WEB_LINK_PATTERN,raw=>{const part=trimUrlPunctuation(raw),href=safeHref(part.url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail)):raw});
  text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
  text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
  text=safe(text);
@@ -67,13 +70,13 @@ function renderRichText(source){
   const bullet=trim.match(/^[-*+]\s+(.+)$/),ordered=trim.match(/^\d+[.)]\s+(.+)$/);
   if(checklist||bullet||ordered){flushParagraph();flushQuote();const nextType=ordered?"ol":"ul";if(listType&&listType!==nextType)flushList();listType=nextType;const item=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[1].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[2])+'</span></label>':renderInline((bullet||ordered)[1]);listItems.push(item);continue}
   flushList();
-  const standalone=trim.match(/^(https?:\/\/[^\s<>"']+)$/i);
-  if(standalone){flushParagraph();flushQuote();const raw=standalone[1],m=raw.match(/[.,;:!?)\]]+$/),url=m?raw.slice(0,-m[0].length):raw,href=safeHref(url);if(href){out.push(renderLinkCard(href)+(m?safe(m[0]):""));continue}}
+  const standalone=trim.match(/^(?:(?:https?:\/\/)?(?:www\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s<>"']*)?)$/i);
+  if(standalone){flushParagraph();flushQuote();const part=trimUrlPunctuation(standalone[0]),href=safeHref(part.url);if(href){out.push(renderLinkCard(href)+(part.tail?safe(part.tail):""));continue}}
   paragraph.push(line);
  }
  flushParagraph();flushList();flushQuote();return out.join("");
 }
-function escapeLinks(s){return String(s).split(/(https?:\/\/[^\s<>"']+)/g).map((part,i)=>{if(i%2===0)return safe(part);const m=part.match(/[.,;:!?)\]]+$/),tail=m?m[0]:"",url=tail?part.slice(0,-tail.length):part,href=safeHref(url);return href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(url)+'</a>'+safe(tail):safe(part)}).join("")}
+function escapeLinks(s){let last=0,out="",match;const source=String(s),pattern=new RegExp(WEB_LINK_PATTERN.source,WEB_LINK_PATTERN.flags);while((match=pattern.exec(source))!==null){out+=safe(source.slice(last,match.index));const part=trimUrlPunctuation(match[0]),href=safeHref(part.url);out+=href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail):safe(match[0]);last=match.index+match[0].length}return out+safe(source.slice(last))}
 function isCode(s){return /\n/.test(s)&&/^(git|npm|cd|sudo|pip|const|let|var|function|import)\b/m.test(s)}
 function isLong(s){return s.length>260||s.split("\n").length>6}
 function find(id){return clips.find(c=>c.id===id)}
