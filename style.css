@@ -8025,3 +8025,11 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
  }
  dialog.reader.reader-keyboard-open .reader-reading-guide{display:none!important}
 }
+
+
+/* v191 — slightly darker note text for clearer reading in Paper theme. */
+:root[data-theme="paper"] #list .clip>.txt,
+:root[data-theme="paper"] #list .txt,
+:root[data-theme="paper"] dialog.reader .reader-body{
+  color:#2D261F!important;
+}
