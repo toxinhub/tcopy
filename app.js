@@ -35,7 +35,7 @@ function renderInline(source){
  text=text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(all,label,url)=>{const href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+renderInline(label)+'</a>'):all});
  text=text.replace(/https?:\/\/[^\s<>"']+/gi,raw=>{const match=raw.match(/[.,;:!?)\]]+$/),tail=match?match[0]:"",url=tail?raw.slice(0,-tail.length):raw,href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(url)+'</a>'+safe(tail)):raw});
  text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
- text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=8&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
+ text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
  text=safe(text);
  text=text.replace(/\x60([^\x60\n]+)\x60/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/__([^_\n]+)__/g,"<strong>$1</strong>").replace(/~~([^~\n]+)~~/g,"<del>$1</del>").replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,"<em>$1</em>").replace(/(?<!_)_([^_\n]+)_(?!_)/g,"<em>$1</em>");
  return text.replace(/@@TCOPYTOKEN(\d+)@@/g,(_,index)=>tokens[Number(index)]||"");
@@ -55,7 +55,7 @@ function renderRichText(source){
  for(let i=0;i<lines.length;i++){
   const line=lines[i],trim=line.trim();
   if(!trim){flushParagraph();flushList();flushQuote();continue}
-  if(/^~~~/.test(trim)){flushParagraph();flushList();flushQuote();const code=[];i++;while(i<lines.length&&!/^~~~/.test(lines[i].trim()))code.push(lines[i++]);out.push('<pre class="reader-rich-code"><code>'+safe(code.join("\n"))+'</code></pre>');continue}
+  if(/^(?:~~~|\x60{3})/.test(trim)){flushParagraph();flushList();flushQuote();const code=[];i++;while(i<lines.length&&!/^(?:~~~|\x60{3})/.test(lines[i].trim()))code.push(lines[i++]);out.push('<pre class="reader-rich-code"><code>'+safe(code.join("\n"))+'</code></pre>');continue}
   if(/^\|.*\|$/.test(trim)&&i+1<lines.length&&/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(lines[i+1].trim())){
    flushParagraph();flushList();flushQuote();const cells=row=>row.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim());const headers=cells(trim);i+=2;const rows=[];while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim()))rows.push(cells(lines[i++]));i--;out.push('<div class="reader-table-wrap"><table class="reader-rich-table"><thead><tr>'+headers.map(x=>"<th>"+renderInline(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+headers.map((_,n)=>"<td>"+renderInline(row[n]||"")+"</td>").join("")+"</tr>").join("")+'</tbody></table></div>');continue;
   }
@@ -73,7 +73,7 @@ function renderRichText(source){
  }
  flushParagraph();flushList();flushQuote();return out.join("");
 }
-function escapeLinks(s){return renderRichText(s)}
+function escapeLinks(s){return String(s).split(/(https?:\/\/[^\s<>"']+)/g).map((part,i)=>{if(i%2===0)return safe(part);const m=part.match(/[.,;:!?)\]]+$/),tail=m?m[0]:"",url=tail?part.slice(0,-tail.length):part,href=safeHref(url);return href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(url)+'</a>'+safe(tail):safe(part)}).join("")}
 function isCode(s){return /\n/.test(s)&&/^(git|npm|cd|sudo|pip|const|let|var|function|import)\b/m.test(s)}
 function isLong(s){return s.length>260||s.split("\n").length>6}
 function find(id){return clips.find(c=>c.id===id)}
