@@ -178,8 +178,8 @@ function applyReaderFormat(action){
  const insert=(text,selectStart,selectEnd)=>{ta.value=value.slice(0,start)+text+value.slice(end);ta.focus();ta.setSelectionRange(start+selectStart,start+selectEnd)};
  if(action==="bold")wrap("**");else if(action==="italic")wrap("*");else if(action==="strike")wrap("~~");else if(action==="inline-code")wrap("`");
  else if(action==="h1")line("# ");else if(action==="h2")line("## ");else if(action==="bullet")line("- ");else if(action==="number")line("1. ");else if(action==="quote")line("> ");
- else if(action==="divider")insert("\n\n---\n\n",4,4);
- else if(action==="code"){const code=selected||"code";insert("\n```\n"+code+"\n```\n",4,4+code.length)}
+ else if(action==="divider")insert("\n\n---\n\n",7,7);
+ else if(action==="code"){const code=selected||"code";insert("\n```\n"+code+"\n```\n",5,5+code.length)}
  updateReaderEditMeta(ta);setReaderSaveStatus("Unsaved changes","dirty");
 }
 function startReaderEdit(){
