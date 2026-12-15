@@ -8760,3 +8760,20 @@ header.top.hd>.actions>#admin,
     max-height:38px!important;
   }
 }
+
+
+/* v212 — identical 60 × 61 px mobile header controls. */
+@media(max-width:820px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    box-sizing:border-box!important;
+    flex:0 0 60px!important;
+    width:60px!important;min-width:60px!important;max-width:60px!important;
+    height:61px!important;min-height:61px!important;max-height:61px!important;
+    padding:0!important;
+  }
+}
