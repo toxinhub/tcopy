@@ -8016,7 +8016,7 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 @media(max-width:720px){
  dialog.reader .reader-reading-guide{
   display:block!important;position:absolute!important;
-  top:130px!important;left:18px!important;right:18px!important;
+  top:130px!important;left:30px!important;right:30px!important;
   z-index:15!important;height:1px!important;min-height:1px!important;
   pointer-events:none!important;
   background:color-mix(in srgb,var(--accent) 30%,transparent)!important;
