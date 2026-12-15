@@ -8797,3 +8797,35 @@ header.top.hd>.actions #admin[hidden],.hd>.actions #admin[hidden]{display:none!i
     max-height: 32px !important;
   }
 }
+
+
+/* v217 — directional auto-hide for long Reader notes and a quieter locked Focus Mode. */
+dialog.reader .reader-toolbar-row{
+ transition:opacity .28s ease,transform .28s ease,visibility .28s ease!important;
+ opacity:1!important;visibility:visible!important;transform:translateY(0)!important;
+}
+dialog.reader.reader-toolbar-hidden .reader-toolbar-row{
+ opacity:0!important;visibility:hidden!important;transform:translateY(-9px)!important;
+ pointer-events:none!important;
+}
+dialog.reader.reader-toolbar-hidden .reader-toolbar-wrap,
+dialog.reader.reader-toolbar-hidden .reader-toolbar-row .reader-tools,
+dialog.reader.reader-toolbar-hidden .reader-toolbar-row .reader-tools button{
+ pointer-events:none!important;
+}
+dialog.reader.reader-focus .reader-toolbar-row #readerFocus,
+dialog.reader.reader-focus .reader-toolbar-row #readerFocus:hover,
+dialog.reader.reader-focus .reader-toolbar-row #readerFocus:active,
+dialog.reader.reader-focus .reader-toolbar-row #readerFocus:focus,
+dialog.reader.reader-focus .reader-toolbar-row #readerFocus:focus-visible{
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;border-color:transparent!important;
+ box-shadow:none!important;outline-offset:3px!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+dialog.reader.reader-focus>.reader-close-float#readerClose{
+ display:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ dialog.reader .reader-toolbar-row{transition:none!important}
+}
