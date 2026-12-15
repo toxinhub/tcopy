@@ -199,7 +199,7 @@ function renderClip(c){
 /* Inline long-note expansion; keep the feed compact without hiding note content. */
 let readerNoteId=null,pendingDeleteId=null,readerEditMode=false,readerFocusMode=false,readerSaveTimer=0,editorSelectionRange=null;
 const readerSizesByNote=new Map();
-function openReader(c){if(!c||editing)return;clearTimeout(readerSaveTimer);readerEditMode=false;readerFocusMode=false;lastReaderScrollTop=0;const reader=$("reader");reader.classList.remove("reader-focus","reader-keyboard-open","reader-toolbar-hidden","reader-editing");setReaderToolbarIcon("readerFocus","focus","Focus mode");$("readerFocus").hidden=false;$("readerFocus").setAttribute("aria-pressed","false");$("readerEdit").disabled=false;$("readerCancelEdit").disabled=false;setReaderToolbarIcon("readerEdit","edit","Edit note");$("readerEdit").classList.remove("reader-save-action");$("readerCancelEdit").textContent="Cancel";$("readerCancelEdit").hidden=true;$("readerCopy").hidden=false;$("readerSaveStatus").hidden=true;readerNoteId=c.id;const firstLine=c.text.split("\n").find(line=>line.trim())||"Full note";$("readerTitle").innerHTML=renderInline(firstLine.length>64?firstLine.slice(0,61)+"…":firstLine);const body=$("readerBody");const codeNote=isCode(c.text);const content=document.createElement("div");content.className="reader-content";content.innerHTML=codeNote?renderCodeText(c.text):renderRichText(c.text);body.replaceChildren(content);body.scrollTop=0;body.classList.toggle("code",codeNote);const noteLength=c.text.length;const noteLines=c.text.split("\n").length;const longestLine=Math.max(...c.text.split("\n").map(line=>line.length));reader.classList.remove("reader-xs","reader-compact","reader-medium","reader-large","reader-full");const readerSizeClass=noteLength<90&&noteLines<3&&longestLine<75?"reader-xs":noteLength<260&&noteLines<6&&longestLine<100?"reader-compact":noteLength<1100&&noteLines<22?"reader-medium":noteLength<3200&&noteLines<55?"reader-large":"reader-full";reader.classList.add(readerSizeClass);const savedReaderSize=readerSizesByNote.get(c.id);if(savedReaderSize){reader.style.setProperty("--reader-user-width",savedReaderSize.width+"px");reader.style.setProperty("--reader-user-height",savedReaderSize.height+"px")}else{reader.style.removeProperty("--reader-user-width");reader.style.removeProperty("--reader-user-height")}body.style.setProperty("--reader-size",window.matchMedia("(max-width:720px)").matches?"16px":"18px");const canManage=canManageNote(c),canEditAll=canManage;const pin=$("readerPin"),edit=$("readerEdit"),del=$("readerDelete");pin.hidden=!canManage;setReaderToolbarIcon("readerPin","pin",c.pinned?"Unpin note":"Pin note");pin.setAttribute("aria-pressed",String(!!c.pinned));edit.hidden=!canEditAll;if(del)del.hidden=!canManage;if(!reader.open)reader.showModal();const readerCloseButton=$("readerClose");if(readerCloseButton){readerCloseButton.hidden=false;requestAnimationFrame(positionReaderClose)}if(window.visualViewport)document.documentElement.style.setProperty("--tcopy-visual-height",window.visualViewport.height+"px");requestAnimationFrame(updateReaderProgress);$("readerClose").focus({preventScroll:true})}
+function openReader(c){if(!c||editing)return;clearTimeout(readerSaveTimer);readerEditMode=false;readerFocusMode=false;lastReaderScrollTop=0;const reader=$("reader");reader.classList.remove("reader-focus","reader-keyboard-open","reader-toolbar-hidden","reader-editing");setReaderToolbarIcon("readerFocus","focus","Focus mode");$("readerFocus").hidden=false;$("readerFocus").setAttribute("aria-pressed","false");$("readerEdit").disabled=false;$("readerCancelEdit").disabled=false;setReaderToolbarIcon("readerEdit","edit","Edit note");$("readerEdit").classList.remove("reader-save-action");$("readerCancelEdit").textContent="Cancel";$("readerCancelEdit").hidden=true;$("readerCopy").hidden=false;$("readerSaveStatus").hidden=true;readerNoteId=c.id;const firstLine=c.text.split("\n").find(line=>line.trim())||"Full note";$("readerTitle").innerHTML=renderInline(firstLine.length>64?firstLine.slice(0,61)+"…":firstLine);const body=$("readerBody");const codeNote=isCode(c.text)||/<pre\\b/i.test(c.richContent||"");const content=document.createElement("div");content.className="reader-content";content.innerHTML=c.richContent?sanitizeRichHtml(c.richContent):(codeNote?renderCodeText(c.text):renderRichText(c.text));body.replaceChildren(content);body.scrollTop=0;body.classList.toggle("code",codeNote);const noteLength=c.text.length;const noteLines=c.text.split("\n").length;const longestLine=Math.max(...c.text.split("\n").map(line=>line.length));reader.classList.remove("reader-xs","reader-compact","reader-medium","reader-large","reader-full");const readerSizeClass=noteLength<90&&noteLines<3&&longestLine<75?"reader-xs":noteLength<260&&noteLines<6&&longestLine<100?"reader-compact":noteLength<1100&&noteLines<22?"reader-medium":noteLength<3200&&noteLines<55?"reader-large":"reader-full";reader.classList.add(readerSizeClass);const savedReaderSize=readerSizesByNote.get(c.id);if(savedReaderSize){reader.style.setProperty("--reader-user-width",savedReaderSize.width+"px");reader.style.setProperty("--reader-user-height",savedReaderSize.height+"px")}else{reader.style.removeProperty("--reader-user-width");reader.style.removeProperty("--reader-user-height")}body.style.setProperty("--reader-size",window.matchMedia("(max-width:720px)").matches?"16px":"18px");const canManage=canManageNote(c),canEditAll=canManage;const pin=$("readerPin"),edit=$("readerEdit"),del=$("readerDelete");pin.hidden=!canManage;setReaderToolbarIcon("readerPin","pin",c.pinned?"Unpin note":"Pin note");pin.setAttribute("aria-pressed",String(!!c.pinned));edit.hidden=!canEditAll;if(del)del.hidden=!canManage;if(!reader.open)reader.showModal();const readerCloseButton=$("readerClose");if(readerCloseButton){readerCloseButton.hidden=false;requestAnimationFrame(positionReaderClose)}if(window.visualViewport)document.documentElement.style.setProperty("--tcopy-visual-height",window.visualViewport.height+"px");requestAnimationFrame(updateReaderProgress);$("readerClose").focus({preventScroll:true})}
 function positionReaderClose(){/* Close glyph is positioned relative to the dialog by CSS. */}
 window.addEventListener("resize",()=>{if($("reader")?.open)requestAnimationFrame(positionReaderClose)},{passive:true});if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>{if($("reader")?.open)requestAnimationFrame(positionReaderClose)},{passive:true});
 function closeReader(){if(readerFocusMode)return;if($("reader").open)$("reader").close();const readerCloseButton=$("readerClose");if(readerCloseButton)readerCloseButton.hidden=true;readerNoteId=null;readerEditMode=false;readerFocusMode=false;$("reader").classList.remove("reader-focus","reader-keyboard-open")}
@@ -287,7 +287,62 @@ function serializeEditorList(list,depth=0){
   return [line,...nested.map(child=>serializeEditorList(child,depth+1))].join("\n");
  }).join("\n");
 }
-function serializeReaderContent(editor){return [...editor.childNodes].map(readerNodeToMarkdown).join("").replace(/\n{3,}/g,"\n\n").trim()}
+function wrapRichHtml(value,tag){
+ const open="<"+tag+">",close="</"+tag+">",text=String(value).trim();
+ return text.startsWith(open)&&text.endsWith(close)?value:open+value+close;
+}
+function serializeRichNode(node){
+ if(node.nodeType===Node.TEXT_NODE)return safe(node.nodeValue||"");
+ if(node.nodeType!==Node.ELEMENT_NODE)return "";
+ let tag=node.tagName.toLowerCase(),value=[...node.childNodes].map(serializeRichNode).join("");
+ if(tag==="span"){
+  const style=(node.getAttribute("style")||"").toLowerCase();
+  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value=wrapRichHtml(value,"u");
+  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value=wrapRichHtml(value,"s");
+  if(/font-style\s*:\s*italic/i.test(style))value=wrapRichHtml(value,"em");
+  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value=wrapRichHtml(value,"strong");
+  return value;
+ }
+ const aliases={b:"strong",i:"em",ins:"u",del:"s",strike:"s"};
+ tag=aliases[tag]||tag;
+ if(tag==="br"||tag==="hr")return "<"+tag+">";
+ if(tag==="a"){
+  const href=safeHref(node.getAttribute("href")||"");
+  return href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+value+"</a>":value;
+ }
+ if(!/^(p|strong|em|u|s|h1|h2|ul|ol|li|blockquote|code|pre|hr|br|table|thead|tbody|tr|th|td)$/.test(tag)){
+  if(tag==="div")return value?"<p>"+value+"</p>":"";
+  return value;
+ }
+ let attrs="";
+ if(tag==="ol"&&node.hasAttribute("start")){const n=Number(node.getAttribute("start"));if(Number.isInteger(n)&&n>1)attrs=' start="'+n+'"'}
+ if(tag==="li"&&node.hasAttribute("value")){const n=Number(node.getAttribute("value"));if(Number.isInteger(n))attrs=' value="'+n+'"'}
+ return "<"+tag+attrs+">"+value+"</"+tag+">";
+}
+function serializeReaderHtml(editor){
+ if(!editor)return "";
+ return [...editor.childNodes].map(serializeRichNode).join("").replace(/(?:<p><br><\/p>){2,}/g,"<p><br></p>").trim();
+}
+function sanitizeRichHtml(source){
+ const parsed=new DOMParser().parseFromString("<!doctype html><body>"+String(source||""),"text/html");
+ return [...parsed.body.childNodes].map(serializeRichNode).join("").trim();
+}
+function richHtmlToText(source){
+ const parsed=new DOMParser().parseFromString("<!doctype html><body>"+String(source||""),"text/html");
+ const block=new Set(["P","DIV","H1","H2","LI","BLOCKQUOTE","PRE","TR"]);
+ const walk=node=>{
+  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||"";
+  if(node.nodeType!==Node.ELEMENT_NODE)return "";
+  const tag=node.tagName;
+  if(tag==="BR")return "\n";
+  if(tag==="HR")return "\n---\n";
+  let value=[...node.childNodes].map(walk).join("");
+  if(tag==="LI")value=(node.parentElement?.tagName==="OL"?(node.getAttribute("value")||"")+" . ":"• ")+value;
+  return block.has(tag)?"\n"+value+"\n":value;
+ };
+ return [...parsed.body.childNodes].map(walk).join("").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function serializeReaderContent(editor){return richHtmlToText(serializeReaderHtml(editor))}return [...editor.childNodes].map(readerNodeToMarkdown).join("").replace(/\n{3,}/g,"\n\n").trim()}
 function updateReaderHistoryButtons(){const undo=$("editorUndo"),redo=$("editorRedo");if(undo)undo.disabled=!document.queryCommandEnabled("undo");if(redo)redo.disabled=!document.queryCommandEnabled("redo")}
 function rememberEditorSelection(){const editor=$("noteEditorContent"),selection=window.getSelection();if(!editor||!selection||!selection.rangeCount||!(document.activeElement===editor||editor.contains(document.activeElement)))return;const range=selection.getRangeAt(0);if(editor.contains(range.commonAncestorContainer))editorSelectionRange=range.cloneRange()}
 function restoreEditorSelection(editor){if(!editor)return;editor.focus();const selection=window.getSelection();if(!selection||!editorSelectionRange||!editor.contains(editorSelectionRange.commonAncestorContainer))return;selection.removeAllRanges();selection.addRange(editorSelectionRange)}
@@ -317,7 +372,7 @@ function startReaderEdit(){
  if(!canManageNote(c)){toast("Editing is not available in the current mode.");return}
  readerEditMode=true;
  const editor=$("noteEditor"),content=$("noteEditorContent"),tags=$("noteEditorTags");
- content.innerHTML=renderRichText(c.text);editorSelectionRange=null;tags.value=normalizeTags(c.tags).join(", ");
+ content.innerHTML=c.richContent?sanitizeRichHtml(c.richContent):renderRichText(c.text);editorSelectionRange=null;tags.value=normalizeTags(c.tags).join(", ");
  $("noteEditorTitle").innerHTML=renderInline((c.text.split("\n").find(line=>line.trim())||"Edit note").slice(0,72));
  setReaderSaveStatus("Editing","clean");updateReaderEditMeta(content);
  editor.showModal();requestAnimationFrame(()=>content.focus({preventScroll:true}));updateReaderHistoryButtons();
@@ -381,12 +436,12 @@ async function addNote(text){text=text.trim();const visibility=$("visibility")?.
 async function commitEdit(c){
  const canEdit=canManageNote(c);if(!canEdit){toast("Editing is not available in the current mode.");if(readerEditMode)cancelReaderEdit();return;}
  const inReader=readerEditMode,scope=inReader?$("noteEditor"):document;
- const ta=inReader?$("noteEditorContent"):scope.querySelector("[data-edit]"),text=(inReader?serializeReaderContent(ta):ta?.value||"").trim(),tags=normalizeTags((inReader?$("noteEditorTags"):scope.querySelector("[data-edit-tags]"))?.value||"");
+ const ta=inReader?$("noteEditorContent"):scope.querySelector("[data-edit]"),richContent=inReader?serializeReaderHtml(ta):null,text=(inReader?richHtmlToText(richContent):ta?.value||"").trim(),tags=normalizeTags((inReader?$("noteEditorTags"):scope.querySelector("[data-edit-tags]"))?.value||"");
  if(!text){toast("A note can’t be empty.");ta?.focus();return}
  if(inReader){$("editorSave").disabled=true;$("editorCancel").disabled=true;setReaderSaveStatus("Saving…","saving")}
  try{
-  await updateDoc(doc(db,"clips",c.id),{text,tags,visibility:c.visibility||"private",updatedAt:serverTimestamp()});
-  if(inReader){const scrollTop=$("readerBody").scrollTop;c.text=text;c.tags=tags;c.updatedAt=true;readerEditMode=false;$("noteEditor").close();$("editorSave").disabled=false;$("editorCancel").disabled=false;editing=null;render();openReader(c);$("readerBody").scrollTop=scrollTop;setReaderSaveStatus("Saved","saved");clearTimeout(readerSaveTimer);readerSaveTimer=setTimeout(()=>setReaderSaveStatus(""),2200)}else{editing=null;render()}
+  await updateDoc(doc(db,"clips",c.id),{text,richContent:inReader?richContent:null,contentVersion:1,tags,visibility:c.visibility||"private",updatedAt:serverTimestamp()});
+  if(inReader){const scrollTop=$("readerBody").scrollTop;c.text=text;c.richContent=inReader?richContent:null;c.contentVersion=1;c.tags=tags;c.updatedAt=true;readerEditMode=false;$("noteEditor").close();$("editorSave").disabled=false;$("editorCancel").disabled=false;editing=null;render();openReader(c);$("readerBody").scrollTop=scrollTop;setReaderSaveStatus("Saved","saved");clearTimeout(readerSaveTimer);readerSaveTimer=setTimeout(()=>setReaderSaveStatus(""),2200)}else{editing=null;render()}
   toast("Your changes are saved");
  }catch(e){if(inReader){$("editorSave").disabled=false;$("editorCancel").disabled=false;setReaderSaveStatus("Couldn’t save · try again","error")}toast(errorMessage(e))}
 }
