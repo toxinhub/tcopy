@@ -79,7 +79,7 @@ function renderInline(source){
  text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
  text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
  // Markdown emphasis is parsed recursively so mixed/nested styles remain intact.
- text=text.replace(/\*\*([^\n]+?)\*\*/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
+ text=text.replace(/(?<!\*)\*\*([^\n]+?)\*\*(?!\*)/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
  text=text.replace(/__([^\n]+?)__/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
  text=text.replace(/~~([^\n]+?)~~/g,(_,value)=>hold("<del>"+renderInline(value)+"</del>"));
  text=text.replace(/\+\+([^+\n]+?)\+\+/g,(_,value)=>hold("<u>"+renderInline(value)+"</u>"));
