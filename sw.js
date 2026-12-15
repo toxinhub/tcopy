@@ -55,7 +55,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE_PATH)) return;
 
   const isDocument = request.mode === "navigate" || url.pathname.endsWith("/tcopy/") || url.pathname.endsWith("/tcopy/index.html");
-  const isShellAsset = /\\.(css|js|webmanifest|svg)$/.test(url.pathname);
+  const isShellAsset = /\.(css|js|webmanifest|svg)$/.test(url.pathname);
   if (!isDocument && !isShellAsset) return;
 
   // Network-first: always prefer the current deployment. Offline fallback is
