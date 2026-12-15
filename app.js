@@ -167,7 +167,7 @@ function setReaderFocus(){readerFocusMode=!readerFocusMode;const reader=$("reade
 function setReaderSaveStatus(message,kind=""){const status=$("readerSaveStatus");status.textContent=message;status.hidden=!message;status.dataset.state=kind}
 function updateReaderEditMeta(ta){
  const count=$("readerEditCount");if(!count||!ta)return;
- const value=ta.value,words=value.trim()?value.trim().split(/\\s+/).length:0;
+ const value=ta.value,words=value.trim()?value.trim().split(/\s+/).length:0;
  count.textContent=words.toLocaleString()+" words · "+value.length.toLocaleString()+" characters";
 }
 function startReaderEdit(){
