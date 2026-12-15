@@ -8136,3 +8136,16 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="paper"] #list .clip-meta-line .visibility-tag.is-private{
   color:#80602D!important;
 }
+
+
+/* v196 — explicitly tint the private lock SVG with the private-note palette. */
+#list .clip-meta-line .visibility-tag.is-private,
+#list .clip-meta-line .visibility-tag.is-private .ui-icon{
+  color:var(--private-ink,#236c49)!important;
+  stroke:currentColor!important;
+}
+:root[data-theme="paper"] #list .clip-meta-line .visibility-tag.is-private,
+:root[data-theme="paper"] #list .clip-meta-line .visibility-tag.is-private .ui-icon{
+  color:#80602D!important;
+  stroke:currentColor!important;
+}
