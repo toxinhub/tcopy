@@ -8710,3 +8710,53 @@ header.top.hd>.actions>#admin,
     height:38px!important;min-height:38px!important;max-height:38px!important;
   }
 }
+
+
+/* v211 — lock all header controls to the Admin button's actual flex footprint. */
+header.top.hd>.actions>#themeToggle,
+header.top.hd>.actions>#account,
+header.top.hd>.actions>#admin,
+.hd>.actions>#themeToggle,
+.hd>.actions>#account,
+.hd>.actions>#admin{
+  box-sizing:border-box!important;
+  flex:0 0 100px!important;
+  width:100px!important;
+  min-width:100px!important;
+  max-width:100px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+}
+@media(max-width:820px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    flex:0 0 40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+  }
+}
+@media(max-width:380px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    flex:0 0 38px!important;
+    width:38px!important;
+    min-width:38px!important;
+    max-width:38px!important;
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+  }
+}
