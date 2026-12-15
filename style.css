@@ -9173,3 +9173,48 @@ dialog.note-editor-dialog[open]{display:grid;}dialog.note-editor-dialog::backdro
  .note-editor-head-actions .note-editor-history{width:30px;min-width:30px}
  .note-editor-toolgroup button{min-width:33px;height:33px;padding-inline:6px}
 }
+
+
+/* v227 — restore Smart Typography controls to the Reading Modal. */
+dialog.reader .reader-type-toggle{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:40px!important;height:36px!important;min-height:36px!important;
+ padding:0 9px!important;border:1px solid var(--line-strong)!important;
+ border-radius:10px!important;background:var(--surface-2)!important;
+ color:var(--ink)!important;font:750 13px/1 var(--f-b)!important;
+ letter-spacing:-.06em!important;
+}
+dialog.reader .reader-type-toggle[aria-expanded="true"]{
+ border-color:var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent)!important;
+}
+dialog.reader .reader-type-panel{
+ flex:0 0 auto;width:min(680px,calc(100% - 28px));margin:0 auto 10px;padding:13px 15px;
+ border:1px solid var(--line-strong);border-radius:15px;background:var(--surface);
+ box-shadow:0 10px 28px rgba(0,0,0,.08);
+}
+dialog.reader .reader-type-panel[hidden]{display:none!important}
+.reader-type-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.reader-type-panel-head strong{font-size:12px;font-weight:800;color:var(--ink)}
+.reader-type-panel-head span{font-size:10px;color:var(--muted)}
+.reader-type-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.reader-type-controls label{display:grid;gap:5px;min-width:0;color:var(--muted);font-size:10px;font-weight:700}
+.reader-type-controls select{width:100%;min-width:0;height:35px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:600 11px var(--f-b)}
+.reader-type-controls select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reader-type-reset{display:block;margin:10px 0 0 auto;padding:5px 8px;border-radius:7px;color:var(--accent);font-size:10px;font-weight:750}
+.reader-type-reset:hover{background:var(--accent-soft)}
+dialog.reader .reader-viewport>.reader-body{
+ font-family:var(--reader-type-font,var(--f-b))!important;
+ line-height:var(--reader-type-line,1.75)!important;
+}
+dialog.reader .reader-viewport>.reader-body>.reader-content{
+ width:min(100%,var(--reader-type-width,84ch))!important;
+ max-width:var(--reader-type-width,84ch)!important;
+ font-family:inherit!important;line-height:inherit!important;
+}
+dialog.reader .reader-content p{margin-bottom:var(--reader-type-paragraph,1em)!important}
+@media(max-width:720px){
+ dialog.reader .reader-type-panel{width:calc(100% - 20px);padding:11px;border-radius:13px}
+ .reader-type-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .reader-type-panel-head{align-items:flex-start;flex-direction:column;gap:2px}
+ dialog.reader .reader-type-toggle{min-width:38px!important;height:34px!important;min-height:34px!important}
+}
