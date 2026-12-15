@@ -8263,3 +8263,70 @@ header.top.hd>.actions>#admin:focus-visible,
   header.top.hd>.actions>#admin:not([hidden]),
   .hd>.actions>#admin:not([hidden]){width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
 }
+
+
+/* v203 — balanced, matching header action controls. */
+header.top.hd>.actions,
+.hd>.actions{align-items:center!important}
+header.top.hd>.actions>#themeToggle,
+header.top.hd>.actions>#account,
+header.top.hd>.actions>#admin,
+.hd>.actions>#themeToggle,
+.hd>.actions>#account,
+.hd>.actions>#admin{
+  box-sizing:border-box!important;align-self:center!important;flex:0 0 auto!important;
+  height:42px!important;min-height:42px!important;margin:0!important;
+  border-radius:11px!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;vertical-align:middle!important;
+}
+header.top.hd>.actions>#themeToggle,
+.hd>.actions>#themeToggle{
+  width:42px!important;min-width:42px!important;padding:0!important;
+}
+header.top.hd>.actions>#account,
+header.top.hd>.actions>#admin,
+.hd>.actions>#account,
+.hd>.actions>#admin{
+  min-width:100px!important;width:100px!important;padding:0 12px!important;
+  gap:8px!important;font:650 12px/1 var(--f-b)!important;white-space:nowrap!important;
+}
+header.top.hd>.actions>#account .avatar,
+.hd>.actions>#account .avatar{
+  display:grid!important;place-items:center!important;width:18px!important;height:18px!important;
+  min-width:18px!important;flex:0 0 18px!important;margin:0!important;
+}
+header.top.hd>.actions>#account .ui-icon,
+.hd>.actions>#account .ui-icon{width:18px!important;height:18px!important}
+header.top.hd>.actions>#admin .ui-icon,
+.hd>.actions>#admin .ui-icon{width:18px!important;height:18px!important;min-width:18px!important;flex:0 0 18px!important}
+@media(max-width:820px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+    padding:0!important;border-radius:10px!important;gap:0!important;
+  }
+  header.top.hd>.actions>#account #accountLabel,
+  .hd>.actions>#account #accountLabel,
+  header.top.hd>.actions>#admin span,
+  .hd>.actions>#admin span{display:none!important}
+  header.top.hd>.actions>#themeToggle .ui-icon,
+  header.top.hd>.actions>#account .ui-icon,
+  header.top.hd>.actions>#admin .ui-icon,
+  .hd>.actions>#themeToggle .ui-icon,
+  .hd>.actions>#account .ui-icon,
+  .hd>.actions>#admin .ui-icon{width:18px!important;height:18px!important}
+}
+@media(max-width:380px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
+  }
+}
