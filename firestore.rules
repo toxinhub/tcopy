@@ -6,11 +6,28 @@ service cloud.firestore {
     function isAdmin() { return signedIn() && request.auth.uid == 'GGw0YPM4znURp5ElDPVlpFupUgD2'; }
     function owns(resourceData) { return signedIn() && resourceData.ownerUid == request.auth.uid; }
     function isGuest() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+    function adminModeEnabled() {
+      return exists(/databases/$(database)/documents/settings/adminControl)
+        && get(/databases/$(database)/documents/settings/adminControl).data.enabled == true;
+    }
     function validVisibility(data) {
       return data.visibility in ['public', 'private'];
     }
     function validTags(data) {
       return !('tags' in data) || (data.tags is list && data.tags.size() <= 8);
+    }
+
+    match /settings/{settingId} {
+      // Signed-in clients can observe whether Main Admin tools are enabled.
+      allow read: if signedIn();
+      // Only the single Main Admin can change the global Admin Mode switch.
+      allow create, update: if isAdmin()
+        && settingId == 'adminControl'
+        && request.resource.data.keys().hasOnly(['enabled', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['enabled', 'updatedAt'])
+        && request.resource.data.enabled is bool
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
     }
 
     match /clips/{clipId} {
@@ -33,7 +50,7 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp
         && request.resource.data.createdAt == request.time;
 
-      allow update: if ((signedIn() && !isGuest()) || isAdmin())
+      allow update: if ((owns(resource.data) && !isGuest()) || (isAdmin() && adminModeEnabled()))
         && request.resource.data.ownerUid == resource.data.ownerUid
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.keys().hasOnly(['ownerUid', 'text', 'visibility', 'pinned', 'createdAt', 'updatedAt', 'tags'])
@@ -54,7 +71,7 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if owns(resource.data) || isAdmin();
+      allow delete: if (owns(resource.data) && !isGuest()) || (isAdmin() && adminModeEnabled());
     }
   }
 }
