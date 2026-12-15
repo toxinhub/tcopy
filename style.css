@@ -8971,3 +8971,28 @@ dialog.reader.reader-editing .reader-edit-tags:focus{
 @media(prefers-reduced-motion:reduce){
  dialog.reader.reader-editing .reader-edit-text{transition:none!important}
 }
+
+
+/* v220 — compact reader edit header: remove the oversized duplicate title row. */
+dialog.reader.reader-editing .reader-head{display:none!important}
+dialog.reader.reader-editing .reader-toolbar-row{
+ flex:0 0 auto!important;min-height:0!important;padding:6px 12px!important;
+ border-bottom:1px solid var(--line)!important;background:var(--surface)!important;
+}
+dialog.reader.reader-editing .reader-toolbar-wrap,
+dialog.reader.reader-editing .reader-tools{width:100%!important;min-width:0!important}
+dialog.reader.reader-editing .reader-tools{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;overflow:visible!important}
+dialog.reader.reader-editing .reader-tools #readerEdit,
+dialog.reader.reader-editing .reader-tools #readerCancelEdit{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+ padding:0!important;border-radius:11px!important;font-size:0!important;
+}
+dialog.reader.reader-editing .reader-tools #readerEdit svg,
+dialog.reader.reader-editing .reader-tools #readerCancelEdit svg{width:19px!important;height:19px!important}
+@media(max-width:720px){
+ dialog.reader.reader-editing .reader-toolbar-row{padding:5px 12px!important}
+ dialog.reader.reader-editing .reader-tools{justify-content:flex-end!important;gap:7px!important}
+ dialog.reader.reader-editing .reader-tools #readerEdit,
+ dialog.reader.reader-editing .reader-tools #readerCancelEdit{width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
+}
