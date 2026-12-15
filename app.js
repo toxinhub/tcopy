@@ -54,7 +54,9 @@ const WEB_LINK_PATTERN=/(?<![\w@])(?:https?:\/\/)?(?:www\.)?(?:[a-z0-9](?:[a-z0-
 function renderInline(source){
  const tokens=[];
  const hold=html=>{const key="@@TCOPYTOKEN"+tokens.length+"@@";tokens.push(html);return key};
- let text=String(source).replace(/\+\+([^+\n]+)\+\+/g,(_,underlined)=>hold("<u>"+renderInline(underlined)+"</u>"));
+ let text=String(source).replace(/<u>([\s\S]*?)<\/u>/gi,(_,underlined)=>hold("<u>"+renderInline(underlined)+"</u>"));
+ text=text.replace(/<ins>([\s\S]*?)<\/ins>/gi,(_,underlined)=>hold("<u>"+renderInline(underlined)+"</u>"));
+ text=text.replace(/\+\+([^+\n]+)\+\+/g,(_,underlined)=>hold("<u>"+renderInline(underlined)+"</u>"));
  text=text.replace(/\x60([^\x60\n]+)\x60/g,(_,code)=>hold("<code>"+safe(code).replace(/\./g,".&#8203;")+"</code>"));
  text=text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(all,label,url)=>{const href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+renderInline(label)+'</a>'):all});
  text=text.replace(WEB_LINK_PATTERN,raw=>{const part=trimUrlPunctuation(raw),href=safeHref(part.url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail)):raw});
@@ -178,7 +180,7 @@ function readerNodeToMarkdown(node){
  if(tag==="br")return "\n";
  if(tag==="strong"||tag==="b")return "**"+children()+"**";
  if(tag==="em"||tag==="i")return "*"+children()+"*";
- if(tag==="u"||tag==="ins"||(tag==="span"&&/text-decoration\\s*:\\s*underline/i.test(node.getAttribute("style")||"")))return "++"+children()+"++";
+ if(tag==="u"||tag==="ins"||(tag==="span"&&/text-decoration\s*:\s*underline/i.test(node.getAttribute("style")||"")))return "++"+children()+"++";
  if(tag==="del"||tag==="s"||tag==="strike")return "~~"+children()+"~~";
  if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
  if(tag==="pre")return "\n\n```\n"+node.innerText.replace(/\n+$/,"")+"\n```\n\n";
@@ -207,7 +209,7 @@ function applyReaderFormat(action){
   const selection=window.getSelection(),selected=selection?.toString()||"";
   const raw=prompt("Enter a web link (https://…)", "https://");
   if(raw!==null){
-   try{const url=new URL(raw.trim());if(!["http:","https:","mailto:"].includes(url.protocol))throw new Error("Unsupported link type");document.execCommand("createLink",false,url.href);const links=editor.querySelectorAll('a[href="'+CSS.escape(url.href)+'"]');links.forEach(link=>{link.target="_blank";link.rel="noopener noreferrer"})}
+   try{const url=new URL(raw.trim());if(!["http:","https:","mailto:"].includes(url.protocol))throw new Error("Unsupported link type");restoreEditorSelection(editor);document.execCommand("createLink",false,url.href);const links=editor.querySelectorAll('a[href="'+CSS.escape(url.href)+'"]');links.forEach(link=>{link.target="_blank";link.rel="noopener noreferrer"})}
    catch{toast("Enter a valid web link.");}
   }
  }
@@ -379,7 +381,8 @@ $("noteEditorTags").addEventListener("input",()=>setReaderSaveStatus("Unsaved ch
 $("noteEditor").addEventListener("keydown",e=>{
  const mod=e.ctrlKey||e.metaKey,key=e.key.toLowerCase();
  if(mod&&key==="s"){e.preventDefault();const c=find(readerNoteId);if(c)commitEdit(c);return}
- if(mod&&key==="k"){e.preventDefault();applyReaderFormat("link");return}
+ if(mod&&["b","i","u"].includes(key)){e.preventDefault();rememberEditorSelection();applyReaderFormat(key==="b"?"bold":key==="i"?"italic":"underline");return}
+ if(mod&&key==="k"){e.preventDefault();rememberEditorSelection();applyReaderFormat("link");return}
  if(e.key==="Enter"&&mod){e.preventDefault();const c=find(readerNoteId);if(c)commitEdit(c)}
 });$("noteEditor").addEventListener("cancel",e=>{e.preventDefault();cancelReaderEdit()});$("readerDelete").onclick=()=>{if(!readerNoteId)return;pendingDeleteId=readerNoteId;closeReader();if(!$("deleteDialog").open)$("deleteDialog").showModal()};$("readerClose").onclick=closeReader;$("reader").addEventListener("cancel",e=>{if(readerFocusMode)e.preventDefault()});$("reader").addEventListener("click",e=>{if(e.target===$("reader")&&!readerFocusMode)closeReader()});$("readerCopy").onclick=async()=>{const c=find(readerNoteId);if(!c)return;try{await navigator.clipboard.writeText(c.text);toast("Copied to clipboard")}catch{toast("Clipboard access is blocked")}};$("readerFocus").onclick=setReaderFocus;$("readerBody").addEventListener("scroll",updateReaderProgress,{passive:true});
 $("readerProgress").addEventListener("pointerdown",beginReaderProgressDrag);$("readerProgress").addEventListener("pointermove",continueReaderProgressDrag);$("readerProgress").addEventListener("pointerup",endReaderProgressDrag);$("readerProgress").addEventListener("pointercancel",endReaderProgressDrag);$("readerProgress").addEventListener("lostpointercapture",()=>{readerProgressPointerId=null});$("readerProgress").addEventListener("keydown",e=>{const body=$("readerBody"),step=Math.max(40,body.clientHeight*.12);if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();body.scrollTop+=step}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();body.scrollTop-=step}else if(e.key==="PageDown"){e.preventDefault();body.scrollTop+=body.clientHeight*.85}else if(e.key==="PageUp"){e.preventDefault();body.scrollTop-=body.clientHeight*.85}else if(e.key==="Home"){e.preventDefault();body.scrollTop=0}else if(e.key==="End"){e.preventDefault();body.scrollTop=body.scrollHeight}updateReaderProgress()});window.visualViewport?.addEventListener("resize",()=>{const vv=window.visualViewport;if(!vv)return;document.documentElement.style.setProperty("--tcopy-visual-height",vv.height+"px");updateReaderProgress();if(readerEditMode&&document.activeElement?.matches("#noteEditorContent[contenteditable=true]"))$("noteEditor").classList.add("keyboard-open")});$("reader").addEventListener("close",()=>{if($("noteEditor").open)cancelReaderEdit();readerNoteId=null;readerFocusMode=false;$("reader").classList.remove("reader-focus","reader-keyboard-open")});$("noteEditor").addEventListener("close",()=>{readerEditMode=false;$("noteEditor").classList.remove("keyboard-open")});
