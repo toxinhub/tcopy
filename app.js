@@ -194,7 +194,7 @@ function startReaderEdit(){
  const meta=document.createElement("div");meta.className="reader-edit-meta";const count=document.createElement("span");count.id="readerEditCount";count.className="reader-edit-count";const shortcut=document.createElement("span");shortcut.className="reader-edit-shortcut";shortcut.textContent="Ctrl + Enter to save";meta.append(count,shortcut);
  const tagsLabel=document.createElement("label");tagsLabel.className="reader-edit-label reader-edit-tags-label";tagsLabel.textContent="TAGS";tagsLabel.htmlFor="readerEditTags";
  const tags=document.createElement("input");tags.id="readerEditTags";tags.className="edit-tags reader-edit-tags";tags.dataset.editTags="";tags.type="text";tags.maxLength=240;tags.setAttribute("aria-label","Edit note tags");tags.placeholder="Add tags · comma separated";tags.value=normalizeTags(c.tags).join(", ");
- body.append(formatBar,contentLabel,ta,meta,tagsLabel,tags);updateReaderEditMeta(ta);
+ body.append(contentLabel,ta,meta,tagsLabel,tags);const reader=$("reader"),viewport=reader.querySelector(".reader-viewport");if(viewport)reader.insertBefore(formatBar,viewport);else body.prepend(formatBar);updateReaderEditMeta(ta);
  formatBar.addEventListener("click",e=>{const button=e.target.closest("[data-format]");if(button)applyReaderFormat(button.dataset.format)});
  setReaderToolbarIcon("readerEdit","check","Save changes");$("readerCancelEdit").hidden=false;setReaderSaveStatus("Editing","clean");
  $("readerCopy").hidden=true;$("readerSmaller").hidden=true;$("readerLarger").hidden=true;$("readerFocus").hidden=true;$("readerPin").hidden=true;$("readerDelete").hidden=true;$("readerClose").hidden=true;
