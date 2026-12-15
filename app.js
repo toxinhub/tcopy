@@ -401,13 +401,18 @@ if("serviceWorker" in navigator && location.protocol!=="file:")window.addEventLi
   const root=document.documentElement;
   const update=()=>{
     const height=vv?.height||window.innerHeight;
+    const top=vv?.offsetTop||0;
     root.style.setProperty("--app-height",Math.round(height)+"px");
+    root.style.setProperty("--reader-visual-height",Math.round(height)+"px");
+    root.style.setProperty("--reader-visual-top",Math.round(top)+"px");
     const active=document.activeElement;
     const editing=active&&(/^(TEXTAREA|INPUT)$/.test(active.tagName));
     const keyboardOpen=!!(editing&&vv&&window.innerHeight-vv.height>120);
-    const keyboardInset=keyboardOpen?Math.max(0,window.innerHeight-vv.height-(vv.offsetTop||0)):0;
+    const keyboardInset=keyboardOpen?Math.max(0,window.innerHeight-vv.height-top):0;
     root.style.setProperty("--keyboard-inset",Math.round(keyboardInset)+"px");
     document.body.classList.toggle("keyboard-open",keyboardOpen);
+    const reader=document.getElementById("reader");
+    if(reader?.classList.contains("reader-editing"))reader.classList.toggle("reader-keyboard-open",keyboardOpen);
   };
   update();
   vv?.addEventListener("resize",update,{passive:true});
