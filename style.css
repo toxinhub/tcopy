@@ -8033,3 +8033,14 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="paper"] dialog.reader .reader-body{
   color:#2D261F!important;
 }
+
+ 
+/* v192 — compact single-line note metadata in the grid. */
+#list .clip-head{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;font-size:10px!important;}
+#list .clip-head .clip-kind{flex:none!important;font-size:10px!important;font-weight:650!important;}
+#list .clip-head .clip-time{flex:none!important;margin-left:0!important;font-size:10px!important;font-variant-numeric:tabular-nums!important;}
+#list .clip-head .visibility-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:16px!important;height:16px!important;min-height:16px!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;font-size:0!important;}
+#list .clip-head .visibility-tag .ui-icon{display:block!important;width:13px!important;height:13px!important;}
+#list .clip-head .visibility-tag.is-public{color:var(--accent)!important;}
+#list .clip-head .visibility-tag.is-private{color:var(--muted)!important;}
+#list .clip-head .edited-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:14px!important;height:14px!important;border-radius:4px!important;background:var(--surface-2)!important;color:var(--muted)!important;font:700 9px/1 var(--f-b)!important;}
