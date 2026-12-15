@@ -6135,53 +6135,6 @@ dialog.reader::backdrop,dialog.confirm-dialog::backdrop{background:rgba(10,14,20
 
 
 
-/* v97 — modern mobile floating action button */
-@media (max-width:820px){
-  .mobile-nav>.mobile-add{
-    position:relative!important;
-    isolation:isolate!important;
-    width:56px!important;height:56px!important;
-    min-width:56px!important;min-height:56px!important;
-    border:1px solid color-mix(in srgb,var(--accent) 72%,white)!important;
-    border-radius:19px!important;
-    background:linear-gradient(145deg,
-      color-mix(in srgb,var(--accent) 92%,white),
-      var(--accent) 58%,
-      color-mix(in srgb,var(--accent) 82%,#B94E45))!important;
-    color:#fff!important;
-    box-shadow:
-      0 9px 22px -8px color-mix(in srgb,var(--accent) 58%,transparent),
-      0 3px 8px rgba(15,20,25,.16),
-      inset 0 1px 0 rgba(255,255,255,.38)!important;
-    font:400 35px/1 'Arial',sans-serif!important;
-    letter-spacing:-1px!important;
-    text-shadow:0 1px 2px rgba(70,25,20,.12)!important;
-    -webkit-text-stroke:0!important;
-    transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .mobile-nav>.mobile-add::after{
-    content:"";
-    position:absolute;inset:4px;
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:15px;
-    pointer-events:none;
-  }
-  .mobile-nav>.mobile-add:active{
-    transform:scale(.93)!important;
-    filter:saturate(.92)!important;
-    box-shadow:0 4px 12px -7px color-mix(in srgb,var(--accent) 62%,transparent),inset 0 1px 2px rgba(0,0,0,.12)!important;
-  }
-  .mobile-nav>.mobile-add:focus-visible{
-    outline:3px solid var(--accent-soft)!important;
-    outline-offset:3px!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .mobile-nav>.mobile-add{transition:none!important}
-}
-
-
 /* v103 — force a large standalone plus at the bottom-left on mobile */
 @media screen and (max-width:820px){
   .mobile-nav{
@@ -7958,7 +7911,7 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
   transition:background-color var(--theme-transition) ease,color var(--theme-transition) ease,border-color var(--theme-transition) ease;
 }
 :root[data-theme="paper"] body,:root[data-theme="paper"] .main,:root[data-theme="paper"] .scroller{background:var(--bg)!important;color:var(--ink)!important}
-:root[data-theme="paper"] .hd,:root[data-theme="paper"] .sidebar,:root[data-theme="paper"] .mobile-nav{
+:root[data-theme="paper"] .hd,:root[data-theme="paper"] .sidebar{
   background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;
 }
 :root[data-theme="paper"] .brand,:root[data-theme="paper"] .side-brand,:root[data-theme="paper"] .clip-kind,
@@ -7990,13 +7943,13 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="paper"] .seg,:root[data-theme="paper"] .scope-nav,:root[data-theme="paper"] .mobile-scope,
 :root[data-theme="paper"] .visibility-switch{background:var(--surface-2)!important;border-color:var(--line)!important}
 :root[data-theme="paper"] .seg button,:root[data-theme="paper"] .scope-nav button,:root[data-theme="paper"] .mobile-scope button,
-:root[data-theme="paper"] .mobile-nav>button,:root[data-theme="paper"] .reader-tools button,
+:root[data-theme="paper"] .mobile-nav>button:not(.mobile-add),:root[data-theme="paper"] .reader-tools button,
 :root[data-theme="paper"] .confirm-actions button,:root[data-theme="paper"] .authactions button,
 :root[data-theme="paper"] .ibtn,:root[data-theme="paper"] .cb:not(.go),:root[data-theme="paper"] .mb{
   color:var(--ink)!important;background:var(--surface-2)!important;border-color:var(--line)!important;
 }
 :root[data-theme="paper"] .seg button[aria-pressed="true"],:root[data-theme="paper"] .scope-nav button[aria-pressed="true"],
-:root[data-theme="paper"] .mobile-scope button[aria-pressed="true"],:root[data-theme="paper"] .mobile-nav>button[aria-pressed="true"]{
+:root[data-theme="paper"] .mobile-scope button[aria-pressed="true"],:root[data-theme="paper"] .mobile-nav>button:not(.mobile-add)[aria-pressed="true"]{
   color:var(--ink)!important;background:var(--surface-raised)!important;border-color:var(--line-strong)!important;
 }
 :root[data-theme="paper"] .ibtn:hover,:root[data-theme="paper"] .reader-tools button:hover,
@@ -8061,88 +8014,3 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="paper"] .theme-toggle{background:var(--surface-2)!important;color:var(--accent)!important;border:1px solid var(--line-strong)!important;box-shadow:none!important}
 :root[data-theme="paper"] .theme-toggle:hover{background:var(--surface-raised)!important;color:#8F4D16!important}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
-/* The mobile capture control must stay a bare plus in BOTH themes.
-   Override the generic Paper mobile-nav button surface specifically. */
-@media screen and (max-width:820px){
-  :root[data-theme="paper"] .mobile-nav>.mobile-add,
-  :root[data-theme="paper"] .mobile-nav>.mobile-add:hover,
-  :root[data-theme="paper"] .mobile-nav>.mobile-add:active,
-  :root[data-theme="paper"] .mobile-nav>.mobile-add:focus,
-  :root[data-theme="paper"] .mobile-nav>.mobile-add:focus-visible{
-    background:transparent!important;
-    background-image:none!important;
-    color:#F28C28!important;
-    border:0!important;
-    border-color:transparent!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    outline:none!important;
-    text-shadow:none!important;
-    -webkit-text-stroke:0!important;
-  }
-  :root[data-theme="paper"] .mobile-nav>.mobile-add::before,
-  :root[data-theme="paper"] .mobile-nav>.mobile-add::after{
-    display:none!important;content:none!important;background:none!important;border:0!important;box-shadow:none!important;
-  }
-}
-
-
-/* v184 — enforce the same background-free mobile plus in Normal and Paper. */
-@media screen and (max-width:820px){
-  html body nav.mobile-nav>button#mobileAdd,
-  html body nav.mobile-nav>button#mobileAdd:hover,
-  html body nav.mobile-nav>button#mobileAdd:active,
-  html body nav.mobile-nav>button#mobileAdd:focus,
-  html body nav.mobile-nav>button#mobileAdd:focus-visible{
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    border-color:transparent!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    outline:0!important;
-    filter:none!important;
-    color:#F28C28!important;
-  }
-  html body nav.mobile-nav>button#mobileAdd::before,
-  html body nav.mobile-nav>button#mobileAdd::after{
-    content:none!important;
-    display:none!important;
-    background:none!important;
-    border:0!important;
-    box-shadow:none!important;
-  }
-}
-
-
-/* v185 — Paper theme: remove the mobile-nav container surface behind the standalone plus. */
-@media screen and (max-width:820px){
-  :root[data-theme="paper"] body nav.mobile-nav,
-  :root[data-theme="paper"] body nav.mobile-nav:before,
-  :root[data-theme="paper"] body nav.mobile-nav:after{
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    box-shadow:none!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-  }
-  :root[data-theme="paper"] body nav.mobile-nav>button#mobileAdd,
-  :root[data-theme="paper"] body nav.mobile-nav>button#mobileAdd:hover,
-  :root[data-theme="paper"] body nav.mobile-nav>button#mobileAdd:active,
-  :root[data-theme="paper"] body nav.mobile-nav>button#mobileAdd:focus,
-  :root[data-theme="paper"] body nav.mobile-nav>button#mobileAdd:focus-visible{
-    -webkit-appearance:none!important;
-    appearance:none!important;
-    background:transparent!important;
-    background-color:transparent!important;
-    background-image:none!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-    outline:0!important;
-    color:#F28C28!important;
-  }
-}
