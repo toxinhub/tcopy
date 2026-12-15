@@ -252,10 +252,10 @@ function readerNodeToMarkdown(node){
  if(tag==="del"||tag==="s"||tag==="strike")return wrapReaderMarkdown(children(),"~~");
  if(tag==="span"){
   const style=(node.getAttribute("style")||"").toLowerCase();let value=children();
-  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value="++"+value+"++";
-  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value="~~"+value+"~~";
-  if(/font-style\s*:\s*italic/i.test(style))value="*"+value+"*";
-  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value="**"+value+"**";
+  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value=wrapReaderMarkdown(value,"++");
+  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value=wrapReaderMarkdown(value,"~~");
+  if(/font-style\s*:\s*italic/i.test(style))value=wrapReaderMarkdown(value,"*");
+  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value=wrapReaderMarkdown(value,"**");
   return value;
  }
  if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
