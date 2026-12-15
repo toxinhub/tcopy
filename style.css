@@ -9523,3 +9523,243 @@ dialog.reader .reader-toolbar-row .reader-tools button:focus-visible{
 :root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools #readerCopy{
   background:var(--accent)!important;color:#211714!important;
 }
+
+
+/* v177 — Obsidian Coral: final dark-only polish; light theme remains untouched. */
+:root[data-theme="dark"]{
+  --bg:#15171C;
+  --surface:#1D2027;
+  --surface-2:#262A33;
+  --surface-raised:#303540;
+  --surface-inset:#171A20;
+  --ink:#F1F1F3;
+  --text:#D9DDE4;
+  --muted:#9BA3AF;
+  --line:rgba(231,235,242,.085);
+  --line-strong:rgba(231,235,242,.16);
+  --edge-soft:rgba(231,235,242,.045);
+  --accent:#E47A5E;
+  --accent-hover:#EF8A70;
+  --accent-pressed:#CF674F;
+  --accent-soft:rgba(228,122,94,.13);
+  --accent-ink:#211714;
+  --danger:#F08A8A;
+  --danger-soft:rgba(240,138,138,.12);
+  --card-shadow:0 2px 8px rgba(0,0,0,.18),0 10px 26px rgba(0,0,0,.10);
+  --focus-ring:0 0 0 2px rgba(228,122,94,.20);
+  accent-color:var(--accent);
+}
+
+/* Quiet, layered surfaces */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .main,
+:root[data-theme="dark"] .scroller,
+:root[data-theme="dark"] .list{background:var(--bg)!important;color:var(--ink)!important}
+:root[data-theme="dark"] .hd,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .mobile-nav,
+:root[data-theme="dark"] #cmp,
+:root[data-theme="dark"] dialog.reader,
+:root[data-theme="dark"] dialog.confirm-dialog,
+:root[data-theme="dark"] .authbox{
+  background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .hd{box-shadow:0 1px 0 var(--edge-soft)!important}
+:root[data-theme="dark"] .hd>.search,
+:root[data-theme="dark"] .hd>.actions .ibtn,
+:root[data-theme="dark"] .authbox input{
+  background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .hd>.search input{background:transparent!important;color:var(--ink)!important}
+:root[data-theme="dark"] .hd>.search input::placeholder,
+:root[data-theme="dark"] #cmp input::placeholder,
+:root[data-theme="dark"] #cmp textarea::placeholder,
+:root[data-theme="dark"] .authbox input::placeholder{color:var(--muted)!important;opacity:.9!important}
+
+/* Notes and metadata */
+:root[data-theme="dark"] #list .cards>.clip,
+:root[data-theme="dark"] .clip{
+  background:var(--surface)!important;color:var(--ink)!important;
+  border-color:var(--line)!important;box-shadow:var(--card-shadow)!important;
+}
+:root[data-theme="dark"] #list .cards>.clip:hover,
+:root[data-theme="dark"] .clip:hover{
+  background:var(--surface)!important;border-color:var(--line-strong)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.20)!important;
+}
+:root[data-theme="dark"] #list .cards>.clip.pinned,
+:root[data-theme="dark"] .clip.pinned{
+  background:color-mix(in srgb,var(--accent-soft) 58%,var(--surface))!important;
+  border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;
+}
+:root[data-theme="dark"] .clip .txt,
+:root[data-theme="dark"] #list .txt,
+:root[data-theme="dark"] .reader-body{color:var(--text)!important}
+:root[data-theme="dark"] .clip-kind,
+:root[data-theme="dark"] .notes-heading,
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .reader-head>b{color:var(--ink)!important}
+:root[data-theme="dark"] .clip-head,
+:root[data-theme="dark"] .clip-time,
+:root[data-theme="dark"] .clip .meta,
+:root[data-theme="dark"] .gh small,
+:root[data-theme="dark"] .notes-heading span,
+:root[data-theme="dark"] .subempty,
+:root[data-theme="dark"] .foot{color:var(--muted)!important}
+:root[data-theme="dark"] .clip-tag,
+:root[data-theme="dark"] .tag,
+:root[data-theme="dark"] .visibility-tag{
+  background:var(--surface-2)!important;color:var(--muted)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .visibility-tag.is-public{
+  background:rgba(105,158,205,.12)!important;color:#A9CBEA!important;border-color:rgba(105,158,205,.20)!important;
+}
+:root[data-theme="dark"] .visibility-tag.is-private{
+  background:rgba(174,139,205,.13)!important;color:#D0B6E8!important;border-color:rgba(174,139,205,.22)!important;
+}
+:root[data-theme="dark"] .txt.code,
+:root[data-theme="dark"] #list .txt.code,
+:root[data-theme="dark"] .reader-body.code{
+  background:var(--surface-inset)!important;color:var(--text)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .link-mark{background:var(--accent-soft)!important;color:var(--accent)!important}
+
+/* Controls: calm by default; only selected/active controls get a restrained accent halo. */
+:root[data-theme="dark"] .sidebar .seg button,
+:root[data-theme="dark"] .scope-nav button,
+:root[data-theme="dark"] .mobile-scope button,
+:root[data-theme="dark"] .mobile-nav>button,
+:root[data-theme="dark"] .side-tag,
+:root[data-theme="dark"] .mobile-tag{
+  background:transparent!important;color:var(--muted)!important;border-color:transparent!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .sidebar .seg button:hover,
+:root[data-theme="dark"] .scope-nav button:hover,
+:root[data-theme="dark"] .mobile-scope button:hover,
+:root[data-theme="dark"] .mobile-nav>button:hover,
+:root[data-theme="dark"] .side-tag:hover,
+:root[data-theme="dark"] .mobile-tag:hover,
+:root[data-theme="dark"] .hd>.actions .ibtn:hover,
+:root[data-theme="dark"] .tools .mb:hover{
+  background:var(--surface-raised)!important;color:var(--ink)!important;
+  border-color:var(--line)!important;box-shadow:none!important;
+}
+:root[data-theme="dark"] .sidebar .seg button[aria-pressed="true"],
+:root[data-theme="dark"] .scope-nav button[aria-pressed="true"],
+:root[data-theme="dark"] .mobile-scope button[aria-pressed="true"],
+:root[data-theme="dark"] .mobile-nav>button[aria-pressed="true"],
+:root[data-theme="dark"] .side-tag.is-active,
+:root[data-theme="dark"] .mobile-tag.is-active,
+:root[data-theme="dark"] .tools .mb.pin.on,
+:root[data-theme="dark"] .reader-tools button[aria-pressed="true"]{
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+  border-color:color-mix(in srgb,var(--accent) 34%,var(--line))!important;
+  box-shadow:0 0 0 1px rgba(228,122,94,.07),0 0 10px rgba(228,122,94,.055)!important;
+}
+:root[data-theme="dark"] .scope-count,
+:root[data-theme="dark"] .tag-count{background:var(--surface-raised)!important;color:var(--muted)!important;border-color:var(--line)!important}
+
+/* Capture composer */
+:root[data-theme="dark"] #cmp{background:var(--surface)!important;border-color:var(--line-strong)!important}
+:root[data-theme="dark"] #cmp>#in,
+:root[data-theme="dark"] #cmp>.tag-input,
+:root[data-theme="dark"] .edit,
+:root[data-theme="dark"] .edit-tags{
+  background:var(--surface-inset)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] #cmp>#in:focus,
+:root[data-theme="dark"] #cmp>.tag-input:focus,
+:root[data-theme="dark"] .edit:focus,
+:root[data-theme="dark"] .edit-tags:focus{
+  background:var(--surface-2)!important;border-color:var(--accent)!important;box-shadow:var(--focus-ring)!important;
+}
+:root[data-theme="dark"] #cmp .visibility-switch,
+:root[data-theme="dark"] .visibility-switch{background:var(--surface-inset)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] #cmp .visibility-option,
+:root[data-theme="dark"] .visibility-option{background:transparent!important;color:var(--muted)!important;box-shadow:none!important}
+:root[data-theme="dark"] #cmp .visibility-option.is-active,
+:root[data-theme="dark"] .visibility-option.is-active{
+  background:var(--surface-raised)!important;color:var(--accent)!important;
+  border-color:var(--line-strong)!important;box-shadow:0 0 8px rgba(228,122,94,.055)!important;
+}
+:root[data-theme="dark"] #cmp .visibility-option[data-visibility="public"].is-active{
+  background:rgba(105,158,205,.13)!important;color:#B7D4EF!important;border-color:rgba(105,158,205,.22)!important;
+  box-shadow:0 0 8px rgba(105,158,205,.045)!important;
+}
+:root[data-theme="dark"] #cmp .visibility-option[data-visibility="private"].is-active{
+  background:rgba(174,139,205,.14)!important;color:#D7C0EB!important;border-color:rgba(174,139,205,.23)!important;
+  box-shadow:0 0 8px rgba(174,139,205,.045)!important;
+}
+:root[data-theme="dark"] #cmp>#paste,
+:root[data-theme="dark"] .paste-btn{
+  background:var(--surface-raised)!important;color:var(--ink)!important;border-color:var(--line-strong)!important;
+}
+:root[data-theme="dark"] #cmp>#paste:hover,
+:root[data-theme="dark"] .paste-btn:hover{background:var(--accent-soft)!important;color:var(--accent)!important;border-color:var(--accent)!important}
+:root[data-theme="dark"] #cmp>#save,
+:root[data-theme="dark"] .go{
+  background:var(--accent)!important;color:#211714!important;border-color:var(--accent)!important;
+}
+:root[data-theme="dark"] #cmp>#save:hover:not(:disabled),
+:root[data-theme="dark"] .go:hover:not(:disabled){background:var(--accent-hover)!important;color:#211714!important}
+:root[data-theme="dark"] #cmp>#save:active,
+:root[data-theme="dark"] .go:active{background:var(--accent-pressed)!important}
+
+/* Reader, dialogs, feedback and system states */
+:root[data-theme="dark"] .reader-head,
+:root[data-theme="dark"] .reader-body{background:var(--surface)!important}
+:root[data-theme="dark"] .reader-tools button,
+:root[data-theme="dark"] .confirm-actions button,
+:root[data-theme="dark"] .authactions button{
+  background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--line)!important;
+  box-shadow:none!important;
+}
+:root[data-theme="dark"] .reader-tools button:hover,
+:root[data-theme="dark"] .confirm-actions button:hover,
+:root[data-theme="dark"] .authactions button:hover{
+  background:var(--surface-raised)!important;color:var(--ink)!important;border-color:var(--line-strong)!important;
+}
+:root[data-theme="dark"] .reader-tools .reader-copy,
+:root[data-theme="dark"] .authactions .primary{
+  background:var(--accent)!important;color:#211714!important;border-color:var(--accent)!important;
+}
+:root[data-theme="dark"] .reader-tools #readerPin[aria-pressed="true"],
+:root[data-theme="dark"] .reader-tools #readerFocus[aria-pressed="true"]{
+  background:var(--accent-soft)!important;color:var(--accent)!important;border-color:var(--accent)!important;
+  box-shadow:0 0 9px rgba(228,122,94,.06)!important;
+}
+:root[data-theme="dark"] .reader-tools #readerDelete,
+:root[data-theme="dark"] .confirm-actions #deleteConfirm{color:var(--danger)!important}
+:root[data-theme="dark"] .authbox p,
+:root[data-theme="dark"] .authbox label,
+:root[data-theme="dark"] .confirm-dialog p{color:var(--text)!important}
+:root[data-theme="dark"] .toast{background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line-strong)!important}
+:root[data-theme="dark"] .skeleton{background:var(--surface-2)!important}
+:root[data-theme="dark"] .skeleton i{background:linear-gradient(90deg,var(--surface-2) 20%,var(--surface-raised) 48%,var(--surface-2) 76%)!important}
+:root[data-theme="dark"] .pull-refresh{color:var(--muted)!important}
+:root[data-theme="dark"] .pull-spinner{border-color:var(--line-strong)!important;border-top-color:var(--accent)!important}
+:root[data-theme="dark"] button:disabled{color:var(--muted)!important;opacity:.48!important}
+:root[data-theme="dark"] :focus-visible{outline:0!important;box-shadow:var(--focus-ring)!important}
+:root[data-theme="dark"] ::selection{background:rgba(228,122,94,.24)!important;color:var(--ink)!important}
+:root[data-theme="dark"] dialog.reader::backdrop,
+:root[data-theme="dark"] dialog.confirm-dialog::backdrop{background:rgba(5,7,10,.72)!important}
+
+/* Preserve the reader's transparent floating toolbar in both themes. */
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row,
+:root[data-theme="dark"] dialog.reader .reader-toolbar-wrap,
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border-color:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools button,
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools button:hover,
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools button:active,
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools button:focus-visible{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border-color:transparent!important;box-shadow:none!important;
+}
+:root[data-theme="dark"] dialog.reader .reader-toolbar-row .reader-tools #readerCopy{
+  background:var(--accent)!important;color:#211714!important;border-color:var(--accent)!important;
+}
