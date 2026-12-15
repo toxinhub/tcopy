@@ -170,24 +170,29 @@ function updateReaderEditMeta(ta){
  const value=ta.value,words=value.trim()?value.trim().split(/\s+/).length:0;
  count.textContent=words.toLocaleString()+" words · "+value.length.toLocaleString()+" characters";
 }
+function applyReaderFormat(action){
+ const ta=$("readerEditText");if(!ta)return;
+ const start=ta.selectionStart,end=ta.selectionEnd,value=ta.value,selected=value.slice(start,end);
+ const wrap=(left,right=left)=>{const insert=selected||"text",next=value.slice(0,start)+left+insert+right+value.slice(end);ta.value=next;ta.focus();ta.setSelectionRange(start+left.length,start+left.length+insert.length)};
+ const line=(prefix)=>{const lineStart=value.lastIndexOf("\\n",Math.max(0,start-1))+1;const found=value.indexOf("\\n",end);const lineEnd=found<0?value.length:found;const block=value.slice(lineStart,lineEnd);ta.value=value.slice(0,lineStart)+prefix+block+value.slice(lineEnd);ta.focus();ta.setSelectionRange(lineStart+prefix.length,lineStart+prefix.length+block.length)};
+ if(action==="bold")wrap("**");else if(action==="italic")wrap("*");else if(action==="strike")wrap("~~");else if(action==="inline-code")wrap("`");
+ else if(action==="h1")line("# ");else if(action==="h2")line("## ");else if(action==="bullet")line("- ");else if(action==="number")line("1. ");else if(action==="quote")line("> ");else if(action==="divider")wrap("\\n\\n---\\n\\n","");else if(action==="code")wrap("\\n```\\n","```\\n");
+ updateReaderEditMeta(ta);setReaderSaveStatus("Unsaved changes","dirty");
+}
 function startReaderEdit(){
  const c=find(readerNoteId);if(!c||readerEditMode)return;const canEdit=canManageNote(c);if(!canEdit){toast("Editing is not available in the current mode.");return;}
- readerEditMode=true;
- $("reader").classList.add("reader-editing");$("readerTitle").textContent="Edit note";
- requestAnimationFrame(updateReaderProgress);
- const body=$("readerBody");
- body.replaceChildren();
+ readerEditMode=true;$("reader").classList.add("reader-editing");$("readerTitle").textContent="Edit note";requestAnimationFrame(updateReaderProgress);
+ const body=$("readerBody");body.replaceChildren();
+ const formatBar=document.createElement("div");formatBar.className="reader-format-bar";formatBar.setAttribute("role","toolbar");formatBar.setAttribute("aria-label","Text formatting");
+ const formats=[["bold","B","Bold"],["italic","I","Italic"],["strike","S","Strikethrough"],["inline-code","</>","Inline code"],["h1","H1","Heading 1"],["h2","H2","Heading 2"],["bullet","•","Bulleted list"],["number","1.","Numbered list"],["quote","❝","Quote"],["code","{ }","Code block"],["divider","—","Divider"]];
+ formats.forEach(([action,label,title])=>{const button=document.createElement("button");button.type="button";button.className="reader-format-btn fmt-"+action;button.dataset.format=action;button.title=title;button.setAttribute("aria-label",title);button.textContent=label;button.addEventListener("pointerdown",e=>e.preventDefault());formatBar.append(button)});
  const contentLabel=document.createElement("label");contentLabel.className="reader-edit-label";contentLabel.textContent="NOTE CONTENT";contentLabel.htmlFor="readerEditText";
- const ta=document.createElement("textarea");
- ta.id="readerEditText";ta.className="edit reader-edit-text";ta.dataset.edit="";ta.setAttribute("aria-label","Edit note");ta.value=c.text;ta.rows=10;
- const meta=document.createElement("div");meta.className="reader-edit-meta";
- const count=document.createElement("span");count.id="readerEditCount";count.className="reader-edit-count";
- const shortcut=document.createElement("span");shortcut.className="reader-edit-shortcut";shortcut.textContent="Ctrl + Enter to save";
- meta.append(count,shortcut);
+ const ta=document.createElement("textarea");ta.id="readerEditText";ta.className="edit reader-edit-text";ta.dataset.edit="";ta.setAttribute("aria-label","Edit note");ta.value=c.text;ta.rows=10;
+ const meta=document.createElement("div");meta.className="reader-edit-meta";const count=document.createElement("span");count.id="readerEditCount";count.className="reader-edit-count";const shortcut=document.createElement("span");shortcut.className="reader-edit-shortcut";shortcut.textContent="Ctrl + Enter to save";meta.append(count,shortcut);
  const tagsLabel=document.createElement("label");tagsLabel.className="reader-edit-label reader-edit-tags-label";tagsLabel.textContent="TAGS";tagsLabel.htmlFor="readerEditTags";
- const tags=document.createElement("input");
- tags.id="readerEditTags";tags.className="edit-tags reader-edit-tags";tags.dataset.editTags="";tags.type="text";tags.maxLength=240;tags.setAttribute("aria-label","Edit note tags");tags.placeholder="Add tags · comma separated";tags.value=normalizeTags(c.tags).join(", ");
- body.append(contentLabel,ta,meta,tagsLabel,tags);updateReaderEditMeta(ta);
+ const tags=document.createElement("input");tags.id="readerEditTags";tags.className="edit-tags reader-edit-tags";tags.dataset.editTags="";tags.type="text";tags.maxLength=240;tags.setAttribute("aria-label","Edit note tags");tags.placeholder="Add tags · comma separated";tags.value=normalizeTags(c.tags).join(", ");
+ body.append(formatBar,contentLabel,ta,meta,tagsLabel,tags);updateReaderEditMeta(ta);
+ formatBar.addEventListener("click",e=>{const button=e.target.closest("[data-format]");if(button)applyReaderFormat(button.dataset.format)});
  setReaderToolbarIcon("readerEdit","check","Save changes");$("readerCancelEdit").hidden=false;setReaderSaveStatus("Editing","clean");
  $("readerCopy").hidden=true;$("readerSmaller").hidden=true;$("readerLarger").hidden=true;$("readerFocus").hidden=true;$("readerPin").hidden=true;$("readerDelete").hidden=true;$("readerClose").hidden=true;
  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);$("reader").classList.add("reader-keyboard-open");
