@@ -242,51 +242,6 @@ function wrapReaderMarkdown(value,marker){
  if(marker==="*")alreadyWrapped=alreadyWrapped&&!text.startsWith("**")&&!text.endsWith("**");
  return alreadyWrapped?text:marker+text+marker;
 }
-function readerNodeToMarkdown(node){
- if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||"";
- if(node.nodeType!==Node.ELEMENT_NODE)return "";
- const tag=node.tagName.toLowerCase(),children=()=>[...node.childNodes].map(readerNodeToMarkdown).join("");
- if(tag==="br")return "\n";
- if(tag==="strong"||tag==="b")return wrapReaderMarkdown(children(),"**");
- if(tag==="em"||tag==="i")return wrapReaderMarkdown(children(),"*");
- if(tag==="u"||tag==="ins")return wrapReaderMarkdown(children(),"++");
- if(tag==="del"||tag==="s"||tag==="strike")return wrapReaderMarkdown(children(),"~~");
- if(tag==="span"){
-  const style=(node.getAttribute("style")||"").toLowerCase();let value=children();
-  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value=wrapReaderMarkdown(value,"++");
-  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value=wrapReaderMarkdown(value,"~~");
-  if(/font-style\s*:\s*italic/i.test(style))value=wrapReaderMarkdown(value,"*");
-  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value=wrapReaderMarkdown(value,"**");
-  return value;
- }
- if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
- if(tag==="pre")return "\n\n```\n"+(node.innerText||node.textContent||"").replace(/\n+$/,"")+"\n```\n\n";
- if(/^h[1-6]$/.test(tag))return "\n\n"+"#".repeat(Number(tag[1]))+" "+children()+"\n\n";
- if(tag==="hr")return "\n\n---\n\n";
- if(tag==="ul"||tag==="ol")return "\n"+serializeEditorList(node,0)+"\n";
- if(tag==="li")return children();
- if(tag==="table"){
-  const rows=[...node.querySelectorAll("tr")].map(row=>[...row.children].filter(cell=>/^(TH|TD)$/.test(cell.tagName)).map(cell=>readerNodeToMarkdown(cell).replace(/\s*\n\s*/g," ").replace(/\|/g,"\\|").trim()));
-  if(!rows.length)return "";const width=Math.max(...rows.map(row=>row.length));
-  const normalize=row=>Array.from({length:width},(_,i)=>row[i]||"");const header=normalize(rows[0]);
-  return "\n\n| "+header.join(" | ")+" |\n| "+header.map(()=>"---").join(" | ")+" |\n"+rows.slice(1).map(row=>"| "+normalize(row).join(" | ")+" |").join("\n")+"\n\n";
- }
- if(tag==="blockquote")return "\n"+children().trim().split("\n").map(line=>"> "+line).join("\n")+"\n";
- if(tag==="p"||tag==="div")return "\n\n"+children()+"\n\n";
- if(tag==="a"){const href=node.getAttribute("href");return href?"["+children()+"]("+href+")":children()}
- if(tag==="th"||tag==="td")return children();
- return children();
-}
-function serializeEditorList(list,depth=0){
- const items=[...list.children].filter(child=>child.tagName==="LI");
- return items.map((item,index)=>{
-  const nested=[...item.children].filter(child=>child.tagName==="UL"||child.tagName==="OL");
-  const content=[...item.childNodes].filter(child=>!(child.nodeType===Node.ELEMENT_NODE&&/^(UL|OL)$/.test(child.tagName))).map(readerNodeToMarkdown).join("").replace(/\n+/g," ").trim();
-  const ordered=list.tagName==="OL",start=Number(list.getAttribute("start")||1),value=Number(item.getAttribute("value")||start+index);
-  const line="  ".repeat(depth)+(ordered?value+". ":"- ")+content;
-  return [line,...nested.map(child=>serializeEditorList(child,depth+1))].join("\n");
- }).join("\n");
-}
 function wrapRichHtml(value,tag){
  const open="<"+tag+">",close="</"+tag+">",text=String(value).trim();
  return text.startsWith(open)&&text.endsWith(close)?value:open+value+close;
@@ -310,10 +265,7 @@ function serializeRichNode(node){
   const href=safeHref(node.getAttribute("href")||"");
   return href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+value+"</a>":value;
  }
- if(!/^(p|strong|em|u|s|h1|h2|ul|ol|li|blockquote|code|pre|hr|br|table|thead|tbody|tr|th|td)$/.test(tag)){
-  if(tag==="div")return value?"<p>"+value+"</p>":"";
-  return value;
- }
+ if(!/^(p|div|strong|em|u|s|h1|h2|ul|ol|li|blockquote|code|pre|hr|br|table|thead|tbody|tr|th|td)$/.test(tag))return value;
  let attrs="";
  if(tag==="ol"&&node.hasAttribute("start")){const n=Number(node.getAttribute("start"));if(Number.isInteger(n)&&n>1)attrs=' start="'+n+'"'}
  if(tag==="li"&&node.hasAttribute("value")){const n=Number(node.getAttribute("value"));if(Number.isInteger(n))attrs=' value="'+n+'"'}
