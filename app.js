@@ -78,6 +78,10 @@ function renderInline(source){
  text=text.replace(WEB_LINK_PATTERN,raw=>{const part=trimUrlPunctuation(raw),href=safeHref(part.url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail)):raw});
  text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
  text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
+ // Resolve nested bold/italic boundaries before general emphasis rules.
+ // Handles editor output such as **Bold *italic*** and *Italic **bold***.
+ text=text.replace(/(?<!\*)\*\*([^*\n]+?)\s+\*([^*\n]+?)\*\*\*(?!\*)/g,(_,outer,inner)=>hold("<strong>"+renderInline(outer+" ")+"<em>"+renderInline(inner)+"</em></strong>"));
+ text=text.replace(/(?<!\*)\*([^*\n]+?)\s+\*\*([^*\n]+?)\*\*\*(?!\*)/g,(_,outer,inner)=>hold("<em>"+renderInline(outer+" ")+"<strong>"+renderInline(inner)+"</strong></em>"));
  // Markdown emphasis is parsed recursively so mixed/nested styles remain intact.
  text=text.replace(/(?<!\*)\*\*\*([^\n]+?)\*\*\*(?!\*)/g,(_,value)=>hold("<strong><em>"+renderInline(value)+"</em></strong>"));
  text=text.replace(/(?<!_)___([^\n]+?)___(?!_)/g,(_,value)=>hold("<strong><em>"+renderInline(value)+"</em></strong>"));
@@ -98,24 +102,25 @@ function renderLinkCard(url){
 }
 function renderRichText(source){
  const lines=String(source).replace(/\r\n?/g,"\n").split("\n"),out=[];
- let paragraph=[],listType="",listItems=[],quote=[];
+ let paragraph=[],listType="",listItems=[],listStart=1,quote=[];
  const flushParagraph=()=>{if(paragraph.length){out.push('<p>'+paragraph.map(renderInline).join("<br>")+'</p>');paragraph=[]}};
- const flushList=()=>{if(!listItems.length)return;const tag=listType==="ol"?"ol":"ul";out.push("<"+tag+">"+listItems.map(item=>'<li>'+item+'</li>').join("")+"</"+tag+">");listItems=[];listType=""};
+ const flushList=()=>{if(!listItems.length)return;const tag=listType==="ol"?"ol":"ul",start=tag==="ol"&&listStart!==1?' start="'+listStart+'"':"";out.push("<"+tag+start+">"+listItems.map(item=>'<li>'+item+'</li>').join("")+"</"+tag+">");listItems=[];listType="";listStart=1};
  const flushQuote=()=>{if(quote.length){out.push("<blockquote>"+quote.map(line=>"<p>"+renderInline(line)+"</p>").join("")+"</blockquote>");quote=[]}};
  for(let i=0;i<lines.length;i++){
   const line=lines[i],trim=line.trim();
   if(!trim){flushParagraph();flushList();flushQuote();continue}
   if(/^(?:~~~|\x60{3})/.test(trim)){flushParagraph();flushList();flushQuote();const code=[];i++;while(i<lines.length&&!/^(?:~~~|\x60{3})/.test(lines[i].trim()))code.push(lines[i++]);out.push('<pre class="reader-rich-code"><code>'+renderCodeText(code.join("\n"))+'</code></pre>');continue}
   if(/^\|.*\|$/.test(trim)&&i+1<lines.length&&/^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(lines[i+1].trim())){
-   flushParagraph();flushList();flushQuote();const cells=row=>row.trim().replace(/^\|/,"").replace(/\|$/,"").split("|").map(x=>x.trim());const headers=cells(trim);i+=2;const rows=[];while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim()))rows.push(cells(lines[i++]));i--;out.push('<div class="reader-table-wrap"><table class="reader-rich-table"><thead><tr>'+headers.map(x=>"<th>"+renderInline(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+headers.map((_,n)=>"<td>"+renderInline(row[n]||"")+"</td>").join("")+"</tr>").join("")+'</tbody></table></div>');continue;
+   flushParagraph();flushList();flushQuote();const cells=row=>row.trim().replace(/^\|/,"").replace(/\|$/,"").split(/(?<!\\)\|/).map(x=>x.trim().replace(/\\\|/g,"|"));const headers=cells(trim);i+=2;const rows=[];while(i<lines.length&&/^\|.*\|$/.test(lines[i].trim()))rows.push(cells(lines[i++]));i--;out.push('<div class="reader-table-wrap"><table class="reader-rich-table"><thead><tr>'+headers.map(x=>"<th>"+renderInline(x)+"</th>").join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+headers.map((_,n)=>"<td>"+renderInline(row[n]||"")+"</td>").join("")+"</tr>").join("")+'</tbody></table></div>');continue;
   }
+  if(/^(?:-{3,}|_{3,}|\*{3,})$/.test(trim)){flushParagraph();flushList();flushQuote();out.push("<hr>");continue}
   const heading=trim.match(/^(#{1,6})\s+(.+)$/);
   if(heading){flushParagraph();flushList();flushQuote();const level=heading[1].length;out.push("<h"+level+">"+renderInline(heading[2])+"</h"+level+">");continue}
   const quoteMatch=trim.match(/^>\s?(.*)$/);
   if(quoteMatch){flushParagraph();flushList();quote.push(quoteMatch[1]);continue}else flushQuote();
   const checklist=trim.match(/^[-*+]\s+\[([ xX])\]\s+(.+)$/);
-  const bullet=trim.match(/^[-*+]\s+(.+)$/),ordered=trim.match(/^\d+[.)]\s+(.+)$/);
-  if(checklist||bullet||ordered){flushParagraph();flushQuote();const nextType=ordered?"ol":"ul";if(listType&&listType!==nextType)flushList();listType=nextType;const item=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[1].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[2])+'</span></label>':renderInline((bullet||ordered)[1]);listItems.push(item);continue}
+  const bullet=trim.match(/^[-*+]\s+(.+)$/),ordered=trim.match(/^(\d+)[.)]\s+(.+)$/);
+  if(checklist||bullet||ordered){flushParagraph();flushQuote();const nextType=ordered?"ol":"ul";if(listType&&listType!==nextType)flushList();if(!listType&&ordered)listStart=Number(ordered[1])||1;listType=nextType;const item=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[1].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[2])+'</span></label>':renderInline((bullet||ordered)[ordered?2:1]);listItems.push(item);continue}
   flushList();
 
   paragraph.push(line);
@@ -207,8 +212,7 @@ function readerNodeToMarkdown(node){
  if(tag==="u"||tag==="ins")return "++"+children()+"++";
  if(tag==="del"||tag==="s"||tag==="strike")return "~~"+children()+"~~";
  if(tag==="span"){
-  const style=(node.getAttribute("style")||"").toLowerCase();
-  let value=children();
+  const style=(node.getAttribute("style")||"").toLowerCase();let value=children();
   if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value="++"+value+"++";
   if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value="~~"+value+"~~";
   if(/font-style\s*:\s*italic/i.test(style))value="*"+value+"*";
@@ -216,15 +220,32 @@ function readerNodeToMarkdown(node){
   return value;
  }
  if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
- if(tag==="pre")return "\n\n```\n"+node.innerText.replace(/\n+$/,"")+"\n```\n\n";
+ if(tag==="pre")return "\n\n```\n"+(node.innerText||node.textContent||"").replace(/\n+$/,"")+"\n```\n\n";
  if(/^h[1-6]$/.test(tag))return "\n\n"+"#".repeat(Number(tag[1]))+" "+children()+"\n\n";
  if(tag==="hr")return "\n\n---\n\n";
- if(tag==="li")return (node.parentElement?.tagName==="OL"?"1. ":"- ")+children()+"\n";
- if(tag==="ul"||tag==="ol")return "\n"+children()+"\n";
+ if(tag==="ul"||tag==="ol")return "\n"+serializeEditorList(node,0)+"\n";
+ if(tag==="li")return children();
+ if(tag==="table"){
+  const rows=[...node.querySelectorAll("tr")].map(row=>[...row.children].filter(cell=>/^(TH|TD)$/.test(cell.tagName)).map(cell=>readerNodeToMarkdown(cell).replace(/\s*\n\s*/g," ").replace(/\|/g,"\\|").trim()));
+  if(!rows.length)return "";const width=Math.max(...rows.map(row=>row.length));
+  const normalize=row=>Array.from({length:width},(_,i)=>row[i]||"");const header=normalize(rows[0]);
+  return "\n\n| "+header.join(" | ")+" |\n| "+header.map(()=>"---").join(" | ")+" |\n"+rows.slice(1).map(row=>"| "+normalize(row).join(" | ")+" |").join("\n")+"\n\n";
+ }
  if(tag==="blockquote")return "\n"+children().trim().split("\n").map(line=>"> "+line).join("\n")+"\n";
  if(tag==="p"||tag==="div")return children()+"\n";
  if(tag==="a"){const href=node.getAttribute("href");return href?"["+children()+"]("+href+")":children()}
+ if(tag==="th"||tag==="td")return children();
  return children();
+}
+function serializeEditorList(list,depth=0){
+ const items=[...list.children].filter(child=>child.tagName==="LI");
+ return items.map((item,index)=>{
+  const nested=[...item.children].filter(child=>child.tagName==="UL"||child.tagName==="OL");
+  const content=[...item.childNodes].filter(child=>!(child.nodeType===Node.ELEMENT_NODE&&/^(UL|OL)$/.test(child.tagName))).map(readerNodeToMarkdown).join("").replace(/\n+/g," ").trim();
+  const ordered=list.tagName==="OL",start=Number(list.getAttribute("start")||1),value=Number(item.getAttribute("value")||start+index);
+  const line="  ".repeat(depth)+(ordered?value+". ":"- ")+content;
+  return [line,...nested.map(child=>serializeEditorList(child,depth+1))].join("\n");
+ }).join("\n");
 }
 function serializeReaderContent(editor){return [...editor.childNodes].map(readerNodeToMarkdown).join("").replace(/\n{3,}/g,"\n\n").trim()}
 function updateReaderHistoryButtons(){const undo=$("editorUndo"),redo=$("editorRedo");if(undo)undo.disabled=!document.queryCommandEnabled("undo");if(redo)redo.disabled=!document.queryCommandEnabled("redo")}
