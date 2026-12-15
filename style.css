@@ -8011,16 +8011,22 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
 
 
-/* v188 — subtle mobile reading guide, floating over the note text. */
+/* v197 — centered short reading guide with a subtle lifted-surface shadow. */
 .reader-reading-guide{display:none}
 @media(max-width:720px){
  dialog.reader .reader-reading-guide{
   display:block!important;position:absolute!important;
-  top:130px!important;left:30px!important;right:30px!important;
+  top:140px!important;left:50%!important;right:auto!important;
+  width:96px!important;max-width:calc(100% - 80px)!important;
+  transform:translateX(-50%)!important;
   z-index:15!important;height:1px!important;min-height:1px!important;
   pointer-events:none!important;
   background:color-mix(in srgb,var(--accent) 30%,transparent)!important;
-  box-shadow:0 1px 4px color-mix(in srgb,var(--accent) 20%,transparent),0 0 1px color-mix(in srgb,var(--accent) 16%,transparent)!important;
+  box-shadow:
+   0 1px 4px color-mix(in srgb,var(--accent) 20%,transparent),
+   0 0 1px color-mix(in srgb,var(--accent) 16%,transparent),
+   0 2px 5px rgba(0,0,0,.13),
+   0 1px 1px rgba(0,0,0,.10)!important;
   opacity:.82!important;
  }
  dialog.reader.reader-keyboard-open .reader-reading-guide{display:none!important}
