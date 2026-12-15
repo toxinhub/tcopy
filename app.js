@@ -226,7 +226,7 @@ function readerNodeToMarkdown(node){
 }
 function serializeReaderContent(editor){return [...editor.childNodes].map(readerNodeToMarkdown).join("").replace(/\n{3,}/g,"\n\n").trim()}
 function updateReaderHistoryButtons(){const undo=$("editorUndo"),redo=$("editorRedo");if(undo)undo.disabled=!document.queryCommandEnabled("undo");if(redo)redo.disabled=!document.queryCommandEnabled("redo")}
-function rememberEditorSelection(){const editor=$("noteEditorContent"),selection=window.getSelection();if(!editor||!selection||!selection.rangeCount)return;const range=selection.getRangeAt(0);if(editor.contains(range.commonAncestorContainer))editorSelectionRange=range.cloneRange()}
+function rememberEditorSelection(){const editor=$("noteEditorContent"),selection=window.getSelection();if(!editor||!selection||!selection.rangeCount||!(document.activeElement===editor||editor.contains(document.activeElement)))return;const range=selection.getRangeAt(0);if(editor.contains(range.commonAncestorContainer))editorSelectionRange=range.cloneRange()}
 function restoreEditorSelection(editor){if(!editor)return;editor.focus();const selection=window.getSelection();if(!selection||!editorSelectionRange||!editor.contains(editorSelectionRange.commonAncestorContainer))return;selection.removeAllRanges();selection.addRange(editorSelectionRange)}
 function applyReaderFormat(action){
  const editor=$("noteEditorContent");if(!editor)return;restoreEditorSelection(editor);
