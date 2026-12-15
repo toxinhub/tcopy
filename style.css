@@ -9136,3 +9136,40 @@ dialog.note-editor-dialog[open]{display:grid;}dialog.note-editor-dialog::backdro
 .note-editor-formatbar{display:flex;align-items:center;gap:5px;padding:9px clamp(12px,3vw,26px);border-bottom:1px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;white-space:nowrap;background:var(--surface, var(--bg));scrollbar-width:thin}.note-editor-formatbar button{height:34px;min-width:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2,var(--bg));color:var(--ink);font:600 12px var(--f-b, sans-serif);cursor:pointer;flex:0 0 auto}.note-editor-formatbar button:active{background:var(--accent-soft)}.note-editor-separator{height:20px;border-left:1px solid var(--line-strong);margin:0 3px;flex:0 0 auto}
 .note-editor-workspace{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:18px clamp(16px,5vw,64px) calc(22px + env(safe-area-inset-bottom));max-width:1000px;width:100%;margin:0 auto;box-sizing:border-box}.note-editor-label{font-size:10px;letter-spacing:.12em;font-weight:800;opacity:.58;margin:2px 0 10px}.note-editor-content{min-height:220px;flex:1 0 auto;outline:none;padding:18px 0 22px;color:var(--ink);font:400 16px/1.85 var(--f-b);overflow-wrap:anywhere;white-space:normal}.note-editor-content:focus{outline:none}.note-editor-content p{margin:0 0 .85em}.note-editor-content h1{font-size:1.75em;line-height:1.25;margin:.55em 0}.note-editor-content h2{font-size:1.4em;line-height:1.3;margin:.6em 0}.note-editor-content blockquote{margin:.8em 0;padding:.5em 1em;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0}.note-editor-content pre{white-space:pre-wrap;background:var(--surface-2);padding:14px;border-radius:10px;overflow-x:auto}.note-editor-content code{font-family:ui-monospace,SFMono-Regular,monospace;background:var(--surface-2);padding:.12em .3em;border-radius:4px}.note-editor-content hr{border:0;border-top:1px solid var(--line-strong);margin:1.2em 0}.note-editor-content ul,.note-editor-content ol{padding-left:1.6em}.note-editor-meta{display:flex;justify-content:space-between;gap:12px;padding:10px 0 18px;border-bottom:1px solid var(--line);font-size:11px;opacity:.58}.note-editor-tags{width:100%;height:42px;flex:0 0 auto;padding:0 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2,var(--bg));color:var(--ink);font:inherit;margin-bottom:8px;}
 @media(max-width:720px){dialog.note-editor-dialog{height:100dvh;height:var(--tcopy-visual-height,100dvh)}.note-editor-head{gap:8px;padding-left:12px;padding-right:12px}.note-editor-heading h2{font-size:16px;max-width:24vw}.note-editor-head-actions{gap:5px}.note-editor-status{display:none}.note-editor-head-actions button{height:32px;min-width:34px;padding:0 9px}.note-editor-head-actions .note-editor-history{width:32px;min-width:32px}.note-editor-head-actions .note-editor-save{min-width:52px}.note-editor-formatbar{padding:8px 10px}.note-editor-formatbar button{height:33px;min-width:34px;padding:0 9px}.note-editor-workspace{padding:15px 16px calc(18px + env(safe-area-inset-bottom))}.note-editor-content{font-size:15px;line-height:1.8;min-height:180px}.note-editor-meta{font-size:10px}}
+
+
+/* v226 — refined editor toolbar, grouped controls and responsive touch targets. */
+.note-editor-formatbar{gap:9px;padding:9px clamp(12px,3vw,26px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.note-editor-formatbar::-webkit-scrollbar{display:none}
+.note-editor-toolgroup{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.note-editor-toolgroup button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:35px;padding:0 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);font:650 12px/1 var(--f-b, sans-serif);transition:background .16s,border-color .16s,color .16s}
+.note-editor-toolgroup button:hover{background:var(--surface-2);border-color:var(--line)}
+.note-editor-toolgroup button:focus-visible,.note-editor-head-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note-editor-toolgroup button:active{background:var(--accent-soft);border-color:var(--accent)}
+.note-editor-toolgroup button b,.note-editor-toolgroup button i,.note-editor-toolgroup button s{font-size:14px}
+.note-editor-separator{height:23px;margin:0 1px;opacity:.75}
+.note-editor-content{caret-color:var(--accent)}
+.note-editor-content a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.note-editor-content:empty:before{content:"Start writing…";color:var(--muted);opacity:.65;pointer-events:none}
+.note-editor-head-actions button{transition:background .16s,border-color .16s,transform .16s}
+.note-editor-head-actions button:active{transform:translateY(1px)}
+.note-editor-head-actions .note-editor-save:hover{filter:brightness(.96)}
+.note-editor-tags:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.note-editor-meta{font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ .note-editor-head{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}
+ .note-editor-formatbar{gap:7px;padding:7px 10px}
+ .note-editor-toolgroup{gap:3px}
+ .note-editor-toolgroup button{min-width:35px;height:35px;padding:0 8px;border-color:var(--line);background:var(--surface-2)}
+ .note-editor-separator{height:20px}
+ .note-editor-workspace{padding-top:13px}
+ .note-editor-content{padding-top:12px;line-height:1.78}
+}
+@media(max-width:360px){
+ .note-editor-head{gap:5px}
+ .note-editor-heading h2{max-width:20vw;font-size:14px}
+ .note-editor-head-actions{gap:4px}
+ .note-editor-head-actions button{padding-inline:7px}
+ .note-editor-head-actions .note-editor-history{width:30px;min-width:30px}
+ .note-editor-toolgroup button{min-width:33px;height:33px;padding-inline:6px}
+}
