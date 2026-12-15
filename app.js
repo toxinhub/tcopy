@@ -79,6 +79,8 @@ function renderInline(source){
  text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
  text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
  // Markdown emphasis is parsed recursively so mixed/nested styles remain intact.
+ text=text.replace(/(?<!\*)\*\*\*([^\n]+?)\*\*\*(?!\*)/g,(_,value)=>hold("<strong><em>"+renderInline(value)+"</em></strong>"));
+ text=text.replace(/(?<!_)___([^\n]+?)___(?!_)/g,(_,value)=>hold("<strong><em>"+renderInline(value)+"</em></strong>"));
  text=text.replace(/(?<!\*)\*\*([^\n]+?)\*\*(?!\*)/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
  text=text.replace(/__([^\n]+?)__/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
  text=text.replace(/~~([^\n]+?)~~/g,(_,value)=>hold("<del>"+renderInline(value)+"</del>"));
@@ -121,7 +123,7 @@ function renderRichText(source){
  flushParagraph();flushList();flushQuote();return out.join("");
 }
 function escapeLinks(s){let last=0,out="",match;const source=String(s),pattern=new RegExp(WEB_LINK_PATTERN.source,WEB_LINK_PATTERN.flags);while((match=pattern.exec(source))!==null){out+=safe(source.slice(last,match.index));const part=trimUrlPunctuation(match[0]),href=safeHref(part.url);out+=href?'<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail):safe(match[0]);last=match.index+match[0].length}return out+safe(source.slice(last))}
-function isCode(s){const value=String(s);if(/(?:\*\*|~~|\+\+|(?<!\*)\*[^*\n]+\*(?!\*)|(?<!_)_[^_\n]+_(?!_)|<(?:u|ins|strong|em|b|i|del|s)\b|^#{1,6}\s|^[-*+]\s|^\d+[.)]\s)/im.test(value))return false;return /\n/.test(value)&&/^(?:git|npm|cd|sudo|pip|const|let|var|function|import)\b/m.test(value)}
+function isCode(s){const value=String(s);if(/(?:\*\*|~~|\+\+|(?<!\*)\*[^*\n]+\*(?!\*)|(?<!_)_[^_\n]+_(?!_)|<(?:u|ins|strong|em|b|i|del|s|strike)\b|^#{1,6}\s|^[-*+]\s|^\d+[.)]\s)/im.test(value))return false;return /\n/.test(value)&&/^(?:git|npm|cd|sudo|pip|const|let|var|function|import)\b/m.test(value)}
 function isLong(s){return s.length>260||s.split("\n").length>6}
 function find(id){return clips.find(c=>c.id===id)}
 function canManageNote(c){if(!c||!user||user.isAnonymous)return false;if(isAdmin)return adminModeOn;return c.ownerUid===user.uid}
