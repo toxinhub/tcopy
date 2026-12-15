@@ -9098,3 +9098,10 @@ dialog.reader.reader-editing .reader-edit-tags{margin-bottom:8px}
  dialog.reader.reader-editing .reader-toolbar-row #readerCancelEdit{min-width:68px!important;padding-inline:9px!important}
  dialog.reader.reader-editing .reader-format-btn{min-width:34px!important;padding-inline:7px!important}
 }
+
+
+/* v222 — keep rich typography controls visible at the top of the editor. */
+dialog.reader.reader-editing .reader-format-bar{position:sticky!important;top:0!important;z-index:30!important;display:flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;min-height:48px!important;align-items:center!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;background:var(--surface)!important;border-bottom:1px solid var(--line)!important;padding:7px 4px 9px!important;margin:0 0 10px!important;}
+dialog.reader.reader-editing .reader-format-btn{display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 auto!important;place-items:center!important;min-width:38px!important;min-height:36px!important;height:36px!important;padding:0 9px!important;border:1px solid var(--line-strong,var(--line))!important;border-radius:9px!important;background:var(--surface-2)!important;color:var(--ink)!important;font:700 12px/1 var(--f-b)!important;}
+dialog.reader.reader-editing .reader-format-btn:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important;}
+@media(max-width:720px){dialog.reader.reader-editing .reader-format-bar{top:0!important;min-height:46px!important;padding:6px 2px 8px!important;margin-bottom:8px!important;}dialog.reader.reader-editing .reader-format-btn{min-width:36px!important;height:36px!important;}}
