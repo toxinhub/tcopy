@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F7F7F5">
+<script>
+/* Resolve the saved appearance before the stylesheet paints. */
+(function(){
+  var choice="system";
+  try{choice=localStorage.getItem("tcopy-theme")||"system"}catch(e){}
+  if(choice!=="system"&&choice!=="light"&&choice!=="dark")choice="system";
+  var dark=choice==="dark"||(choice==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var root=document.documentElement;
+  root.dataset.theme=dark?"dark":"light";
+  root.dataset.themeChoice=choice;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.content=dark?"#161614":"#F7F7F5";
+})();
+</script>
 <meta name="description" content="A simple place to save and access your notes across devices.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="tcopy — Quick notes">
@@ -18,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="./style.css?v=180">
+<link rel="stylesheet" href="./style.css?v=181">
 <title>tcopy — Quick notes</title>
 
 <style id="visibility-switch-critical">
@@ -35,7 +49,7 @@
 <header class="top hd">
  <a class="brand" href="./" aria-label="tcopy home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3.75h7l4 4V20a.0 0 0 1-.0 0H7a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7"/></svg></span><span class="brand-name">tcopy</span></a>
  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input class="search-input" id="q" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off"></label>
- <div class="actions"><span class="sync" aria-live="polite"><span class="dot" id="dot"></span><span id="st">Ready to sync</span></span><button class="ibtn account-btn" id="account" aria-label="Account menu"><span class="avatar" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span><span id="accountLabel">Sign in</span></button><button class="ibtn admin-btn" id="admin" aria-pressed="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></button></div>
+ <div class="actions"><button type="button" class="ibtn theme-toggle" id="themeToggle" aria-label="Theme: System. Activate to switch to Light" title="Appearance: System"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><span class="sync" aria-live="polite"><span class="dot" id="dot"></span><span id="st">Ready to sync</span></span><button class="ibtn account-btn" id="account" aria-label="Account menu"><span class="avatar" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span><span id="accountLabel">Sign in</span></button><button class="ibtn admin-btn" id="admin" aria-pressed="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin</span></button></div>
 </header>
 <aside class="sidebar" aria-label="Notebook navigation"><a class="side-brand" href="./" aria-label="tcopy home"><span class="logo-mark" aria-hidden="true">t</span><span>tcopy</span></a><div class="side-label">YOUR NOTEBOOK</div><nav class="seg" aria-label="Filter notes by time"><button data-v="day" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Day</span></button><button data-v="week" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg><span>Week</span></button><button data-v="month" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h8"/></svg><span>Month</span></button></nav><div class="side-label side-filter-label">VISIBILITY</div><nav class="scope-nav" aria-label="Filter notes by visibility"><button type="button" data-scope="all" aria-pressed="true"><span class="scope-name">All notes</span><span class="scope-count" id="allCount">0</span></button><button type="button" data-scope="public" aria-pressed="false"><span class="scope-name">Public notes</span><span class="scope-count" id="publicCount">0</span></button><button type="button" data-scope="private" aria-pressed="false"><span class="scope-name">Private notes</span><span class="scope-count" id="privateCount">0</span></button></nav><div class="side-label side-tags-label">TAGS</div><div class="side-tags" id="tagList" aria-label="Filter notes by tag"><span class="tag-empty">No tags yet</span></div><div class="side-foot"><div class="side-sync"><span class="dot" id="sideDot"></span><span id="sideStatus">Sync status</span></div></div></aside>
 <div class="main">
@@ -70,5 +84,5 @@
   <form id="authform"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><div class="authactions"><button type="button" id="authclose">Not now</button><button class="primary" type="submit" id="authsubmit"><span>Sign in</span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></form><p class="authhint" id="authhint" aria-live="polite"></p>
  </div>
 </div>
-<script type="module" src="./app.js?v=96"></script>
+<script type="module" src="./app.js?v=97"></script>
 </body></html>
