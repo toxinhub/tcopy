@@ -8018,11 +8018,16 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 :root[data-theme="dark"] .logo-mark{background:var(--accent)!important;color:var(--accent-ink)!important}
 :root[data-theme="dark"] .search,
 :root[data-theme="dark"] .cmp,
-:root[data-theme="dark"] .clip,
+:root[data-theme="dark"] .clip{
+  background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;
+}
 :root[data-theme="dark"] .authbox,
 :root[data-theme="dark"] .confirm-dialog,
-:root[data-theme="dark"] dialog.reader{
-  background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;
+:root[data-theme="dark"] dialog.reader,
+:root[data-theme="dark"] .reader-head,
+:root[data-theme="dark"] .reader-viewport,
+:root[data-theme="dark"] .reader-body{
+  background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;
 }
 :root[data-theme="dark"] .search,
 :root[data-theme="dark"] .cmp textarea,
