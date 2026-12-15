@@ -70,8 +70,7 @@ function renderRichText(source){
   const bullet=trim.match(/^[-*+]\s+(.+)$/),ordered=trim.match(/^\d+[.)]\s+(.+)$/);
   if(checklist||bullet||ordered){flushParagraph();flushQuote();const nextType=ordered?"ol":"ul";if(listType&&listType!==nextType)flushList();listType=nextType;const item=checklist?'<label class="reader-check-item"><input type="checkbox" disabled '+(checklist[1].toLowerCase()==="x"?"checked":"")+'><span>'+renderInline(checklist[2])+'</span></label>':renderInline((bullet||ordered)[1]);listItems.push(item);continue}
   flushList();
-  const standalone=trim.match(/^(?:(?:https?:\/\/)?(?:www\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s<>"']*)?)$/i);
-  if(standalone){flushParagraph();flushQuote();const part=trimUrlPunctuation(standalone[0]),href=safeHref(part.url);if(href){out.push(renderLinkCard(href)+(part.tail?safe(part.tail):""));continue}}
+
   paragraph.push(line);
  }
  flushParagraph();flushList();flushQuote();return out.join("");
