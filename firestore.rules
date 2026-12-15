@@ -69,6 +69,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(['ownerUid', 'text', 'visibility', 'pinned', 'createdAt', 'updatedAt'])
         && validVisibility(request.resource.data)
         && validTags(request.resource.data)
+        && validRichContent(request.resource.data)
+        && validContentVersion(request.resource.data)
         && (!isGuest() || request.resource.data.visibility == 'public')
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
