@@ -8048,3 +8048,40 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
 @media(prefers-reduced-motion:reduce){
   html[data-theme-ready="true"] body,html[data-theme-ready="true"] .hd,html[data-theme-ready="true"] .sidebar,html[data-theme-ready="true"] .main,html[data-theme-ready="true"] .scroller,html[data-theme-ready="true"] .cmp,html[data-theme-ready="true"] .clip,html[data-theme-ready="true"] .search,html[data-theme-ready="true"] .ibtn,html[data-theme-ready="true"] .cb,html[data-theme-ready="true"] .mobile-nav,html[data-theme-ready="true"] .reader,html[data-theme-ready="true"] .reader-head,html[data-theme-ready="true"] .reader-body,html[data-theme-ready="true"] .confirm-dialog,html[data-theme-ready="true"] .authbox,html[data-theme-ready="true"] .toast{transition:none!important}
 }
+
+/* Theme switch refinement: clear state, quiet motion, accessible focus. */
+.theme-toggle{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:12px!important;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.theme-toggle .theme-icon{width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.theme-toggle:active{transform:scale(.94)!important}
+.theme-toggle:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important}
+:root[data-theme="paper"] .theme-toggle{background:var(--surface-2)!important;color:var(--accent)!important;border:1px solid var(--line-strong)!important;box-shadow:none!important}
+:root[data-theme="paper"] .theme-toggle:hover{background:var(--surface-raised)!important;color:#8F4D16!important}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important}}
+/* The mobile capture control must stay a bare plus in BOTH themes.
+   Override the generic Paper mobile-nav button surface specifically. */
+@media screen and (max-width:820px){
+  :root[data-theme="paper"] .mobile-nav>.mobile-add,
+  :root[data-theme="paper"] .mobile-nav>.mobile-add:hover,
+  :root[data-theme="paper"] .mobile-nav>.mobile-add:active,
+  :root[data-theme="paper"] .mobile-nav>.mobile-add:focus,
+  :root[data-theme="paper"] .mobile-nav>.mobile-add:focus-visible{
+    background:transparent!important;
+    background-image:none!important;
+    color:#F28C28!important;
+    border:0!important;
+    border-color:transparent!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    outline:none!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+  }
+  :root[data-theme="paper"] .mobile-nav>.mobile-add::before,
+  :root[data-theme="paper"] .mobile-nav>.mobile-add::after{
+    display:none!important;content:none!important;background:none!important;border:0!important;box-shadow:none!important;
+  }
+}
