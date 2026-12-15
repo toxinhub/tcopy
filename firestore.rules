@@ -2,7 +2,8 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    // The single Main Admin is identified by Firebase Authentication UID.
+    function isAdmin() { return signedIn() && request.auth.uid == 'GGw0YPM4znURp5ElDPVlpFupUgD2'; }
     function owns(resourceData) { return signedIn() && resourceData.ownerUid == request.auth.uid; }
     function isGuest() { return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     function validVisibility(data) {
