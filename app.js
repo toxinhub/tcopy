@@ -174,9 +174,12 @@ function applyReaderFormat(action){
  const ta=$("readerEditText");if(!ta)return;
  const start=ta.selectionStart,end=ta.selectionEnd,value=ta.value,selected=value.slice(start,end);
  const wrap=(left,right=left)=>{const insert=selected||"text",next=value.slice(0,start)+left+insert+right+value.slice(end);ta.value=next;ta.focus();ta.setSelectionRange(start+left.length,start+left.length+insert.length)};
- const line=(prefix)=>{const lineStart=value.lastIndexOf("\\n",Math.max(0,start-1))+1;const found=value.indexOf("\\n",end);const lineEnd=found<0?value.length:found;const block=value.slice(lineStart,lineEnd);ta.value=value.slice(0,lineStart)+prefix+block+value.slice(lineEnd);ta.focus();ta.setSelectionRange(lineStart+prefix.length,lineStart+prefix.length+block.length)};
+ const line=(prefix)=>{const lineStart=value.lastIndexOf("\n",Math.max(0,start-1))+1;const found=value.indexOf("\n",end);const lineEnd=found<0?value.length:found;const block=value.slice(lineStart,lineEnd);ta.value=value.slice(0,lineStart)+prefix+block+value.slice(lineEnd);ta.focus();ta.setSelectionRange(lineStart+prefix.length,lineStart+prefix.length+block.length)};
+ const insert=(text,selectStart,selectEnd)=>{ta.value=value.slice(0,start)+text+value.slice(end);ta.focus();ta.setSelectionRange(start+selectStart,start+selectEnd)};
  if(action==="bold")wrap("**");else if(action==="italic")wrap("*");else if(action==="strike")wrap("~~");else if(action==="inline-code")wrap("`");
- else if(action==="h1")line("# ");else if(action==="h2")line("## ");else if(action==="bullet")line("- ");else if(action==="number")line("1. ");else if(action==="quote")line("> ");else if(action==="divider")wrap("\\n\\n---\\n\\n","");else if(action==="code")wrap("\\n```\\n","```\\n");
+ else if(action==="h1")line("# ");else if(action==="h2")line("## ");else if(action==="bullet")line("- ");else if(action==="number")line("1. ");else if(action==="quote")line("> ");
+ else if(action==="divider")insert("\n\n---\n\n",4,4);
+ else if(action==="code"){const code=selected||"code";insert("\n```\n"+code+"\n```\n",4,4+code.length)}
  updateReaderEditMeta(ta);setReaderSaveStatus("Unsaved changes","dirty");
 }
 function startReaderEdit(){
