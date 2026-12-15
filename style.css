@@ -8724,3 +8724,30 @@ header.top.hd>.actions #admin[hidden],.hd>.actions #admin[hidden]{display:none!i
     display: none !important;
   }
 }
+
+
+/* v215 — compact mobile header controls consistently. */
+@media screen and (max-width: 820px) {
+  header.top.hd > .actions {
+    height: 51px !important;
+    min-height: 51px !important;
+    max-height: 51px !important;
+    gap: 5px !important;
+  }
+
+  header.top.hd > .actions > #themeToggle,
+  header.top.hd > .actions > #account,
+  header.top.hd > .actions > #admin:not([hidden]) {
+    box-sizing: border-box !important;
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    height: 51px !important;
+    min-height: 51px !important;
+    max-height: 51px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-self: center !important;
+  }
+}
