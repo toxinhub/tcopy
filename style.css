@@ -8347,3 +8347,44 @@ header.top.hd>.actions>#admin .admin-emoji,
     min-width:21px!important;flex-basis:21px!important;font-size:20px!important;
   }
 }
+
+
+/* v205 — keep the admin emoji visible on mobile and slightly compact header actions. */
+header.top.hd>.actions>#admin .admin-emoji,
+.hd>.actions>#admin .admin-emoji{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  align-items:center!important;justify-content:center!important;
+  width:19px!important;height:19px!important;min-width:19px!important;flex:0 0 19px!important;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+  font-size:18px!important;line-height:1!important;
+}
+header.top.hd>.actions>#admin #adminLabel,
+.hd>.actions>#admin #adminLabel{display:inline!important}
+@media(max-width:820px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;
+    padding:0!important;border-radius:10px!important;
+  }
+  header.top.hd>.actions>#admin .admin-emoji,
+  .hd>.actions>#admin .admin-emoji{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    width:20px!important;height:20px!important;min-width:20px!important;flex-basis:20px!important;font-size:19px!important;
+  }
+  header.top.hd>.actions>#admin #adminLabel,
+  .hd>.actions>#admin #adminLabel{display:none!important}
+}
+@media(max-width:380px){
+  header.top.hd>.actions>#themeToggle,
+  header.top.hd>.actions>#account,
+  header.top.hd>.actions>#admin,
+  .hd>.actions>#themeToggle,
+  .hd>.actions>#account,
+  .hd>.actions>#admin{
+    width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;
+  }
+}
