@@ -266,7 +266,7 @@ function readerNodeToMarkdown(node){
   return "\n\n| "+header.join(" | ")+" |\n| "+header.map(()=>"---").join(" | ")+" |\n"+rows.slice(1).map(row=>"| "+normalize(row).join(" | ")+" |").join("\n")+"\n\n";
  }
  if(tag==="blockquote")return "\n"+children().trim().split("\n").map(line=>"> "+line).join("\n")+"\n";
- if(tag==="p"||tag==="div")return children()+"\n";
+ if(tag==="p"||tag==="div")return "\n\n"+children()+"\n\n";
  if(tag==="a"){const href=node.getAttribute("href");return href?"["+children()+"]("+href+")":children()}
  if(tag==="th"||tag==="td")return children();
  return children();
