@@ -56,37 +56,37 @@ function renderInline(source){
  const hold=html=>{const key="@@TCOPYTOKEN"+tokens.length+"@@";tokens.push(html);return key};
  let text=String(source);
  // Preserve only known, harmless inline formatting tags from legacy notes.
- text=text.replace(/<(strong|b|em|i|u|ins|del|s|strike|code)>([\\s\\S]*?)<\\/\\1>/gi,(_,tag,inner)=>{
+ text=text.replace(/<(strong|b|em|i|u|ins|del|s|strike|code)>([\s\S]*?)<\/\1>/gi,(_,tag,inner)=>{
   const normalized=tag.toLowerCase()==="ins"?"u":tag.toLowerCase()==="strike"?"del":tag.toLowerCase();
   return hold("<"+normalized+">"+(normalized==="code"?safe(inner):renderInline(inner))+"</"+normalized+">");
  });
  // Browsers may serialize execCommand formatting as styled spans instead of semantic tags.
- text=text.replace(/<span\\b([^>]*)>([\\s\\S]*?)<\\/span>/gi,(all,attrs,inner)=>{
-  const style=(attrs.match(/style\\s*=\\s*["']([^"']*)["']/i)||[])[1]||"";
+ text=text.replace(/<span\b([^>]*)>([\s\S]*?)<\/span>/gi,(all,attrs,inner)=>{
+  const style=(attrs.match(/style\s*=\s*["']([^"']*)["']/i)||[])[1]||"";
   const rules=style.toLowerCase();
-  if(!/(font-weight\\s*:\\s*(?:bold|[6-9]00)|font-style\\s*:\\s*italic|text-decoration(?:-line)?\\s*:[^;]*(?:underline|line-through))/i.test(rules))return all;
+  if(!/(font-weight\s*:\s*(?:bold|[6-9]00)|font-style\s*:\s*italic|text-decoration(?:-line)?\s*:[^;]*(?:underline|line-through))/i.test(rules))return all;
   let value=renderInline(inner);
-  if(/text-decoration(?:-line)?\\s*:[^;]*underline/i.test(rules))value="<u>"+value+"</u>";
-  if(/text-decoration(?:-line)?\\s*:[^;]*line-through/i.test(rules))value="<del>"+value+"</del>";
-  if(/font-style\\s*:\\s*italic/i.test(rules))value="<em>"+value+"</em>";
-  if(/font-weight\\s*:\\s*(?:bold|[6-9]00)/i.test(rules))value="<strong>"+value+"</strong>";
+  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(rules))value="<u>"+value+"</u>";
+  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(rules))value="<del>"+value+"</del>";
+  if(/font-style\s*:\s*italic/i.test(rules))value="<em>"+value+"</em>";
+  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(rules))value="<strong>"+value+"</strong>";
   return hold(value);
  });
- text=text.replace(/<br\\s*\\/?\\s*>/gi,"\n");
- text=text.replace(/\\x60([^\\x60\\n]+)\\x60/g,(_,code)=>hold("<code>"+safe(code).replace(/\\./g,".&#8203;")+"</code>"));
- text=text.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^\\s)]+)\\)/g,(all,label,url)=>{const href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+renderInline(label)+'</a>'):all});
+ text=text.replace(/<br\s*\/?\s*>/gi,"\n");
+ text=text.replace(/\x60([^\x60\n]+)\x60/g,(_,code)=>hold("<code>"+safe(code).replace(/\./g,".&#8203;")+"</code>"));
+ text=text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(all,label,url)=>{const href=safeHref(url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+renderInline(label)+'</a>'):all});
  text=text.replace(WEB_LINK_PATTERN,raw=>{const part=trimUrlPunctuation(raw),href=safeHref(part.url);return href?hold('<a href="'+safe(href)+'" target="_blank" rel="noopener noreferrer">'+safe(part.url)+'</a>'+safe(part.tail)):raw});
- text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
- text=text.replace(/(?<![\\w])(?:\\+?\\d[\\d\\s().-]{6,}\\d)(?!\\w)/g,phone=>{const digits=phone.replace(/\\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
+ text=text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,email=>hold('<a href="mailto:'+safe(email)+'">'+safe(email)+'</a>'));
+ text=text.replace(/(?<![\w])(?:\+?\d[\d\s().-]{6,}\d)(?!\w)/g,phone=>{const digits=phone.replace(/\D/g,"");return digits.length>=9&&digits.length<=15?hold('<a href="tel:'+safe(phone.replace(/[^\d+]/g,""))+'">'+safe(phone)+'</a>'):phone});
  // Markdown emphasis is parsed recursively so mixed/nested styles remain intact.
- text=text.replace(/\\*\\*([^*\\n]+?)\\*\\*/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
- text=text.replace(/__([^_\\n]+?)__/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
- text=text.replace(/~~([^~\\n]+?)~~/g,(_,value)=>hold("<del>"+renderInline(value)+"</del>"));
- text=text.replace(/\\+\\+([^+\\n]+?)\\+\\+/g,(_,value)=>hold("<u>"+renderInline(value)+"</u>"));
- text=text.replace(/(?<!\\*)\\*([^*\\n]+)\\*(?!\\*)/g,(_,value)=>hold("<em>"+renderInline(value)+"</em>"));
- text=text.replace(/(?<!_)_([^_\\n]+)_(?!_)/g,(_,value)=>hold("<em>"+renderInline(value)+"</em>"));
+ text=text.replace(/\*\*([^*\n]+?)\*\*/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
+ text=text.replace(/__([^_\n]+?)__/g,(_,value)=>hold("<strong>"+renderInline(value)+"</strong>"));
+ text=text.replace(/~~([^~\n]+?)~~/g,(_,value)=>hold("<del>"+renderInline(value)+"</del>"));
+ text=text.replace(/\+\+([^+\n]+?)\+\+/g,(_,value)=>hold("<u>"+renderInline(value)+"</u>"));
+ text=text.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g,(_,value)=>hold("<em>"+renderInline(value)+"</em>"));
+ text=text.replace(/(?<!_)_([^_\n]+)_(?!_)/g,(_,value)=>hold("<em>"+renderInline(value)+"</em>"));
  text=safe(text);
- return text.replace(/@@TCOPYTOKEN(\\d+)@@/g,(_,index)=>tokens[Number(index)]||"");
+ return text.replace(/@@TCOPYTOKEN(\d+)@@/g,(_,index)=>tokens[Number(index)]||"");
 }
 function youtubeId(url){try{const u=new URL(url);if(u.hostname==="youtu.be")return u.pathname.slice(1).split("/")[0];if(/(^|\.)youtube\.com$/i.test(u.hostname)){if(u.pathname==="/watch")return u.searchParams.get("v")||"";const m=u.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);return m?m[1]:""}}catch{}return ""}
 function renderLinkCard(url){
@@ -199,7 +199,7 @@ function readerNodeToMarkdown(node){
  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||"";
  if(node.nodeType!==Node.ELEMENT_NODE)return "";
  const tag=node.tagName.toLowerCase(),children=()=>[...node.childNodes].map(readerNodeToMarkdown).join("");
- if(tag==="br")return "\\n";
+ if(tag==="br")return "\n";
  if(tag==="strong"||tag==="b")return "**"+children()+"**";
  if(tag==="em"||tag==="i")return "*"+children()+"*";
  if(tag==="u"||tag==="ins")return "++"+children()+"++";
@@ -207,20 +207,20 @@ function readerNodeToMarkdown(node){
  if(tag==="span"){
   const style=(node.getAttribute("style")||"").toLowerCase();
   let value=children();
-  if(/text-decoration(?:-line)?\\s*:[^;]*underline/i.test(style))value="++"+value+"++";
-  if(/text-decoration(?:-line)?\\s*:[^;]*line-through/i.test(style))value="~~"+value+"~~";
-  if(/font-style\\s*:\\s*italic/i.test(style))value="*"+value+"*";
-  if(/font-weight\\s*:\\s*(?:bold|[6-9]00)/i.test(style))value="**"+value+"**";
+  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value="++"+value+"++";
+  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value="~~"+value+"~~";
+  if(/font-style\s*:\s*italic/i.test(style))value="*"+value+"*";
+  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value="**"+value+"**";
   return value;
  }
  if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
- if(tag==="pre")return "\\n\\n```\\n"+node.innerText.replace(/\\n+$/,"")+"\\n```\\n\\n";
- if(/^h[1-6]$/.test(tag))return "\\n\\n"+"#".repeat(Number(tag[1]))+" "+children()+"\\n\\n";
- if(tag==="hr")return "\\n\\n---\\n\\n";
- if(tag==="li")return (node.parentElement?.tagName==="OL"?"1. ":"- ")+children()+"\\n";
- if(tag==="ul"||tag==="ol")return "\\n"+children()+"\\n";
- if(tag==="blockquote")return "\\n"+children().trim().split("\\n").map(line=>"> "+line).join("\\n")+"\\n";
- if(tag==="p"||tag==="div")return children()+"\\n";
+ if(tag==="pre")return "\n\n```\n"+node.innerText.replace(/\n+$/,"")+"\n```\n\n";
+ if(/^h[1-6]$/.test(tag))return "\n\n"+"#".repeat(Number(tag[1]))+" "+children()+"\n\n";
+ if(tag==="hr")return "\n\n---\n\n";
+ if(tag==="li")return (node.parentElement?.tagName==="OL"?"1. ":"- ")+children()+"\n";
+ if(tag==="ul"||tag==="ol")return "\n"+children()+"\n";
+ if(tag==="blockquote")return "\n"+children().trim().split("\n").map(line=>"> "+line).join("\n")+"\n";
+ if(tag==="p"||tag==="div")return children()+"\n";
  if(tag==="a"){const href=node.getAttribute("href");return href?"["+children()+"]("+href+")":children()}
  return children();
 }
