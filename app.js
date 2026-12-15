@@ -236,21 +236,27 @@ function updateReaderEditMeta(editor){
  const value=editor.innerText||"",words=value.trim()?value.trim().split(/\s+/).length:0;
  count.textContent=words.toLocaleString()+" words · "+value.length.toLocaleString()+" characters";
 }
+function wrapReaderMarkdown(value,marker){
+ const text=String(value);
+ let alreadyWrapped=text.length>=marker.length*2&&text.startsWith(marker)&&text.endsWith(marker);
+ if(marker==="*")alreadyWrapped=alreadyWrapped&&!text.startsWith("**")&&!text.endsWith("**");
+ return alreadyWrapped?text:marker+text+marker;
+}
 function readerNodeToMarkdown(node){
  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||"";
  if(node.nodeType!==Node.ELEMENT_NODE)return "";
  const tag=node.tagName.toLowerCase(),children=()=>[...node.childNodes].map(readerNodeToMarkdown).join("");
  if(tag==="br")return "\n";
- if(tag==="strong"||tag==="b")return "**"+children()+"**";
- if(tag==="em"||tag==="i")return "*"+children()+"*";
- if(tag==="u"||tag==="ins")return "++"+children()+"++";
- if(tag==="del"||tag==="s"||tag==="strike")return "~~"+children()+"~~";
+ if(tag==="strong"||tag==="b")return wrapReaderMarkdown(children(),"**");
+ if(tag==="em"||tag==="i")return wrapReaderMarkdown(children(),"*");
+ if(tag==="u"||tag==="ins")return wrapReaderMarkdown(children(),"++");
+ if(tag==="del"||tag==="s"||tag==="strike")return wrapReaderMarkdown(children(),"~~");
  if(tag==="span"){
   const style=(node.getAttribute("style")||"").toLowerCase();let value=children();
-  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value="++"+value+"++";
-  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value="~~"+value+"~~";
-  if(/font-style\s*:\s*italic/i.test(style))value="*"+value+"*";
-  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value="**"+value+"**";
+  if(/text-decoration(?:-line)?\s*:[^;]*underline/i.test(style))value=wrapReaderMarkdown(value,"++");
+  if(/text-decoration(?:-line)?\s*:[^;]*line-through/i.test(style))value=wrapReaderMarkdown(value,"~~");
+  if(/font-style\s*:\s*italic/i.test(style))value=wrapReaderMarkdown(value,"*");
+  if(/font-weight\s*:\s*(?:bold|[6-9]00)/i.test(style))value=wrapReaderMarkdown(value,"**");
   return value;
  }
  if(tag==="code"&&node.parentElement?.tagName!=="PRE")return "`"+children()+"`";
