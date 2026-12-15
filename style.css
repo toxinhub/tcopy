@@ -7974,7 +7974,18 @@ html[data-theme-ready="true"] .reader-head,
 html[data-theme-ready="true"] .reader-body,
 html[data-theme-ready="true"] .confirm-dialog,
 html[data-theme-ready="true"] .authbox,
-html[data-theme-ready="true"] .toast{
+html[data-theme-ready="true"] .toast,
+html[data-theme-ready="true"] .visibility-switch,
+html[data-theme-ready="true"] .visibility-option,
+html[data-theme-ready="true"] .visibility-tag,
+html[data-theme-ready="true"] .seg button,
+html[data-theme-ready="true"] .scope-nav button,
+html[data-theme-ready="true"] .mobile-scope button,
+html[data-theme-ready="true"] .reader-tools button,
+html[data-theme-ready="true"] .confirm-actions button,
+html[data-theme-ready="true"] .authactions button,
+html[data-theme-ready="true"] .reader-progress-rail,
+html[data-theme-ready="true"] .reader-progress-rail>span{
   transition:background-color var(--theme-transition) ease,color var(--theme-transition) ease,border-color var(--theme-transition) ease;
 }
 :root[data-theme="dark"] body,
