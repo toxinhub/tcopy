@@ -8829,22 +8829,3 @@ dialog.reader.reader-focus>.reader-close-float#readerClose{
 @media(prefers-reduced-motion:reduce){
  dialog.reader .reader-toolbar-row{transition:none!important}
 }
-
-
-/* v218 — rich-text editing controls and balanced bilingual typography. */
-dialog.reader .reader-editor-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;position:sticky;top:0;z-index:4;padding:7px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 94%,transparent)}
-dialog.reader .reader-editor-toolbar button{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:650 13px/1 var(--f-b);cursor:pointer}
-dialog.reader .reader-editor-toolbar button:disabled{opacity:.35;cursor:not-allowed}
-dialog.reader .reader-editor-toolbar [data-format="bold"]{font-weight:900}
-dialog.reader .reader-editor-toolbar [data-format="italic"]{font-style:italic}
-dialog.reader .reader-editor-toolbar [data-format="underline"]{text-decoration:underline}
-dialog.reader .reader-edit-text{display:block;width:100%;min-height:48dvh;max-height:65dvh;resize:vertical;padding:16px!important;border:1px solid var(--line-strong)!important;border-radius:12px!important;background:var(--surface-raised)!important;color:var(--ink)!important;font-family:"Hind Siliguri","Noto Sans Bengali","Noto Sans",Poppins,sans-serif!important;font-size:17px!important;line-height:1.85!important;letter-spacing:.005em!important;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
-dialog.reader .reader-edit-text:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
-dialog.reader .reader-content{font-family:"Hind Siliguri","Noto Sans Bengali","Noto Sans",Poppins,sans-serif!important;font-size:1em;line-height:1.86!important;letter-spacing:.003em!important;max-width:72ch;margin-inline:auto;overflow-wrap:anywhere}
-dialog.reader .reader-content p{margin:0 0 1.05em!important}
-dialog.reader .reader-content h1,dialog.reader .reader-content h2,dialog.reader .reader-content h3{line-height:1.4!important;letter-spacing:0!important;margin:1.35em 0 .55em!important}
-dialog.reader .reader-content u{text-decoration-thickness:1.5px;text-underline-offset:3px}
-dialog.reader .reader-edit-hint{font-size:12px;color:var(--muted);padding:9px 2px}
-:root[data-theme="paper"] dialog.reader .reader-editor-toolbar{background:#F4ECD8;border-color:#D8CBB1}
-:root[data-theme="paper"] dialog.reader .reader-editor-toolbar button{background:#EDE2CC;border-color:#D8CBB1;color:#3B3226}
-@media(max-width:720px){dialog.reader .reader-editor-toolbar{gap:4px;padding:6px}dialog.reader .reader-editor-toolbar button{min-width:32px;height:32px;padding:0 7px}dialog.reader .reader-edit-text{min-height:44dvh;max-height:58dvh;font-size:16px!important;line-height:1.82!important}dialog.reader .reader-content{line-height:1.82!important}}
