@@ -8150,3 +8150,19 @@ html[data-theme-ready="true"] .reader-progress-rail>span{
   color:#80602D!important;
   stroke:currentColor!important;
 }
+
+
+/* v199 — show the reading guide only while Focus Mode is active. */
+@media(max-width:720px){
+ dialog.reader:not(.reader-focus) .reader-reading-guide{
+  display:none!important;
+ }
+ dialog.reader.reader-focus .reader-reading-guide{
+  display:block!important;
+  background:color-mix(in srgb,var(--accent) 30%,transparent)!important;
+  opacity:.82!important;
+ }
+ dialog.reader.reader-focus.reader-keyboard-open .reader-reading-guide{
+  display:none!important;
+ }
+}
